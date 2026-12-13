@@ -72,7 +72,7 @@ export default function DockPlatform({
         <group position={[0, 0, D / 2]}>
           {[-1, 1].map((s) => (
             <Box key={s} a={[0.06, strLen, 0.14]} color={wood}
-              position={[s * stepW / 2, H / 2, stepRun / 2]} rotation={[strAngle, 0, 0]} />
+              position={[s * stepW / 2, H / 2, stepRun / 2]} rotation={[-strAngle, 0, 0]} />
           ))}
           {Array.from({ length: stepN }, (_, i) => {
             const f = (i + 0.5) / stepN

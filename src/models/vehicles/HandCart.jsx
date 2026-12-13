@@ -100,7 +100,7 @@ export default function HandCart({
       {/* Rest legs: slanted from the bed front down to the ground */}
       {[-1, 1].map((sx) => (
         <Box key={`g${sx}`} a={[0.06, legLen, 0.05]} color={wood}
-          position={[sx * 0.25, (BED_Y - 0.03) / 2 + 0.015, L / 2 - 0.08 + 0.14]} rotation={[legAngle, 0, 0]} />
+          position={[sx * 0.25, (BED_Y - 0.03) / 2 + 0.015, L / 2 - 0.08 + 0.14]} rotation={[-legAngle, 0, 0]} />
       ))}
       {/* Axle and wheels */}
       <Part color={metalColor} geometry={geo.axle} position={[0, R, wheelZ]} />

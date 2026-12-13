@@ -60,6 +60,8 @@ export default function LookoutTower({ woodColor = '#9c6a48', height = 2.8, foot
   const ladTop = topDeck + 0.15
   const ladFoot = 0.9
   const ladLen = Math.hypot(ladTop, ladFoot)
+  // A box standing along Y leans its top toward -Z for a negative X rotation, so the
+  // foot ends up out at +Z where the rungs are.
   const ladAngle = Math.atan2(ladFoot, ladTop)
   const rungs = Math.round(ladLen / 0.28)
 
@@ -91,11 +93,11 @@ export default function LookoutTower({ woodColor = '#9c6a48', height = 2.8, foot
       {ladder && (
         <group position={[ladX, 0, c + POST / 2]}>
           {[-1, 1].map((s) => (
-            <Box key={s} a={[0.05, ladLen, 0.07]} color={wood} position={[s * 0.22, ladTop / 2, ladFoot / 2]} rotation={[ladAngle, 0, 0]} />
+            <Box key={s} a={[0.05, ladLen, 0.07]} color={wood} position={[s * 0.22, ladTop / 2, ladFoot / 2]} rotation={[-ladAngle, 0, 0]} />
           ))}
           {Array.from({ length: rungs }, (_, i) => {
             const t = (i + 0.5) / rungs
-            return <Box key={i} a={[0.44, 0.04, 0.05]} color={wood} position={[0, ladTop * t, ladFoot * (1 - t)]} rotation={[ladAngle, 0, 0]} />
+            return <Box key={i} a={[0.44, 0.04, 0.05]} color={wood} position={[0, ladTop * t, ladFoot * (1 - t)]} rotation={[-ladAngle, 0, 0]} />
           })}
         </group>
       )}
