@@ -12,7 +12,7 @@ Prompts: [prompts-8view.json](public/references/medieval-market/prompts-8view.js
 | 2 | Hollow Log | 4 | `hollow-log.png` | built, awaiting a look |
 | 3 | Firewood Bundle | 4 | `firewood.png` | built, awaiting a look |
 | ~~4~~ | ~~Chopping Stump~~ | ~~4~~ | ~~`chopping-stump.png`~~ | ✅ done |
-| 5 | Kindling | 4 | `kindling.png` | built, awaiting a look |
+| ~~5~~ | ~~Kindling~~ | ~~4~~ | ~~`kindling.png`~~ | ✅ done |
 | 6 | Campfire | 5 | `campfire.png` | built, awaiting a look |
 | 7 | Log Pile | 5 | `log-pile.png` | built, awaiting a look |
 | ~~8~~ | ~~Barrel Stack~~ | ~~5~~ | ~~`barrel-stack.png`~~ | ✅ done |

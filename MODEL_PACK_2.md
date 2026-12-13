@@ -3,7 +3,7 @@
 - **Sheet:** `countryside` (5 sheets)
 - **References:** [sheet 1](public/references/countryside-1.png) · [sheet 2](public/references/countryside-2.png) · [sheet 3](public/references/countryside-3.png) · [sheet 4](public/references/countryside-4.png) · [sheet 5](public/references/countryside-5.png)
 - **Received:** 2026-12-13
-- **Status:** building · 9 / 41 built ahead of phase order from their turnarounds: Horse, Waterfall Rock, Wooden Chair, Plank Bench, Market Table, Fishing Table, Fishing Net, Dock Lantern, Mooring Post
+- **Status:** building · 18 / 41 built ahead of phase order from their turnarounds: Horse, Waterfall Rock, Wooden Chair, Plank Bench, Market Table, Fishing Table, Fishing Net, Dock Lantern, Mooring Post, Hand Cart, Rail Cart, Dock Platform, Pier, Lookout Tower, Rope Bridge, Rock Ridge, Dead Brush, Rowboat
 - **Workflow:** [CREATION_INSTRUCTIONS.md](CREATION_INSTRUCTIONS.md) · Progress: [MODEL_TRACKER.md](MODEL_TRACKER.md) · Prompts: [prompts-8view.json](public/references/countryside/prompts-8view.json)
 
 Sheets: 1 forest wildlife and rocks · 2 farm animals and rocks · 3 docks, bridge and broadleaf trees · 4 mountains, pines and pebbles · 5 carts, boats, bushes and small props.
@@ -38,7 +38,7 @@ Where an object appears several times in different colours, shapes or poses, it 
 | 20 | Mountain Spire | `MountainSpire` | Tall jagged peak on a broad craggy base | Height, seed | 4 | L |
 | 21 | Rock Ridge | `RockRidge` | Wide mound with 2-4 jagged peaks | Peak count, seed | 4 | L |
 | 22 | Waterfall Rock | `WaterfallRock` | Two rock mounds with a stream channel and pool | Water on/off | 4 | L |
-| 30 | Dead Brush | `DeadBrush` | Low tangle of thin bare twigs | Size, seed | 3 | S |
+| 30 | Dead Brush | `DeadBrush` | Low tangle of thin bare twigs | Size, seed | 3 | L |
 
 ## Props
 
@@ -56,7 +56,7 @@ Where an object appears several times in different colours, shapes or poses, it 
 
 | # | Name | Component | Main shapes | Settings (variants seen in the sheets) | Sheet | Size |
 |---|------|-----------|-------------|------------------|-------|------|
-| 31 | Rowboat | `Rowboat` | Pointed hull, 2-3 thwarts | Type (rowboat / skiff / longboat), oars on/off | 3, 5 | M |
+| 31 | Rowboat | `Rowboat` | Pointed hull, 2-3 thwarts | Type (rowboat / skiff / longboat), oars on/off | 3, 5 | L |
 | 32 | Hand Cart | `HandCart` | Plank box on two solid wheels with long handles | Contents (empty / logs / crates and barrel / grain heap / fruit crates and pots) | 5 | M |
 | 33 | Rail Cart | `RailCart` | Railed sides, spoked wheels, long shaft | Rail height | 5 | M |
 

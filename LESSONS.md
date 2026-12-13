@@ -9,6 +9,15 @@ Format: date · model or area · what went wrong · rule.
 
 ---
 
+## 2026-12-13 · Lookout Tower, Dock Platform, Hand Cart · leaning members tilted the wrong way
+- **What went wrong:** ladder rails, step stringers and rest legs were rotated about X by a
+  positive angle. That tips a box's top toward +Z, so the rails stood with their foot under
+  the deck and their top in the air while the rungs ran the other way.
+- **Rule:** for a member standing along Y, `rotation.x = -angle` moves its **foot** toward
+  +Z (front) and `+angle` moves its **top** toward +Z. Decide which end moves, then set the
+  sign. Place the member's centre at the midpoint of its two end points and check that both
+  ends land where the connecting parts (rungs, treads, deck edge) are.
+
 ## 2026-12-13 · Wooden Chair · see-through seam between the seat planks
 - **What went wrong:** the two seat planks were built with `board()`, which jittered every
   short side, including the edges where the planks meet. The edges wandered apart and
