@@ -5,7 +5,8 @@ import { jitter, seeded } from './geometry'
  * Hand-hewn board: a box of size [x, y, z] whose long edges wander a little, split into
  * `segs` sections along its longest side. The long axis is never jittered, so end faces stay
  * flat (legs stand flat on y = 0, planks butt cleanly). `wobble` is a fraction of each short
- * side.
+ * side, or [x, y, z] fractions per axis: pass 0 on a side that butts against another board,
+ * or the jitter opens a see-through seam between them.
  */
 export function board([x, y, z], { seed = 1, wobble = 0.1, segs = 3 } = {}) {
   const dims = [x, y, z]
@@ -13,7 +14,8 @@ export function board([x, y, z], { seed = 1, wobble = 0.1, segs = 3 } = {}) {
   const s = [1, 1, 1]
   s[long] = segs
   const g = new THREE.BoxGeometry(x, y, z, ...s)
-  return jitter(g, 1, seed, dims.map((d, i) => (i === long ? 0 : d * wobble)))
+  const w = Array.isArray(wobble) ? wobble : [wobble, wobble, wobble]
+  return jitter(g, 1, seed, dims.map((d, i) => (i === long ? 0 : d * w[i])))
 }
 
 /** A slightly lighter or darker version of a colour, so neighbouring boards read apart. */
