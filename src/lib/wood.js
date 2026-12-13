@@ -30,3 +30,30 @@ export function tints(count, seed, spread = 0.035) {
   const rand = seeded(seed)
   return Array.from({ length: count }, () => (rand() - 0.5) * 2 * spread)
 }
+
+/**
+ * Round log post standing on y = 0: a `sides`-sided body whose middle ring wanders a little,
+ * and a pale chamfered cap (`capH` tall) on top. The bottom ring stays flat on the ground and
+ * the top ring stays round, so the cap seats without a seam. Returns { body, cap }.
+ */
+export function roundPost(r, h, { seed = 1, sides = 8, taper = 1.06, capH = 0.035, wobble = 0.08 } = {}) {
+  const bodyH = h - capH
+  const body = new THREE.CylinderGeometry(r, r * taper, bodyH, sides, 2, true) // ends hidden: ground below, cap above
+  body.translate(0, bodyH / 2, 0)
+  const p = body.attributes.position
+  const rand = seeded(seed)
+  const offs = new Map()
+  for (let i = 0; i < p.count; i++) {
+    const y = p.getY(i)
+    if (y < 1e-4 || y > bodyH - 1e-4) continue
+    const key = `${p.getX(i).toFixed(4)},${p.getZ(i).toFixed(4)}`
+    if (!offs.has(key)) offs.set(key, [1 + (rand() - 0.5) * 2 * wobble, (rand() - 0.5) * bodyH * 0.1])
+    const [s, dy] = offs.get(key)
+    p.setXYZ(i, p.getX(i) * s, y + dy, p.getZ(i) * s)
+  }
+  p.needsUpdate = true
+  body.computeVertexNormals()
+  const cap = new THREE.CylinderGeometry(r * 0.84, r, capH, sides, 1)
+  cap.translate(0, h - capH / 2, 0)
+  return { body, cap }
+}
