@@ -3,7 +3,7 @@
 Progress log for models built from reference sheets.
 Workflow: [CREATION_INSTRUCTIONS.md](CREATION_INSTRUCTIONS.md).
 
-**Library total: 38 models** (excluding `_Template`)
+**Library total: 40 models** (excluding `_Template`)
 
 Status key: ⬜ todo · 🔨 building · ✅ done · ⚠️ needs review · ❌ dropped
 
@@ -55,22 +55,6 @@ Reference: `public/references/medieval-market.png` · Received: 2026-12-13 · Pa
 Notes:
 - Phase 1 verified by `npx vite build` and a node triangle count. The browser extension was not connected, so the gallery render was not checked visually.
 
-## Sheet: countryside
-Reference: `public/references/countryside-1.png` … `countryside-5.png` · Received: 2026-12-13 · Pack: [MODEL_PACK_2.md](MODEL_PACK_2.md)
-Turnarounds: `public/references/countryside/<model-id>.png`. Full inventory and phase plan in the pack file.
-
-| # | Name | Component | Category | Phase | Status | File | Tris |
-|---|------|-----------|----------|-------|--------|------|------|
-| 32 | Hand Cart | `HandCart` | Vehicles | 5 | ⚠️ needs review | `src/models/vehicles/HandCart.jsx` | 540 (empty) · 708 (logs) |
-| 33 | Rail Cart | `RailCart` | Vehicles | 5 | ⚠️ needs review | `src/models/vehicles/RailCart.jsx` | ~990 |
-| 34 | Dock Platform | `DockPlatform` | Structures | 6 | ⚠️ needs review | `src/models/structures/DockPlatform.jsx` | 460 |
-| 35 | Pier | `Pier` | Structures | 6 | ⚠️ needs review | `src/models/structures/Pier.jsx` | ~2,470 (L) |
-| 36 | Lookout Tower | `LookoutTower` | Structures | 6 | ⚠️ needs review | `src/models/structures/LookoutTower.jsx` | 624 |
-| 37 | Rope Bridge | `RopeBridge` | Structures | 6 | ⚠️ needs review | `src/models/structures/RopeBridge.jsx` | ~1,100 (L budget) |
-| 21 | Rock Ridge | `RockRidge` | Nature | 3 | ⚠️ needs review | `src/models/nature/RockRidge.jsx` | 280 |
-
-Models marked ⚠️ are built from their turnaround and waiting for a look in the viewer.
-
 <!-- Copy this block for each new reference sheet -->
 <!--
 ## Sheet: <sheet-name>
@@ -88,8 +72,9 @@ Reference: `public/references/<sheet-name>.png` · Received: YYYY-MM-DD
 -->
 
 ## Countryside (pack 2) · [MODEL_PACK_2.md](MODEL_PACK_2.md)
+Reference sheets: `public/references/countryside-1.png` … `countryside-5.png` · Turnarounds: `public/references/countryside/<model-id>.png`
 
-Built: 9 / 41
+Built: 18 / 41
 
 | # | Model | Component | Category | Phase | Status | File | Triangles |
 |---|-------|-----------|----------|-------|--------|------|-----------|
@@ -101,8 +86,18 @@ Built: 9 / 41
 | 27 | Fishing Net | `FishingNet` | Props | 4 | ✅ done | `src/models/props/FishingNet.jsx` | 2,388 (L, was listed S: every cord is geometry) |
 | 28 | Dock Lantern | `DockLantern` | Props | 4 | ✅ done | `src/models/props/DockLantern.jsx` | 284 |
 | 29 | Mooring Post | `MooringPost` | Props | 4 | ✅ done | `src/models/props/MooringPost.jsx` | 554 (M, was listed S: rope tubes) |
+| 32 | Hand Cart | `HandCart` | Vehicles | 5 | ⚠️ needs review | `src/models/vehicles/HandCart.jsx` | 540 (empty) · 708 (logs) |
+| 33 | Rail Cart | `RailCart` | Vehicles | 5 | ⚠️ needs review | `src/models/vehicles/RailCart.jsx` | ~990 |
+| 34 | Dock Platform | `DockPlatform` | Structures | 6 | ⚠️ needs review | `src/models/structures/DockPlatform.jsx` | 668 · rebuilt 2026-12-13 to match the turnaround (hewn planks, solid stringers, chamfered post tops) |
+| 35 | Pier | `Pier` | Structures | 6 | ⚠️ needs review | `src/models/structures/Pier.jsx` | 2,580 (L) at length 4.5 · grows with length (5,300 at 10) · rebuilt 2026-12-13: 4 bays, rope wraps, pale post tops |
+| 36 | Lookout Tower | `LookoutTower` | Structures | 6 | ⚠️ needs review | `src/models/structures/LookoutTower.jsx` | 1,088 (L) · rebuilt 2026-12-13: centred ladder through a railing gap, brace on every face |
+| 37 | Rope Bridge | `RopeBridge` | Structures | 6 | ⚠️ needs review | `src/models/structures/RopeBridge.jsx` | 988 (M) · rebuilt 2026-12-13: no end platforms, posts at the ends, hand rope sags less than the deck |
+| 21 | Rock Ridge | `RockRidge` | Nature | 3 | ⚠️ needs review | `src/models/nature/RockRidge.jsx` | 224 · rebuilt 2026-12-13 as one continuous faceted ridge |
+| 30 | Dead Brush | `DeadBrush` | Nature | 4 | ⚠️ needs review | `src/models/nature/DeadBrush.jsx` | 1,260 (L, was listed S: ~13 forked branches) |
+| 31 | Rowboat | `Rowboat` | Vehicles | 5 | ⚠️ needs review | `src/models/vehicles/Rowboat.jsx` | 1,006 (L, just over M) |
 | 40 | Horse | `Horse` | Animals | 8 | ⚠️ needs review | `src/models/animals/Horse.jsx` | 1,046 (L) · standing pose; grazing and lying to come |
 
 Notes:
 - 2026-12-13: #22-29 built from their 8-view turnarounds, ahead of phase order. Each was checked in all eight views with an offline z-buffer render of the real geometry, and every param was swept to min/max (no NaN, nothing below y = 0). Checked by the user on the live site and marked done the same day.
 - New shared helpers: `board()` / `tint()` in `src/lib/wood.js` (hand-hewn planks with flat ends), `ribbon()` in `src/lib/cloth.js` (draped cloth strip).
+- 2026-12-13: Dead Brush and Rowboat built from their turnarounds and checked in all eight views offline; params swept (no NaN, nothing below y = 0). The two Countryside sections were merged into this one.
