@@ -1,38 +1,35 @@
-import { useEffect, useState } from 'react'
-import { models } from './models'
+import { lazy, Suspense } from 'react'
+import { modelById, models } from './models'
+import { useHash } from './lib/hooks'
 import Gallery from './components/Gallery'
-import ModelViewer from './components/ModelViewer'
 
-function useHash() {
-  const [hash, setHash] = useState(() => window.location.hash)
-  useEffect(() => {
-    const onChange = () => setHash(window.location.hash)
-    window.addEventListener('hashchange', onChange)
-    return () => window.removeEventListener('hashchange', onChange)
-  }, [])
-  return hash
-}
+// The viewer (orbit controls, shadows, GLB exporter) is only loaded when a model is opened.
+const ModelViewer = lazy(() => import('./components/ModelViewer'))
+
+const go = (path) => { window.location.hash = path }
 
 export default function App() {
   const hash = useHash()
   const id = hash.startsWith('#/model/') ? decodeURIComponent(hash.slice(8)) : null
-  const model = id ? models.find((m) => m.id === id) : null
-
-  const open = (modelId) => { window.location.hash = `/model/${modelId}` }
-  const home = () => { window.location.hash = '/' }
+  const model = id ? modelById.get(id) : null
 
   return (
     <div className="app">
       <header className="topbar">
-        <button className="brand" onClick={home}>
+        <button className="brand" onClick={() => go('/')}>
           <span className="logo" aria-hidden />
           <span>Low Poly Library</span>
         </button>
         <span className="muted">{models.length} models</span>
       </header>
-      {model
-        ? <ModelViewer key={model.id} model={model} onBack={home} />
-        : <Gallery onSelect={open} />}
+      {id && !model && (
+        <p className="empty">No model called “{id}”. <a href="#/">Back to the library</a></p>
+      )}
+      {model ? (
+        <Suspense fallback={<p className="empty">Loading viewer…</p>}>
+          <ModelViewer key={model.id} model={model} onBack={() => go('/')} />
+        </Suspense>
+      ) : !id && <Gallery onSelect={(modelId) => go(`/model/${modelId}`)} />}
     </div>
   )
 }

@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { Bounds, Center, ContactShadows, Grid, OrbitControls, useBounds } from '@react-three/drei'
 import { defaultParams } from '../models'
 import { RenderContext } from '../lib/materials'
 import { countStats, exportGLB, exportPNG } from '../lib/exporters'
+import ErrorBoundary from '../lib/ErrorBoundary'
 import Inspector from './Inspector'
 
 const BACKGROUNDS = { Studio: '#1b1e26', Light: '#e9ecf2', Sky: '#9cc7e8', Night: '#0c0f1a' }
@@ -14,8 +15,8 @@ function Refit({ fitKey }) {
   return null
 }
 
+/** Recounts triangles after every param change (the group is rebuilt by then). */
 function Stats({ target, deps, onStats }) {
-  // Recount whenever params change (deps is the params object).
   useEffect(() => { if (target.current) onStats(countStats(target.current)) }, [target, deps, onStats])
   return null
 }
@@ -36,13 +37,21 @@ export default function ModelViewer({ model, onBack }) {
   const [stats, setStats] = useState({ triangles: 0, meshes: 0 })
   const [fitKey, setFitKey] = useState(0)
   const groupRef = useRef()
-  const glRef = useRef()
+  const r3f = useRef() // { gl, scene, camera } from onCreated
 
-  const setParam = (k, v) => setParams((p) => ({ ...p, [k]: v }))
+  const setParam = useCallback((k, v) => setParams((p) => ({ ...p, [k]: v })), [])
   const setViewKey = (k) => (v) => setView((s) => ({ ...s, [k]: v }))
   const { Component } = model
   const bg = BACKGROUNDS[view.background]
   const light = view.background === 'Light' || view.background === 'Sky'
+
+  // Render one fresh frame right before reading the canvas, so the drawing
+  // buffer never has to be preserved (which costs performance every frame).
+  const screenshot = () => {
+    const { gl, scene, camera } = r3f.current
+    gl.render(scene, camera)
+    exportPNG(gl.domElement, `${model.id}.png`)
+  }
 
   return (
     <main className="viewer">
@@ -51,14 +60,14 @@ export default function ModelViewer({ model, onBack }) {
           shadows
           dpr={[1, 2]}
           camera={{ position: [4, 3, 4], fov: 40 }}
-          gl={{ preserveDrawingBuffer: true }}
-          onCreated={({ gl }) => { glRef.current = gl }}
+          gl={{ antialias: true, powerPreference: 'high-performance' }}
+          onCreated={(state) => { r3f.current = state }}
         >
           <color attach="background" args={[bg]} />
           <hemisphereLight args={['#ffffff', '#4a4a5e', 1.0]} />
           <directionalLight
             castShadow position={[5, 9, 4]} intensity={2}
-            shadow-mapSize={[2048, 2048]} shadow-bias={-0.0004} shadow-normalBias={0.02}
+            shadow-mapSize={[1024, 1024]} shadow-bias={-0.0004} shadow-normalBias={0.02}
             shadow-camera-left={-6} shadow-camera-right={6} shadow-camera-top={6} shadow-camera-bottom={-6}
           />
           <directionalLight position={[-4, 3, -5]} intensity={0.5} color="#b8c8ff" />
@@ -67,9 +76,11 @@ export default function ModelViewer({ model, onBack }) {
             <Bounds fit clip observe margin={1.35}>
               <Refit fitKey={fitKey} />
               <group ref={groupRef}>
-                <Center top cacheKey={JSON.stringify(params)}>
-                  <Component {...params} />
-                </Center>
+                <ErrorBoundary name={model.name} resetKey={params}>
+                  <Center top cacheKey={params}>
+                    <Component {...params} />
+                  </Center>
+                </ErrorBoundary>
               </group>
             </Bounds>
           </RenderContext.Provider>
@@ -112,7 +123,7 @@ export default function ModelViewer({ model, onBack }) {
         {model.reference && (
           <section className="panel">
             <div className="panel-head"><h3>Reference</h3></div>
-            <img className="ref-thumb" src={model.reference} alt={`${model.name} reference`} />
+            <img className="ref-thumb" src={model.reference} alt={`${model.name} reference`} loading="lazy" />
             <Toggle label="Overlay on view" checked={overlay.show} onChange={(show) => setOverlay((o) => ({ ...o, show }))} />
             {overlay.show && (
               <label className="control">
@@ -147,7 +158,7 @@ export default function ModelViewer({ model, onBack }) {
           <div className="panel-head"><h3>Export</h3></div>
           <div className="btn-row">
             <button className="btn" onClick={() => exportGLB(groupRef.current, `${model.id}.glb`)}>Download .glb</button>
-            <button className="btn" onClick={() => exportPNG(glRef.current.domElement, `${model.id}.png`)}>Screenshot</button>
+            <button className="btn" onClick={screenshot}>Screenshot</button>
           </div>
         </section>
       </aside>

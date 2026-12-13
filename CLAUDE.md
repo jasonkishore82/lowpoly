@@ -8,4 +8,6 @@ confirmation, then build them as separate models in phases, recording progress a
 [MODEL_TRACKER.md](MODEL_TRACKER.md).
 
 - Dev server: `npm run dev` (http://localhost:5173). Check with `npx vite build`.
+- Models import helpers via the `@` alias (`@/lib/materials`), never relative `../lib` paths.
+- Deploy: GitHub Pages via `.github/workflows/deploy.yml` on push; `VITE_BASE` sets the sub-path.
 - Push to the `dev_jason` branch of github.com/jasonkishore82/lowpoly only when the user asks.

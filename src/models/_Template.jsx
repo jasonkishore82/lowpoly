@@ -8,8 +8,8 @@
  *  - Sit the model on y = 0, roughly 1-3 units tall (the viewer auto-frames).
  *  - Every visual choice worth tweaking becomes a param in `meta.params`.
  */
-import { Part } from '../lib/materials'
-import { jitter, useGeometry } from '../lib/geometry'
+import { Part } from '@/lib/materials'
+import { jitter, useGeometry } from '@/lib/geometry'
 import * as THREE from 'three'
 
 export const meta = {

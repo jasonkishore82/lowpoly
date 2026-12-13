@@ -43,7 +43,55 @@ Show the user this table:
   and turn the differences into params (colour, size, variant `select`).
 - Mention anything unclear (hidden parts, objects that are hard to make out) below the table.
 
-Then ask the user to confirm, rename, merge or drop items. **Wait for the reply.**
+Then ask the user to confirm, rename, merge or drop items. **Wait for the reply.** After the
+reply, go straight to Step 1b: the user always gets image prompts before any building.
+
+## Step 1b: Hand over image-generation prompts (turnaround sheets): ALWAYS, before every phase
+
+A single sheet shows each object from one angle only. Hidden sides have to be guessed.
+So the user generates a clean multi-angle product shot per model, and you build from that.
+**This step is mandatory and repeats before every phase.** Never start building a phase
+before the prompts for it have been handed over and the user has replied.
+
+1. Right after the user confirms the list, write all prompts to
+   `public/references/<sheet-name>/prompts.json` (an array, one entry per model, in phase
+   order).
+2. Before **each** phase (including Phase 1), show the prompts for that phase in chat as a
+   JSON code block: `model_id`, `save_as`, `prompt`, `negative`, `aspect_ratio` per model.
+3. Ask the user to generate the images and save each one as
+   `public/references/<sheet-name>/<model-id>.png` (the `model-id` is the kebab-case
+   component name, e.g. `open-crate.png`). **Wait for the reply.**
+4. Build the phase only when the user says the images are saved (check that the files
+   exist), or when the user explicitly says to skip the images for this phase.
+5. If the image exists, set `meta.reference` to it and compare the model with every view.
+   Otherwise, fall back to the full sheet.
+
+Use this template. Fill `subject` from the inventory row (shapes and colours), keep the rest
+as it is so every sheet in the library looks the same:
+
+```json
+{
+  "model_id": "open-crate",
+  "prompt": "Product turnaround sheet of a single low-poly 3D model: <subject>. Four views of the same object arranged in a 2x2 grid, each clearly separated: front view, left side view, back view, top-down view (labelled). Faceted flat-shaded low-poly style, hard edges, no textures, solid colours only: <colours>. Plain light-grey studio background, soft even lighting, no shadows on the ground, no other objects, no text except the view labels.",
+  "subject": "<one sentence: what it is, its main parts and proportions, as seen on the sheet>",
+  "colours": ["#9a6a48 wood", "#6fb24a cabbage"],
+  "style": "low-poly, flat shading, faceted, game asset, isometric-friendly",
+  "views": ["front", "left side", "back", "top"],
+  "layout": "2x2 grid, equal cell size, object centred and same scale in every cell",
+  "background": "plain light grey #e6e6e6, no gradient",
+  "lighting": "soft studio, slight key light from top-left, no cast shadows",
+  "negative": "textures, text other than labels, extra props, people, blur, realistic materials, dramatic lighting, perspective distortion",
+  "aspect_ratio": "1:1",
+  "reference_image": "public/references/<sheet-name>.png (crop or note: the object at <position on sheet>)"
+}
+```
+
+Rules for the prompts:
+- One object per prompt. Variants (colour, contents, broken/straight) are covered by the
+  default variant only; the params handle the rest.
+- Name every visible part so the generator does not invent new ones.
+- The `reference_image` field tells the user which part of the original sheet to attach or
+  crop if their generator accepts an image input.
 
 ## Step 2: Plan the phases
 
@@ -53,8 +101,9 @@ Split the confirmed list into phases of **3–4 models** (fewer if they are all 
 - Keep related objects together (all trees, all buildings) so they share helpers and colours.
 - Big or detailed objects (L) get a phase of their own, or share one with a single S object.
 
-Show the plan, write it to `MODEL_TRACKER.md` (Step 5) and start Phase 1. You don't need to
-wait for approval between phases unless the user has asked you to.
+Show the plan, write it to `MODEL_TRACKER.md` (Step 5), then hand over the Phase 1 prompts
+(Step 1b) and wait for the images. Every phase starts the same way: prompts first, images,
+then build.
 
 ```
 Phase 1 (3): Wooden Barrel, Crate, Rock Small
@@ -75,13 +124,14 @@ For **each** model in the phase:
      category: 'Nature',
      tags: ['tree', 'forest', '<sheet-name>'],   // always tag the sheet name
      description: 'One sentence on the shape.',
-     reference: '/references/<sheet-name>/oak-tree.png', // or the full sheet
+     reference: '/references/<sheet-name>/oak-tree.png', // turnaround from Step 1b, else the full sheet
      params: { ... },
    }
    ```
 3. Build the shape following the **modelling rules** below.
 4. Compare it with the reference in the viewer (Reference → Overlay on view) and adjust
-   proportions and colours until the silhouette matches.
+   proportions and colours until the silhouette matches. With a turnaround sheet, check the
+   front, side, back and top views one by one.
 
 After the whole phase:
 
@@ -123,7 +173,8 @@ After the whole phase:
 **Code**
 - One model per file. The default export is the component and it spreads `...props` onto the
   root `<group>`.
-- Reuse helpers from `src/lib/`. If two or more models need the same new helper, add it to
+- Import helpers with the `@` alias (`@/lib/materials`, `@/lib/geometry`); it works from any
+  folder depth. If two or more models need the same new helper, add it to
   `src/lib/` instead of copying it.
 
 ### Definition of done (per model)
@@ -153,8 +204,10 @@ After each phase, send a short update:
 Phase 2 of 4 done: Oak Tree, Pine Tall, Bush
 Progress: 6 / 11 models built (sheet: forest-pack) · library total: 11
 Notes: Bush uses the same jitter seed style as Oak Tree; canopy colour exposed as a param.
-Next: Phase 3: Windmill, Market Stall
+Next: Phase 3: Windmill, Market Stall. Prompts below; save the images and tell me.
 ```
+
+Follow the report immediately with the Step 1b prompts for the next phase.
 
 When all phases are done, send a final summary: all models built, total count, anything
 marked ⚠️, and a suggestion to push to the `dev_jason` branch.
