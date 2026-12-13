@@ -3,7 +3,7 @@
 - **Sheet:** `countryside` (5 sheets)
 - **References:** [sheet 1](public/references/countryside-1.png) · [sheet 2](public/references/countryside-2.png) · [sheet 3](public/references/countryside-3.png) · [sheet 4](public/references/countryside-4.png) · [sheet 5](public/references/countryside-5.png)
 - **Received:** 2026-12-13
-- **Status:** building · 1 / 41 built (Horse, built ahead of its phase from its turnaround)
+- **Status:** building · 9 / 41 built ahead of phase order from their turnarounds: Horse, Waterfall Rock, Wooden Chair, Plank Bench, Market Table, Fishing Table, Fishing Net, Dock Lantern, Mooring Post
 - **Workflow:** [CREATION_INSTRUCTIONS.md](CREATION_INSTRUCTIONS.md) · Progress: [MODEL_TRACKER.md](MODEL_TRACKER.md) · Prompts: [prompts-8view.json](public/references/countryside/prompts-8view.json)
 
 Sheets: 1 forest wildlife and rocks · 2 farm animals and rocks · 3 docks, bridge and broadleaf trees · 4 mountains, pines and pebbles · 5 carts, boats, bushes and small props.
@@ -48,9 +48,9 @@ Where an object appears several times in different colours, shapes or poses, it 
 | 24 | Plank Bench | `PlankBench` | Low table of 3-4 planks on 4 legs | Length, height | 5 | S |
 | 25 | Market Table | `MarketTable` | Plank table with striped runner and pottery | Cloth colours, pots on/off | 5 | M |
 | 26 | Fishing Table | `FishingTable` | Workbench with a back post, bucket and box | Props on/off | 3 | M |
-| 27 | Fishing Net | `FishingNet` | Draped net heap with a few floats | Colour | 3 | S |
+| 27 | Fishing Net | `FishingNet` | Draped net heap with a few floats | Colour | 3 | L |
 | 28 | Dock Lantern | `DockLantern` | Square lantern box with glass and handle | Lit on/off | 3 | S |
-| 29 | Mooring Post | `MooringPost` | Round post with rope wraps | Height, rope on/off | 3 | S |
+| 29 | Mooring Post | `MooringPost` | Round post with rope wraps | Height, rope on/off | 3 | M |
 
 ## Vehicles
 
