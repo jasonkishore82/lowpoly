@@ -3,7 +3,7 @@
 Progress log for models built from reference sheets.
 Workflow: [CREATION_INSTRUCTIONS.md](CREATION_INSTRUCTIONS.md).
 
-**Library total: 22 models** (excluding `_Template`)
+**Library total: 30 models** (excluding `_Template`)
 
 Status key: ⬜ todo · 🔨 building · ✅ done · ⚠️ needs review · ❌ dropped
 
@@ -73,8 +73,20 @@ Reference: `public/references/<sheet-name>.png` · Received: YYYY-MM-DD
 
 ## Countryside (pack 2) · [MODEL_PACK_2.md](MODEL_PACK_2.md)
 
-Built: 1 / 41
+Built: 9 / 41
 
 | # | Model | Component | Category | Phase | Status | File | Triangles |
 |---|-------|-----------|----------|-------|--------|------|-----------|
+| 22 | Waterfall Rock | `WaterfallRock` | Nature | 3 | ⚠️ needs review | `src/models/nature/WaterfallRock.jsx` | 434 · stream raycast onto the rocks |
+| 23 | Wooden Chair | `WoodenChair` | Props | 4 | ⚠️ needs review | `src/models/props/WoodenChair.jsx` | 224 |
+| 24 | Plank Bench | `PlankBench` | Props | 4 | ⚠️ needs review | `src/models/props/PlankBench.jsx` | 284 (4 planks) |
+| 25 | Market Table | `MarketTable` | Props | 4 | ⚠️ needs review | `src/models/props/MarketTable.jsx` | 960 |
+| 26 | Fishing Table | `FishingTable` | Props | 4 | ⚠️ needs review | `src/models/props/FishingTable.jsx` | 1,000 (at the M limit) |
+| 27 | Fishing Net | `FishingNet` | Props | 4 | ⚠️ needs review | `src/models/props/FishingNet.jsx` | 2,388 (L, was listed S: every cord is geometry) |
+| 28 | Dock Lantern | `DockLantern` | Props | 4 | ⚠️ needs review | `src/models/props/DockLantern.jsx` | 284 |
+| 29 | Mooring Post | `MooringPost` | Props | 4 | ⚠️ needs review | `src/models/props/MooringPost.jsx` | 554 (M, was listed S: rope tubes) |
 | 40 | Horse | `Horse` | Animals | 8 | ⚠️ needs review | `src/models/animals/Horse.jsx` | 1,046 (L) · standing pose; grazing and lying to come |
+
+Notes:
+- 2026-12-13: #22-29 built from their 8-view turnarounds, ahead of phase order. Each was checked in all eight views with an offline z-buffer render of the real geometry, and every param was swept to min/max (no NaN, nothing below y = 0). Not yet looked at in the browser gallery.
+- New shared helpers: `board()` / `tint()` in `src/lib/wood.js` (hand-hewn planks with flat ends), `ribbon()` in `src/lib/cloth.js` (draped cloth strip).
