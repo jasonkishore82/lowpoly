@@ -21,12 +21,14 @@ export function exportPNG(canvas, filename) {
 /** Triangle + mesh count of everything under an Object3D. */
 export function countStats(object) {
   let triangles = 0
+  let vertices = 0
   let meshes = 0
   object.traverse((o) => {
     if (!o.isMesh || !o.geometry) return
     meshes++
     const g = o.geometry
     triangles += (g.index ? g.index.count : g.attributes.position.count) / 3
+    vertices += g.attributes.position.count
   })
-  return { triangles: Math.round(triangles), meshes }
+  return { triangles: Math.round(triangles), vertices, meshes }
 }

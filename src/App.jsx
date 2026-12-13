@@ -1,7 +1,8 @@
-import { lazy, Suspense } from 'react'
-import { modelById, models } from './models'
+import { lazy, Suspense, useEffect } from 'react'
+import { modelById } from './models'
 import { useHash, useTheme } from './lib/hooks'
 import Gallery from './components/Gallery'
+import { LogoMark, MoonIcon, SunIcon } from './components/icons'
 
 // The viewer (orbit controls, shadows, GLB exporter) is only loaded when a model is opened.
 const ModelViewer = lazy(() => import('./components/ModelViewer'))
@@ -14,26 +15,48 @@ export default function App() {
   const id = hash.startsWith('#/model/') ? decodeURIComponent(hash.slice(8)) : null
   const model = id ? modelById.get(id) : null
 
+  // Esc returns to the library from a model page (unless typing in a field).
+  useEffect(() => {
+    if (!id) return
+    const onKey = (e) => {
+      if (e.key === 'Escape' && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName)) go('/')
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [id])
+
+  const nextTheme = theme === 'dark' ? 'light' : 'dark'
+
   return (
     <div className="app">
       <header className="topbar">
-        <button className="brand" onClick={() => go('/')}>
-          <span className="logo" aria-hidden />
-          <span>Low Poly Library</span>
+        <nav className="crumbs" aria-label="Breadcrumb">
+          <a className="brand" href="#/">
+            <LogoMark />
+            <span>Low Poly Library</span>
+          </a>
+          {model && (
+            <>
+              <span className="crumb-sep" aria-hidden>/</span>
+              <span className="crumb-muted">{model.category}</span>
+              <span className="crumb-sep" aria-hidden>/</span>
+              <span className="crumb-current" aria-current="page">{model.name}</span>
+            </>
+          )}
+        </nav>
+        <button className="icon-btn" onClick={toggleTheme} title={`Switch to ${nextTheme} theme`} aria-label={`Switch to ${nextTheme} theme`}>
+          {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
         </button>
-        <div className="topbar-actions">
-          <span className="muted">{models.length} models</span>
-          <button className="theme-btn" onClick={toggleTheme} title="Toggle light / dark mode" aria-label="Toggle light / dark mode">
-            {theme === 'dark' ? '☀️ Light' : '🌙 Dark'}
-          </button>
-        </div>
       </header>
       {id && !model && (
-        <p className="empty">No model called “{id}”. <a href="#/">Back to the library</a></p>
+        <div className="empty">
+          <p>No model called “{id}”.</p>
+          <a href="#/">Back to the library</a>
+        </div>
       )}
       {model ? (
-        <Suspense fallback={<p className="empty">Loading viewer…</p>}>
-          <ModelViewer key={model.id} model={model} onBack={() => go('/')} />
+        <Suspense fallback={<div className="empty"><p>Loading viewer…</p></div>}>
+          <ModelViewer key={model.id} model={model} />
         </Suspense>
       ) : !id && <Gallery onSelect={(modelId) => go(`/model/${modelId}`)} />}
     </div>

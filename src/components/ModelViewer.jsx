@@ -5,9 +5,12 @@ import { defaultParams } from '../models'
 import { RenderContext } from '../lib/materials'
 import { countStats, exportGLB, exportPNG } from '../lib/exporters'
 import ErrorBoundary from '../lib/ErrorBoundary'
-import Inspector from './Inspector'
+import Inspector, { jsxSnippet } from './Inspector'
+import {
+  CameraIcon, CheckIcon, CopyIcon, DownloadIcon, ExpandIcon, FrameIcon, GridIcon, RotateIcon, WireframeIcon,
+} from './icons'
 
-const BACKGROUNDS = { Studio: '#1b1e26', Light: '#e9ecf2', Sky: '#9cc7e8', Night: '#0c0f1a' }
+const BACKGROUNDS = { Studio: '#1c1d21', Light: '#e8e9ec', Sky: '#a9c8e2', Night: '#0b0c10' }
 
 function Refit({ fitKey }) {
   const bounds = useBounds()
@@ -21,26 +24,27 @@ function Stats({ target, deps, onStats }) {
   return null
 }
 
-function Toggle({ label, checked, onChange }) {
+function ToolButton({ label, active, onClick, children }) {
   return (
-    <label className="control row">
-      <span>{label}</span>
-      <input type="checkbox" className="toggle" checked={checked} onChange={(e) => onChange(e.target.checked)} />
-    </label>
+    <button className={`tool ${active ? 'on' : ''}`} onClick={onClick} title={label} aria-label={label}
+      aria-pressed={active === undefined ? undefined : active}>
+      {children}
+    </button>
   )
 }
 
-export default function ModelViewer({ model, onBack }) {
+export default function ModelViewer({ model }) {
   const [params, setParams] = useState(() => defaultParams(model))
   const [view, setView] = useState({ wireframe: false, autoRotate: true, grid: true, background: 'Studio' })
-  const [overlay, setOverlay] = useState({ show: false, opacity: 0.5 })
-  const [stats, setStats] = useState({ triangles: 0, meshes: 0 })
+  const [stats, setStats] = useState({ triangles: 0, vertices: 0, meshes: 0 })
   const [fitKey, setFitKey] = useState(0)
+  const [copied, setCopied] = useState(false)
   const groupRef = useRef()
+  const stageRef = useRef()
   const r3f = useRef() // { gl, scene, camera } from onCreated
 
   const setParam = useCallback((k, v) => setParams((p) => ({ ...p, [k]: v })), [])
-  const setViewKey = (k) => (v) => setView((s) => ({ ...s, [k]: v }))
+  const flip = (k) => () => setView((s) => ({ ...s, [k]: !s[k] }))
   const { Component } = model
   const bg = BACKGROUNDS[view.background]
   const light = view.background === 'Light' || view.background === 'Sky'
@@ -52,10 +56,26 @@ export default function ModelViewer({ model, onBack }) {
     gl.render(scene, camera)
     exportPNG(gl.domElement, `${model.id}.png`)
   }
+  const fullscreen = () => {
+    if (document.fullscreenElement) document.exitFullscreen()
+    else stageRef.current?.requestFullscreen?.()
+  }
+  const copy = async () => {
+    await navigator.clipboard.writeText(jsxSnippet(model, params))
+    setCopied(true)
+    setTimeout(() => setCopied(false), 1500)
+  }
+
+  const specs = [
+    ['Triangles', stats.triangles],
+    ['Vertices', stats.vertices],
+    ['Meshes', stats.meshes],
+    ['Parameters', Object.keys(model.params).length],
+  ]
 
   return (
     <main className="viewer">
-      <div className="stage" style={{ background: bg }}>
+      <div className="stage" ref={stageRef} style={{ background: bg }}>
         <Canvas
           shadows
           dpr={[1, 2]}
@@ -91,76 +111,57 @@ export default function ModelViewer({ model, onBack }) {
             <Grid
               infiniteGrid fadeDistance={22} fadeStrength={4}
               cellSize={0.5} sectionSize={2}
-              cellColor={light ? '#b9bfcc' : '#2c3140'} sectionColor={light ? '#8f97a8' : '#3d4459'}
+              cellColor={light ? '#b9bcc4' : '#2b2d33'} sectionColor={light ? '#8e929c' : '#3b3e46'}
             />
           )}
           <OrbitControls makeDefault autoRotate={view.autoRotate} autoRotateSpeed={1.2} minDistance={0.5} maxPolarAngle={Math.PI / 2.05} />
         </Canvas>
 
-        {overlay.show && model.reference && (
-          <img className="ref-overlay" src={model.reference} alt="" style={{ opacity: overlay.opacity }} />
-        )}
-
-        <div className="stage-hud">
-          <button className="btn ghost" onClick={onBack}>← Library</button>
-          <div className="hud-stats">
-            <span><b>{stats.triangles.toLocaleString()}</b> tris</span>
-            <span><b>{stats.meshes}</b> meshes</span>
-          </div>
+        <div className="toolbar" role="toolbar" aria-label="Viewer">
+          <ToolButton label="Frame model" onClick={() => setFitKey((k) => k + 1)}><FrameIcon /></ToolButton>
+          <ToolButton label="Auto-rotate" active={view.autoRotate} onClick={flip('autoRotate')}><RotateIcon /></ToolButton>
+          <ToolButton label="Wireframe" active={view.wireframe} onClick={flip('wireframe')}><WireframeIcon /></ToolButton>
+          <ToolButton label="Grid" active={view.grid} onClick={flip('grid')}><GridIcon /></ToolButton>
+          <span className="tool-sep" aria-hidden />
+          {Object.entries(BACKGROUNDS).map(([name, c]) => (
+            <button key={name} className={`bg-dot ${view.background === name ? 'on' : ''}`} style={{ background: c }}
+              title={`${name} background`} aria-label={`${name} background`} aria-pressed={view.background === name}
+              onClick={() => setView((s) => ({ ...s, background: name }))} />
+          ))}
+          <span className="tool-sep" aria-hidden />
+          <ToolButton label="Screenshot" onClick={screenshot}><CameraIcon /></ToolButton>
+          <ToolButton label="Fullscreen" onClick={fullscreen}><ExpandIcon /></ToolButton>
         </div>
       </div>
 
       <aside className="sidebar">
-        <section className="panel">
-          <div className="model-head">
-            <span className="chip">{model.category}</span>
-            <h2>{model.name}</h2>
-            <p className="muted small">{model.description}</p>
-            <div className="tags">{model.tags.map((t) => <span key={t} className="tag">#{t}</span>)}</div>
+        <section className="section info">
+          <span className="eyebrow">{model.category}</span>
+          <h1>{model.name}</h1>
+          <p className="subtle">{model.description}</p>
+          <dl className="specs">
+            {specs.map(([k, v]) => (
+              <div key={k}><dt>{k}</dt><dd>{v.toLocaleString()}</dd></div>
+            ))}
+          </dl>
+          <div className="actions">
+            <button className="btn primary" onClick={() => exportGLB(groupRef.current, `${model.id}.glb`)}>
+              <DownloadIcon />Download .glb
+            </button>
+            <button className="btn" onClick={copy}>
+              {copied ? <CheckIcon /> : <CopyIcon />}{copied ? 'Copied' : 'Copy JSX'}
+            </button>
           </div>
         </section>
-
-        {model.reference && (
-          <section className="panel">
-            <div className="panel-head"><h3>Reference</h3></div>
-            <img className="ref-thumb" src={model.reference} alt={`${model.name} reference`} loading="lazy" />
-            <Toggle label="Overlay on view" checked={overlay.show} onChange={(show) => setOverlay((o) => ({ ...o, show }))} />
-            {overlay.show && (
-              <label className="control">
-                <span className="row"><span>Opacity</span><code>{overlay.opacity}</code></span>
-                <input type="range" min={0.1} max={1} step={0.05} value={overlay.opacity}
-                  onChange={(e) => setOverlay((o) => ({ ...o, opacity: parseFloat(e.target.value) }))} />
-              </label>
-            )}
-          </section>
-        )}
 
         <Inspector model={model} params={params} setParam={setParam} resetParams={() => setParams(defaultParams(model))} />
 
-        <section className="panel">
-          <div className="panel-head"><h3>View</h3></div>
-          <Toggle label="Wireframe" checked={view.wireframe} onChange={setViewKey('wireframe')} />
-          <Toggle label="Auto-rotate" checked={view.autoRotate} onChange={setViewKey('autoRotate')} />
-          <Toggle label="Grid" checked={view.grid} onChange={setViewKey('grid')} />
-          <div className="control row">
-            <span>Background</span>
-            <div className="swatches">
-              {Object.entries(BACKGROUNDS).map(([name, c]) => (
-                <button key={name} title={name} className={`swatch ${view.background === name ? 'active' : ''}`}
-                  style={{ background: c }} onClick={() => setViewKey('background')(name)} />
-              ))}
-            </div>
-          </div>
-          <button className="btn wide ghost" onClick={() => setFitKey((k) => k + 1)}>Frame model</button>
-        </section>
-
-        <section className="panel">
-          <div className="panel-head"><h3>Export</h3></div>
-          <div className="btn-row">
-            <button className="btn" onClick={() => exportGLB(groupRef.current, `${model.id}.glb`)}>Download .glb</button>
-            <button className="btn" onClick={screenshot}>Screenshot</button>
-          </div>
-        </section>
+        {model.tags.length > 0 && (
+          <section className="section">
+            <div className="section-head"><h2>Tags</h2></div>
+            <div className="tags">{model.tags.map((t) => <span key={t} className="tag">{t}</span>)}</div>
+          </section>
+        )}
       </aside>
     </main>
   )

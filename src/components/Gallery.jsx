@@ -1,10 +1,12 @@
-import { memo, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { Canvas, useFrame } from '@react-three/fiber'
 import { Center, PerspectiveCamera, View } from '@react-three/drei'
 import { categories, categoryCounts, defaultParams, models } from '../models'
 import { useInView } from '../lib/hooks'
+import { countStats } from '../lib/exporters'
 import ErrorBoundary from '../lib/ErrorBoundary'
+import { SearchIcon } from './icons'
 
 function Spin({ active, children }) {
   const ref = useRef()
@@ -19,9 +21,10 @@ const _size = new THREE.Vector3()
  * Scales its children so their largest dimension is `size` units and lifts
  * them so the group sits on y = 0. Deterministic, so a fixed camera frames
  * every model the same way (drei's <Bounds> fits before a lazily mounted
- * <View> knows its size, which zoomed the thumbnails in).
+ * <View> knows its size, which zoomed the thumbnails in). Also reports the
+ * triangle count once the model is built.
  */
-function FitToSize({ size = 1.6, children }) {
+function FitToSize({ size = 1.6, onStats, children }) {
   const ref = useRef()
   useLayoutEffect(() => {
     const g = ref.current
@@ -34,12 +37,13 @@ function FitToSize({ size = 1.6, children }) {
     const s = size / Math.max(_size.x, _size.y, _size.z, 1e-6)
     g.scale.setScalar(s)
     g.position.y = -_box.min.y * s
+    onStats?.(countStats(g))
   })
   return <group ref={ref}>{children}</group>
 }
 
 /** Thumbnail scene. Mounted only while the card is near the viewport. */
-function CardScene({ model, hovered }) {
+function CardScene({ model, hovered, onStats }) {
   const params = useMemo(() => defaultParams(model), [model])
   const { Component } = model
   return (
@@ -49,7 +53,7 @@ function CardScene({ model, hovered }) {
       <hemisphereLight args={['#ffffff', '#5a5a70', 1.1]} />
       <directionalLight position={[5, 8, 4]} intensity={1.8} />
       <Spin active={hovered}>
-        <FitToSize>
+        <FitToSize onStats={onStats}>
           <Center top><Component {...params} /></Center>
         </FitToSize>
       </Spin>
@@ -57,72 +61,116 @@ function CardScene({ model, hovered }) {
   )
 }
 
+const statCache = new Map() // model id -> triangle count, kept when cards scroll out
+
 const ModelCard = memo(function ModelCard({ model, onSelect }) {
   const [hovered, setHovered] = useState(false)
+  const [tris, setTris] = useState(() => statCache.get(model.id))
   const ref = useRef()
   const inView = useInView(ref)
+  const onStats = (s) => {
+    if (statCache.get(model.id) === s.triangles) return
+    statCache.set(model.id, s.triangles)
+    setTris(s.triangles)
+  }
   return (
-    <button
+    <a
       ref={ref}
       className="card"
-      onClick={() => onSelect(model.id)}
+      href={`#/model/${encodeURIComponent(model.id)}`}
+      onClick={(e) => { if (!e.metaKey && !e.ctrlKey) { e.preventDefault(); onSelect(model.id) } }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
       <div className="card-view">
         {inView && (
-          <ErrorBoundary name={model.name} fallback={<div className="card-error">Render error</div>}>
+          <ErrorBoundary name={model.name} fallback={<div className="card-error">Could not render</div>}>
             <View className="card-view-port">
-              <CardScene model={model} hovered={hovered} />
+              <CardScene model={model} hovered={hovered} onStats={onStats} />
             </View>
           </ErrorBoundary>
         )}
+        <span className="card-badge">{model.category}</span>
       </div>
       <div className="card-meta">
-        <div className="card-title">
-          <strong>{model.name}</strong>
-          <span className="chip">{model.category}</span>
-        </div>
-        <p className="muted small">{model.description}</p>
+        <span className="card-name">{model.name}</span>
+        <span className="card-stat">{tris != null ? `${tris.toLocaleString()} tris` : ''}</span>
       </div>
-    </button>
+    </a>
   )
 })
+
+const SORTS = { name: 'Name', category: 'Category' }
 
 export default function Gallery({ onSelect }) {
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState('All')
+  const [sort, setSort] = useState('name')
+  const searchRef = useRef()
+
+  // "/" focuses search, as on most asset libraries.
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === '/' && document.activeElement !== searchRef.current) {
+        e.preventDefault()
+        searchRef.current?.focus()
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
-    return models.filter((m) =>
+    const list = models.filter((m) =>
       (category === 'All' || m.category === category) && (!q || m.searchText.includes(q)))
-  }, [query, category])
+    const byName = (a, b) => a.name.localeCompare(b.name)
+    return list.sort(sort === 'category' ? (a, b) => a.category.localeCompare(b.category) || byName(a, b) : byName)
+  }, [query, category, sort])
 
   return (
     <main className="gallery">
-      <div className="toolbar">
-        <input
-          className="search"
-          type="search"
-          placeholder="Search models, tags…"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-        />
-        <div className="chips">
+      <div className="gallery-head">
+        <div>
+          <h1>Models</h1>
+          <p className="subtle">Procedural low-poly assets. Open one to tweak it and download a .glb.</p>
+        </div>
+        <label className="search">
+          <SearchIcon />
+          <input
+            ref={searchRef}
+            type="search"
+            placeholder="Search models and tags"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            aria-label="Search models"
+          />
+          <kbd>/</kbd>
+        </label>
+      </div>
+
+      <div className="filterbar">
+        <div className="tabs" role="tablist">
           {['All', ...categories].map((c) => (
-            <button key={c} className={`chip-btn ${c === category ? 'active' : ''}`} onClick={() => setCategory(c)}>
+            <button key={c} role="tab" aria-selected={c === category}
+              className={`tab ${c === category ? 'active' : ''}`} onClick={() => setCategory(c)}>
               {c}
-              <span className="count">{c === 'All' ? models.length : categoryCounts[c]}</span>
+              <span className="tab-count">{c === 'All' ? models.length : categoryCounts[c]}</span>
             </button>
           ))}
         </div>
+        <label className="sort">
+          <span className="subtle">Sort</span>
+          <select value={sort} onChange={(e) => setSort(e.target.value)}>
+            {Object.entries(SORTS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+          </select>
+        </label>
       </div>
 
       {models.length === 0
-        ? <p className="empty">The library is empty. Upload a reference image to start building models.</p>
+        ? <div className="empty"><p>The library is empty.</p></div>
         : filtered.length === 0
-        ? <p className="empty">No models match “{query}”.</p>
+        ? <div className="empty"><p>No models match “{query}”.</p><button className="link" onClick={() => { setQuery(''); setCategory('All') }}>Clear filters</button></div>
         : (
           <div className="grid">
             {filtered.map((m) => <ModelCard key={m.id} model={m} onSelect={onSelect} />)}
