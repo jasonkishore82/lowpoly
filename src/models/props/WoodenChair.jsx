@@ -47,7 +47,8 @@ export default function WoodenChair({
   const slatW = 2 * LX - 0.02
 
   const geo = useGeometry(() => ({
-    seat: [0, 1].map((i) => board([W / 2 - 0.003, T, D], { seed: seed * 7 + i, wobble: 0.05, segs: 2 })),
+    // The two seat planks meet edge to edge: no wobble across X, or the seam opens.
+    seat: [0, 1].map((i) => board([W / 2 - 0.0005, T, D], { seed: seed * 7 + i, wobble: [0, 0.05, 0], segs: 2 })),
     front: [0, 1].map((i) => board([LEG, legH, LEG], { seed: seed * 11 + i, wobble: 0.08, segs: 2 })),
     post: [0, 1].map((i) => board([LEG, S + backLen, LEG * 1.05], { seed: seed * 13 + i, wobble: 0.06, segs: 3 })),
     apronX: board([2 * LX, 0.06, 0.025], { seed: seed + 3, wobble: 0.04, segs: 1 }),

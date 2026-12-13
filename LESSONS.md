@@ -9,6 +9,34 @@ Format: date · model or area · what went wrong · rule.
 
 ---
 
+## 2026-12-13 · Wooden Chair · see-through seam between the seat planks
+- **What went wrong:** the two seat planks were built with `board()`, which jittered every
+  short side, including the edges where the planks meet. The edges wandered apart and
+  opened a gap you could see the floor through.
+- **Rule:** never jitter a face that butts against another part. Pass `board()` a per-axis
+  `wobble` with 0 across the joint (`wobble: [0, 0.05, 0]`) and size the parts to meet.
+  Gaps between planks must be deliberate and set by a constant, never left to random jitter.
+
+## 2026-12-13 · Kindling · sticks floating above the pile
+- **What went wrong:** each stick's end heights were typed in by eye from the front and
+  side views. Without a check that anything held them up, the raised sticks hovered over
+  the ones below with visible gaps, and some cap corners poked into the ground.
+- **Rule:** stacked or piled loose parts (sticks, logs, stones, sacks) are **placed by a
+  settling pass**, never by typed heights. Drop each part in order onto the ground and the
+  parts already placed, and let it rest on its two lowest supports with its centre between
+  them. Overlap contacts by ~10% of the thickness so jitter can't open hairline gaps, and
+  bake the parts to world space and clamp to y >= 0 so nothing pierces the ground. Check
+  side views for daylight under every raised part.
+
+## 2026-12-13 · Horse · tail buried in the rump looked like a black crack
+- **What went wrong:** the tail path started inside the body and ran down through the rump,
+  so only a thin dark edge of it poked out of the brown surface. Seen from behind it read as
+  a black slit in the rump, not a tail.
+- **Rule:** an appendage (tail, ear, branch stub, handle) has its root **just inside** the
+  surface and every other section **clear outside** it. Check the join against the reference
+  view that shows it best (here the back view), and look at the model from behind and below,
+  not only from the default angle.
+
 ## 2026-12-13 · Reference watchdog · overwrote a reference on its first run
 - **What went wrong:** the drop-folder watchdog renamed files by keyword and used
   `rename` onto `<id>.png` without checking for an existing file. A plank-roof stall sheet
