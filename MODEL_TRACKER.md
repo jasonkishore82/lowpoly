@@ -27,10 +27,10 @@ Reference: `public/references/medieval-market.png` · Received: 2026-12-13 · Pa
 
 | # | Name | Component | Category | Phase | Status | File | Tris |
 |---|------|-----------|----------|-------|--------|------|------|
-| 8 | Barrel | `Barrel` | Containers | 1 | ⚠️ needs review | `src/models/containers/Barrel.jsx` | 176 |
+| 8 | Barrel | `Barrel` | Containers | 1 | ✅ done | `src/models/containers/Barrel.jsx` | 176 |
 | 10 | Crate | `Crate` | Containers | 1 | ✅ done | `src/models/containers/Crate.jsx` | 252 |
 | 11 | Open Crate | `OpenCrate` | Containers | 1 | ✅ done | `src/models/containers/OpenCrate.jsx` | 156 (empty) · 476 (fish, M budget) · 276 (cabbages) |
-| 16 | Water Bucket | `Bucket` | Containers | 1 | ⚠️ needs review | `src/models/containers/Bucket.jsx` | 342 (M, water mesh) · 282 without water |
+| 16 | Water Bucket | `Bucket` | Containers | 1 | ✅ done | `src/models/containers/Bucket.jsx` | 342 (M, water mesh) · 282 without water |
 | 13 | Clay Pot | `ClayPot` | Containers | 2 | ⬜ todo |  |  |
 | 14 | Broken Pot | `BrokenPot` | Containers | 2 | ⬜ todo |  |  |
 | 15 | Filled Storage Pot | `StoragePot` | Containers | 2 | ⚠️ needs review | `src/models/containers/StoragePot.jsx` | ~260 |
@@ -38,19 +38,19 @@ Reference: `public/references/medieval-market.png` · Received: 2026-12-13 · Pa
 | 6 | Fence Section | `Fence` | Structures | 3 | ⚠️ needs review | `src/models/structures/Fence.jsx` | 72 |
 | 4 | Wooden Ladder | `Ladder` | Structures | 3 | ⚠️ needs review | `src/models/structures/Ladder.jsx` | 136 |
 | 7 | Signpost | `Signpost` | Structures | 3 | ⚠️ needs review | `src/models/structures/Signpost.jsx` | 144 |
-| 5 | Wooden Stairs | `WoodenStairs` | Structures | 3 | ⚠️ needs review | `src/models/structures/WoodenStairs.jsx` | 212 (both rails) · 176 (one) |
+| 5 | Wooden Stairs | `WoodenStairs` | Structures | 3 | ✅ done | `src/models/structures/WoodenStairs.jsx` | 212 (both rails) · 176 (one) |
 | 18 | Hay Bale | `HayBale` | Props | 4 | ⚠️ needs review | `src/models/props/HayBale.jsx` | ~976 |
 | 21 | Hollow Log | `HollowLog` | Props | 4 | ⚠️ needs review | `src/models/props/HollowLog.jsx` | ~150 |
 | 22 | Firewood Bundle | `Firewood` | Props | 4 | ⚠️ needs review | `src/models/props/Firewood.jsx` | ~330 |
-| 23 | Chopping Stump | `ChoppingStump` | Props | 4 | ⚠️ needs review | `src/models/props/ChoppingStump.jsx` | ~420 |
+| 23 | Chopping Stump | `ChoppingStump` | Props | 4 | ✅ done | `src/models/props/ChoppingStump.jsx` | ~420 |
 | 24 | Kindling Sticks | `Kindling` | Props | 4 | ⚠️ needs review | `src/models/props/Kindling.jsx` | ~300 |
 | 20 | Campfire | `Campfire` | Props | 5 | ⚠️ needs review | `src/models/props/Campfire.jsx` | ~1,150 |
 | 19 | Log Pile | `LogPile` | Props | 5 | ⚠️ needs review | `src/models/props/LogPile.jsx` | ~700 |
-| 9 | Barrel Stack | `BarrelStack` | Containers | 5 | ⚠️ needs review | `src/models/containers/BarrelStack.jsx` | 1,056 (6 × Barrel) |
-| 3 | Hide Drying Rack | `HideRack` | Structures | 5 | ⚠️ needs review | `src/models/structures/HideRack.jsx` | ~196 |
-| 17 | Spit Roast | `SpitRoast` | Props | 6 | ⚠️ needs review | `src/models/props/SpitRoast.jsx` | ~1,420 |
+| 9 | Barrel Stack | `BarrelStack` | Containers | 5 | ✅ done | `src/models/containers/BarrelStack.jsx` | 1,056 (6 × Barrel) |
+| 3 | Hide Drying Rack | `HideRack` | Structures | 5 | ✅ done | `src/models/structures/HideRack.jsx` | ~196 |
+| 17 | Spit Roast | `SpitRoast` | Props | 6 | ✅ done | `src/models/props/SpitRoast.jsx` | ~1,420 |
 | 2 | Plank-Roof Stall | `PlankStall` | Structures | 7 | ⚠️ needs review | `src/models/structures/PlankStall.jsx` | ~960 (incl. 4 Open Crates) |
-| 1 | Awning Market Stall | `MarketStall` | Structures | 8 | ⚠️ needs review | `src/models/structures/MarketStall.jsx` | ~1,200 |
+| 1 | Awning Market Stall | `MarketStall` | Structures | 8 | ✅ done | `src/models/structures/MarketStall.jsx` | ~1,200 |
 
 Notes:
 - Phase 1 verified by `npx vite build` and a node triangle count. The browser extension was not connected, so the gallery render was not checked visually.
@@ -70,3 +70,11 @@ Reference: `public/references/<sheet-name>.png` · Received: YYYY-MM-DD
 |---|------|-----------|----------|-------|--------|------|------|
 | 1 |  |  |  | 1 | ⬜ todo |  |  |
 -->
+
+## Countryside (pack 2) · [MODEL_PACK_2.md](MODEL_PACK_2.md)
+
+Built: 1 / 41
+
+| # | Model | Component | Category | Phase | Status | File | Triangles |
+|---|-------|-----------|----------|-------|--------|------|-----------|
+| 40 | Horse | `Horse` | Animals | 8 | ⚠️ needs review | `src/models/animals/Horse.jsx` | 1,046 (L) · standing pose; grazing and lying to come |

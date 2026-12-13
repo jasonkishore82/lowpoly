@@ -1,0 +1,330 @@
+[
+  {
+    "order": 1,
+    "model_id": "pine-tree",
+    "phase": 1,
+    "save_as": "public/references/countryside/pine-tree.png",
+    "aspect_ratio": "2:1",
+    "prompt": "Product turnaround sheet of a single low-poly 3D model: a tall pine tree: a thin six-sided brown trunk and about eight stacked tiers of separate flat drooping needle blades fanning outward and down, tiers narrowing to a sharp tip. Eight views of the same object arranged in a 4x2 grid, each clearly separated and labelled: front view, back view, left side view, right side view, front-left three-quarter view, back-right three-quarter view, top-down view, low front three-quarter view. The object is centred and at the same scale in every cell. Faceted flat-shaded low-poly style, hard edges, no textures, solid colours only: #5cc75a light green, #3fa46a mid green, #8a5a3c trunk. Plain light-grey studio background, soft even lighting, no shadows on the ground, no other objects, no text except the view labels."
+  },
+  {
+    "order": 2,
+    "model_id": "fir-tree",
+    "phase": 1,
+    "save_as": "public/references/countryside/fir-tree.png",
+    "aspect_ratio": "2:1",
+    "prompt": "Product turnaround sheet of a single low-poly 3D model: a small fir tree: three solid faceted cones stacked and overlapping, each smaller than the one below, on a very short brown trunk. Eight views of the same object arranged in a 4x2 grid, each clearly separated and labelled: front view, back view, left side view, right side view, front-left three-quarter view, back-right three-quarter view, top-down view, low front three-quarter view. The object is centred and at the same scale in every cell. Faceted flat-shaded low-poly style, hard edges, no textures, solid colours only: #57c95a green, #2f8f4f dark green, #8a5a3c trunk. Plain light-grey studio background, soft even lighting, no shadows on the ground, no other objects, no text except the view labels."
+  },
+  {
+    "order": 3,
+    "model_id": "poplar-tree",
+    "phase": 1,
+    "save_as": "public/references/countryside/poplar-tree.png",
+    "aspect_ratio": "2:1",
+    "prompt": "Product turnaround sheet of a single low-poly 3D model: a tall narrow poplar tree: one long slender faceted column of foliage, slightly bulging in the middle and pointed at the top, on a short brown trunk. Eight views of the same object arranged in a 4x2 grid, each clearly separated and labelled: front view, back view, left side view, right side view, front-left three-quarter view, back-right three-quarter view, top-down view, low front three-quarter view. The object is centred and at the same scale in every cell. Faceted flat-shaded low-poly style, hard edges, no textures, solid colours only: #b5c43a yellow-green, #8a5a3c trunk. Plain light-grey studio background, soft even lighting, no shadows on the ground, no other objects, no text except the view labels."
+  },
+  {
+    "order": 4,
+    "model_id": "broadleaf-tree",
+    "phase": 1,
+    "save_as": "public/references/countryside/broadleaf-tree.png",
+    "aspect_ratio": "2:1",
+    "prompt": "Product turnaround sheet of a single low-poly 3D model: a broadleaf deciduous tree: a short brown trunk that forks into two or three branches, carrying a rounded canopy made of five overlapping lumpy faceted foliage clumps. Eight views of the same object arranged in a 4x2 grid, each clearly separated and labelled: front view, back view, left side view, right side view, front-left three-quarter view, back-right three-quarter view, top-down view, low front three-quarter view. The object is centred and at the same scale in every cell. Faceted flat-shaded low-poly style, hard edges, no textures, solid colours only: #6fd36a light green, #4fb357 green, #7a4b33 trunk. Plain light-grey studio background, soft even lighting, no shadows on the ground, no other objects, no text except the view labels."
+  },
+  {
+    "order": 5,
+    "model_id": "dead-tree",
+    "phase": 1,
+    "save_as": "public/references/countryside/dead-tree.png",
+    "aspect_ratio": "2:1",
+    "prompt": "Product turnaround sheet of a single low-poly 3D model: a bare dead tree with no leaves: a thin crooked brown trunk splitting into several thin angular branches that fork again into twigs. Eight views of the same object arranged in a 4x2 grid, each clearly separated and labelled: front view, back view, left side view, right side view, front-left three-quarter view, back-right three-quarter view, top-down view, low front three-quarter view. The object is centred and at the same scale in every cell. Faceted flat-shaded low-poly style, hard edges, no textures, solid colours only: #7a4b3a bark. Plain light-grey studio background, soft even lighting, no shadows on the ground, no other objects, no text except the view labels."
+  },
+  {
+    "order": 6,
+    "model_id": "broken-trunk",
+    "phase": 1,
+    "save_as": "public/references/countryside/broken-trunk.png",
+    "aspect_ratio": "2:1",
+    "prompt": "Product turnaround sheet of a single low-poly 3D model: a broken tree trunk: a short brown trunk snapped off with a jagged splintered top, one small side branch stub, and three or four roots flaring out at the base. Eight views of the same object arranged in a 4x2 grid, each clearly separated and labelled: front view, back view, left side view, right side view, front-left three-quarter view, back-right three-quarter view, top-down view, low front three-quarter view. The object is centred and at the same scale in every cell. Faceted flat-shaded low-poly style, hard edges, no textures, solid colours only: #8a5a44 bark. Plain light-grey studio background, soft even lighting, no shadows on the ground, no other objects, no text except the view labels."
+  },
+  {
+    "order": 7,
+    "model_id": "bush",
+    "phase": 1,
+    "save_as": "public/references/countryside/bush.png",
+    "aspect_ratio": "2:1",
+    "prompt": "Product turnaround sheet of a single low-poly 3D model: a round low-poly bush: a lumpy faceted ball of foliage made of a few overlapping clumps, sitting directly on the ground. Eight views of the same object arranged in a 4x2 grid, each clearly separated and labelled: front view, back view, left side view, right side view, front-left three-quarter view, back-right three-quarter view, top-down view, low front three-quarter view. The object is centred and at the same scale in every cell. Faceted flat-shaded low-poly style, hard edges, no textures, solid colours only: #5cc75a green, #f0b43a autumn yellow, #f07a2a orange. Plain light-grey studio background, soft even lighting, no shadows on the ground, no other objects, no text except the view labels."
+  },
+  {
+    "order": 8,
+    "model_id": "grass-tuft",
+    "phase": 1,
+    "save_as": "public/references/countryside/grass-tuft.png",
+    "aspect_ratio": "2:1",
+    "prompt": "Product turnaround sheet of a single low-poly 3D model: a small tuft of grass: eight to twelve thin pointed flat blades fanning upward and outward from one point. Eight views of the same object arranged in a 4x2 grid, each clearly separated and labelled: front view, back view, left side view, right side view, front-left three-quarter view, back-right three-quarter view, top-down view, low front three-quarter view. The object is centred and at the same scale in every cell. Faceted flat-shaded low-poly style, hard edges, no textures, solid colours only: #5cbf4a green. Plain light-grey studio background, soft even lighting, no shadows on the ground, no other objects, no text except the view labels."
+  },
+  {
+    "order": 9,
+    "model_id": "leafy-plant",
+    "phase": 1,
+    "save_as": "public/references/countryside/leafy-plant.png",
+    "aspect_ratio": "2:1",
+    "prompt": "Product turnaround sheet of a single low-poly 3D model: a small leafy ground plant: a low rosette of five broad flat pointed leaves spreading out from the centre. Eight views of the same object arranged in a 4x2 grid, each clearly separated and labelled: front view, back view, left side view, right side view, front-left three-quarter view, back-right three-quarter view, top-down view, low front three-quarter view. The object is centred and at the same scale in every cell. Faceted flat-shaded low-poly style, hard edges, no textures, solid colours only: #4fc35a green, #3a9a48 dark green. Plain light-grey studio background, soft even lighting, no shadows on the ground, no other objects, no text except the view labels."
+  },
+  {
+    "order": 10,
+    "model_id": "rock-scatter",
+    "phase": 2,
+    "save_as": "public/references/countryside/rock-scatter.png",
+    "aspect_ratio": "2:1",
+    "prompt": "Product turnaround sheet of a single low-poly 3D model: a small scatter of six faceted pebbles and stones of different sizes lying close together. Eight views of the same object arranged in a 4x2 grid, each clearly separated and labelled: front view, back view, left side view, right side view, front-left three-quarter view, back-right three-quarter view, top-down view, low front three-quarter view. The object is centred and at the same scale in every cell. Faceted flat-shaded low-poly style, hard edges, no textures, solid colours only: #b4b4b2 grey, #f0f0f0 white. Plain light-grey studio background, soft even lighting, no shadows on the ground, no other objects, no text except the view labels."
+  },
+  {
+    "order": 11,
+    "model_id": "boulder-cluster",
+    "phase": 2,
+    "save_as": "public/references/countryside/boulder-cluster.png",
+    "aspect_ratio": "2:1",
+    "prompt": "Product turnaround sheet of a single low-poly 3D model: a cluster of four large blocky faceted boulders of different sizes pushed together, one tinted cool blue-grey, with a few small chips at the foot. Eight views of the same object arranged in a 4x2 grid, each clearly separated and labelled: front view, back view, left side view, right side view, front-left three-quarter view, back-right three-quarter view, top-down view, low front three-quarter view. The object is centred and at the same scale in every cell. Faceted flat-shaded low-poly style, hard edges, no textures, solid colours only: #d8d8d6 pale grey, #b9c7d2 blue-grey. Plain light-grey studio background, soft even lighting, no shadows on the ground, no other objects, no text except the view labels."
+  },
+  {
+    "order": 12,
+    "model_id": "stone-slabs",
+    "phase": 2,
+    "save_as": "public/references/countryside/stone-slabs.png",
+    "aspect_ratio": "2:1",
+    "prompt": "Product turnaround sheet of a single low-poly 3D model: two thick flat rectangular stone slabs with chamfered edges, one stacked on the other and offset sideways. Eight views of the same object arranged in a 4x2 grid, each clearly separated and labelled: front view, back view, left side view, right side view, front-left three-quarter view, back-right three-quarter view, top-down view, low front three-quarter view. The object is centred and at the same scale in every cell. Faceted flat-shaded low-poly style, hard edges, no textures, solid colours only: #9c9c9a grey, #858583 dark grey. Plain light-grey studio background, soft even lighting, no shadows on the ground, no other objects, no text except the view labels."
+  },
+  {
+    "order": 13,
+    "model_id": "rock-ledge",
+    "phase": 2,
+    "save_as": "public/references/countryside/rock-ledge.png",
+    "aspect_ratio": "2:1",
+    "prompt": "Product turnaround sheet of a single low-poly 3D model: a long flat rock ledge: a wide low slab with chipped faceted edges and a smaller raised stepped block on top at one end. Eight views of the same object arranged in a 4x2 grid, each clearly separated and labelled: front view, back view, left side view, right side view, front-left three-quarter view, back-right three-quarter view, top-down view, low front three-quarter view. The object is centred and at the same scale in every cell. Faceted flat-shaded low-poly style, hard edges, no textures, solid colours only: #9a9a98 grey, #b8b8b6 light grey. Plain light-grey studio background, soft even lighting, no shadows on the ground, no other objects, no text except the view labels."
+  },
+  {
+    "order": 14,
+    "model_id": "boulder-outcrop",
+    "phase": 2,
+    "save_as": "public/references/countryside/boulder-outcrop.png",
+    "aspect_ratio": "2:1",
+    "prompt": "Product turnaround sheet of a single low-poly 3D model: a large rounded rock outcrop: a big lumpy faceted mass with a flat stepped crown on top. Eight views of the same object arranged in a 4x2 grid, each clearly separated and labelled: front view, back view, left side view, right side view, front-left three-quarter view, back-right three-quarter view, top-down view, low front three-quarter view. The object is centred and at the same scale in every cell. Faceted flat-shaded low-poly style, hard edges, no textures, solid colours only: #a3a3a1 grey. Plain light-grey studio background, soft even lighting, no shadows on the ground, no other objects, no text except the view labels."
+  },
+  {
+    "order": 15,
+    "model_id": "rock-pillar",
+    "phase": 2,
+    "save_as": "public/references/countryside/rock-pillar.png",
+    "aspect_ratio": "2:1",
+    "prompt": "Product turnaround sheet of a single low-poly 3D model: a tall rock pillar: a tall cracked faceted block with a sloped top, a smaller block leaning against one side and a low step at the front. Eight views of the same object arranged in a 4x2 grid, each clearly separated and labelled: front view, back view, left side view, right side view, front-left three-quarter view, back-right three-quarter view, top-down view, low front three-quarter view. The object is centred and at the same scale in every cell. Faceted flat-shaded low-poly style, hard edges, no textures, solid colours only: #a8a8a6 grey, #8e8e8c dark grey. Plain light-grey studio background, soft even lighting, no shadows on the ground, no other objects, no text except the view labels."
+  },
+  {
+    "order": 16,
+    "model_id": "rock-pedestal",
+    "phase": 2,
+    "save_as": "public/references/countryside/rock-pedestal.png",
+    "aspect_ratio": "2:1",
+    "prompt": "Product turnaround sheet of a single low-poly 3D model: a stepped stone pedestal: a cracked squarish block standing on a wide flat slab, with a lower step at the front and a crack line through the slab. Eight views of the same object arranged in a 4x2 grid, each clearly separated and labelled: front view, back view, left side view, right side view, front-left three-quarter view, back-right three-quarter view, top-down view, low front three-quarter view. The object is centred and at the same scale in every cell. Faceted flat-shaded low-poly style, hard edges, no textures, solid colours only: #a6a6a4 grey. Plain light-grey studio background, soft even lighting, no shadows on the ground, no other objects, no text except the view labels."
+  },
+  {
+    "order": 17,
+    "model_id": "rune-stone",
+    "phase": 2,
+    "save_as": "public/references/countryside/rune-stone.png",
+    "aspect_ratio": "2:1",
+    "prompt": "Product turnaround sheet of a single low-poly 3D model: a standing rune stone: a tall roughly shaped faceted stone, narrower at the top, with a simple spiral rune carved into the front face. Eight views of the same object arranged in a 4x2 grid, each clearly separated and labelled: front view, back view, left side view, right side view, front-left three-quarter view, back-right three-quarter view, top-down view, low front three-quarter view. The object is centred and at the same scale in every cell. Faceted flat-shaded low-poly style, hard edges, no textures, solid colours only: #c4c4c8 grey. Plain light-grey studio background, soft even lighting, no shadows on the ground, no other objects, no text except the view labels."
+  },
+  {
+    "order": 18,
+    "model_id": "stone-wall",
+    "phase": 2,
+    "save_as": "public/references/countryside/stone-wall.png",
+    "aspect_ratio": "2:1",
+    "prompt": "Product turnaround sheet of a single low-poly 3D model: a low ruined stone wall: three rows of pale rectangular bricks stacked in a staggered bond, with a stepped broken top and a few loose bricks. Eight views of the same object arranged in a 4x2 grid, each clearly separated and labelled: front view, back view, left side view, right side view, front-left three-quarter view, back-right three-quarter view, top-down view, low front three-quarter view. The object is centred and at the same scale in every cell. Faceted flat-shaded low-poly style, hard edges, no textures, solid colours only: #d6d6dc pale stone. Plain light-grey studio background, soft even lighting, no shadows on the ground, no other objects, no text except the view labels."
+  },
+  {
+    "order": 19,
+    "model_id": "rock-plateau",
+    "phase": 3,
+    "save_as": "public/references/countryside/rock-plateau.png",
+    "aspect_ratio": "2:1",
+    "prompt": "Product turnaround sheet of a single low-poly 3D model: a large rock plateau: a wide craggy faceted mass with steep chipped sides and a roughly flat, uneven top. Eight views of the same object arranged in a 4x2 grid, each clearly separated and labelled: front view, back view, left side view, right side view, front-left three-quarter view, back-right three-quarter view, top-down view, low front three-quarter view. The object is centred and at the same scale in every cell. Faceted flat-shaded low-poly style, hard edges, no textures, solid colours only: #c8c6c8 pale grey. Plain light-grey studio background, soft even lighting, no shadows on the ground, no other objects, no text except the view labels."
+  },
+  {
+    "order": 20,
+    "model_id": "mountain-spire",
+    "phase": 3,
+    "save_as": "public/references/countryside/mountain-spire.png",
+    "aspect_ratio": "2:1",
+    "prompt": "Product turnaround sheet of a single low-poly 3D model: a tall jagged mountain spire: a broad craggy faceted base rising into a single steep pointed peak leaning slightly to one side. Eight views of the same object arranged in a 4x2 grid, each clearly separated and labelled: front view, back view, left side view, right side view, front-left three-quarter view, back-right three-quarter view, top-down view, low front three-quarter view. The object is centred and at the same scale in every cell. Faceted flat-shaded low-poly style, hard edges, no textures, solid colours only: #bebcbe grey. Plain light-grey studio background, soft even lighting, no shadows on the ground, no other objects, no text except the view labels."
+  },
+  {
+    "order": 21,
+    "model_id": "rock-ridge",
+    "phase": 3,
+    "save_as": "public/references/countryside/rock-ridge.png",
+    "aspect_ratio": "2:1",
+    "prompt": "Product turnaround sheet of a single low-poly 3D model: a rocky mountain ridge: a wide faceted mound with three jagged peaks of different heights along its top. Eight views of the same object arranged in a 4x2 grid, each clearly separated and labelled: front view, back view, left side view, right side view, front-left three-quarter view, back-right three-quarter view, top-down view, low front three-quarter view. The object is centred and at the same scale in every cell. Faceted flat-shaded low-poly style, hard edges, no textures, solid colours only: #c4c2c4 grey. Plain light-grey studio background, soft even lighting, no shadows on the ground, no other objects, no text except the view labels."
+  },
+  {
+    "order": 22,
+    "model_id": "waterfall-rock",
+    "phase": 3,
+    "save_as": "public/references/countryside/waterfall-rock.png",
+    "aspect_ratio": "2:1",
+    "prompt": "Product turnaround sheet of a single low-poly 3D model: two smooth faceted rock mounds side by side with a narrow turquoise stream flowing down the gap between them into a small pool at the front. Eight views of the same object arranged in a 4x2 grid, each clearly separated and labelled: front view, back view, left side view, right side view, front-left three-quarter view, back-right three-quarter view, top-down view, low front three-quarter view. The object is centred and at the same scale in every cell. Faceted flat-shaded low-poly style, hard edges, no textures, solid colours only: #a9a7a9 grey, #5fd0e0 turquoise water. Plain light-grey studio background, soft even lighting, no shadows on the ground, no other objects, no text except the view labels."
+  },
+  {
+    "order": 23,
+    "model_id": "wooden-chair",
+    "phase": 4,
+    "save_as": "public/references/countryside/wooden-chair.png",
+    "aspect_ratio": "2:1",
+    "prompt": "Product turnaround sheet of a single low-poly 3D model: a simple wooden chair: a plank seat on four square legs and a back of two vertical posts with two horizontal slats. Eight views of the same object arranged in a 4x2 grid, each clearly separated and labelled: front view, back view, left side view, right side view, front-left three-quarter view, back-right three-quarter view, top-down view, low front three-quarter view. The object is centred and at the same scale in every cell. Faceted flat-shaded low-poly style, hard edges, no textures, solid colours only: #9a5a44 wood. Plain light-grey studio background, soft even lighting, no shadows on the ground, no other objects, no text except the view labels."
+  },
+  {
+    "order": 24,
+    "model_id": "plank-bench",
+    "phase": 4,
+    "save_as": "public/references/countryside/plank-bench.png",
+    "aspect_ratio": "2:1",
+    "prompt": "Product turnaround sheet of a single low-poly 3D model: a long low plank bench: four long boards side by side on four square legs. Eight views of the same object arranged in a 4x2 grid, each clearly separated and labelled: front view, back view, left side view, right side view, front-left three-quarter view, back-right three-quarter view, top-down view, low front three-quarter view. The object is centred and at the same scale in every cell. Faceted flat-shaded low-poly style, hard edges, no textures, solid colours only: #7a4b3a wood. Plain light-grey studio background, soft even lighting, no shadows on the ground, no other objects, no text except the view labels."
+  },
+  {
+    "order": 25,
+    "model_id": "market-table",
+    "phase": 4,
+    "save_as": "public/references/countryside/market-table.png",
+    "aspect_ratio": "2:1",
+    "prompt": "Product turnaround sheet of a single low-poly 3D model: a small plank table with a striped red and green cloth runner draped across the middle, holding three clay pots and two plates. Eight views of the same object arranged in a 4x2 grid, each clearly separated and labelled: front view, back view, left side view, right side view, front-left three-quarter view, back-right three-quarter view, top-down view, low front three-quarter view. The object is centred and at the same scale in every cell. Faceted flat-shaded low-poly style, hard edges, no textures, solid colours only: #8a5a44 wood, #7a1e2a red, #4f9a4a green, #d9825a clay. Plain light-grey studio background, soft even lighting, no shadows on the ground, no other objects, no text except the view labels."
+  },
+  {
+    "order": 26,
+    "model_id": "fishing-table",
+    "phase": 4,
+    "save_as": "public/references/countryside/fishing-table.png",
+    "aspect_ratio": "2:1",
+    "prompt": "Product turnaround sheet of a single low-poly 3D model: a rustic wooden workbench with one tall back post, a small bucket and a little box on its top. Eight views of the same object arranged in a 4x2 grid, each clearly separated and labelled: front view, back view, left side view, right side view, front-left three-quarter view, back-right three-quarter view, top-down view, low front three-quarter view. The object is centred and at the same scale in every cell. Faceted flat-shaded low-poly style, hard edges, no textures, solid colours only: #8a5a44 wood, #5a5a5a metal. Plain light-grey studio background, soft even lighting, no shadows on the ground, no other objects, no text except the view labels."
+  },
+  {
+    "order": 27,
+    "model_id": "fishing-net",
+    "phase": 4,
+    "save_as": "public/references/countryside/fishing-net.png",
+    "aspect_ratio": "2:1",
+    "prompt": "Product turnaround sheet of a single low-poly 3D model: a fishing net heaped loosely on the ground, a criss-cross mesh of thin rope with a few round floats. Eight views of the same object arranged in a 4x2 grid, each clearly separated and labelled: front view, back view, left side view, right side view, front-left three-quarter view, back-right three-quarter view, top-down view, low front three-quarter view. The object is centred and at the same scale in every cell. Faceted flat-shaded low-poly style, hard edges, no textures, solid colours only: #e8cf8a rope, #d9534f floats. Plain light-grey studio background, soft even lighting, no shadows on the ground, no other objects, no text except the view labels."
+  },
+  {
+    "order": 28,
+    "model_id": "dock-lantern",
+    "phase": 4,
+    "save_as": "public/references/countryside/dock-lantern.png",
+    "aspect_ratio": "2:1",
+    "prompt": "Product turnaround sheet of a single low-poly 3D model: a small square lantern: a wooden frame with four pale glass panes, a pointed lid and a ring handle on top. Eight views of the same object arranged in a 4x2 grid, each clearly separated and labelled: front view, back view, left side view, right side view, front-left three-quarter view, back-right three-quarter view, top-down view, low front three-quarter view. The object is centred and at the same scale in every cell. Faceted flat-shaded low-poly style, hard edges, no textures, solid colours only: #5a3a2a frame, #f6e3a0 glass. Plain light-grey studio background, soft even lighting, no shadows on the ground, no other objects, no text except the view labels."
+  },
+  {
+    "order": 29,
+    "model_id": "mooring-post",
+    "phase": 4,
+    "save_as": "public/references/countryside/mooring-post.png",
+    "aspect_ratio": "2:1",
+    "prompt": "Product turnaround sheet of a single low-poly 3D model: a round wooden mooring post with a light cut top and a few wraps of pale rope around it. Eight views of the same object arranged in a 4x2 grid, each clearly separated and labelled: front view, back view, left side view, right side view, front-left three-quarter view, back-right three-quarter view, top-down view, low front three-quarter view. The object is centred and at the same scale in every cell. Faceted flat-shaded low-poly style, hard edges, no textures, solid colours only: #8a5a44 wood, #e8d8b0 rope. Plain light-grey studio background, soft even lighting, no shadows on the ground, no other objects, no text except the view labels."
+  },
+  {
+    "order": 30,
+    "model_id": "dead-brush",
+    "phase": 4,
+    "save_as": "public/references/countryside/dead-brush.png",
+    "aspect_ratio": "2:1",
+    "prompt": "Product turnaround sheet of a single low-poly 3D model: a low tangle of thin bare brown twigs spreading out over the ground like dead brushwood. Eight views of the same object arranged in a 4x2 grid, each clearly separated and labelled: front view, back view, left side view, right side view, front-left three-quarter view, back-right three-quarter view, top-down view, low front three-quarter view. The object is centred and at the same scale in every cell. Faceted flat-shaded low-poly style, hard edges, no textures, solid colours only: #7a4b3a twigs. Plain light-grey studio background, soft even lighting, no shadows on the ground, no other objects, no text except the view labels."
+  },
+  {
+    "order": 31,
+    "model_id": "rowboat",
+    "phase": 5,
+    "save_as": "public/references/countryside/rowboat.png",
+    "aspect_ratio": "2:1",
+    "prompt": "Product turnaround sheet of a single low-poly 3D model: a wooden rowboat: a pointed plank hull with a raised bow, a flat stern, two bench seats across it and a pair of oars resting inside. Eight views of the same object arranged in a 4x2 grid, each clearly separated and labelled: front view, back view, left side view, right side view, front-left three-quarter view, back-right three-quarter view, top-down view, low front three-quarter view. The object is centred and at the same scale in every cell. Faceted flat-shaded low-poly style, hard edges, no textures, solid colours only: #8a5a44 hull, #c49a80 interior. Plain light-grey studio background, soft even lighting, no shadows on the ground, no other objects, no text except the view labels."
+  },
+  {
+    "order": 32,
+    "model_id": "hand-cart",
+    "phase": 5,
+    "save_as": "public/references/countryside/hand-cart.png",
+    "aspect_ratio": "2:1",
+    "prompt": "Product turnaround sheet of a single low-poly 3D model: a two-wheeled wooden hand cart: an open plank box on two large solid wooden wheels with metal hubs, and two long handles at the front. Eight views of the same object arranged in a 4x2 grid, each clearly separated and labelled: front view, back view, left side view, right side view, front-left three-quarter view, back-right three-quarter view, top-down view, low front three-quarter view. The object is centred and at the same scale in every cell. Faceted flat-shaded low-poly style, hard edges, no textures, solid colours only: #8a5a44 wood, #b0b0b0 metal. Plain light-grey studio background, soft even lighting, no shadows on the ground, no other objects, no text except the view labels."
+  },
+  {
+    "order": 33,
+    "model_id": "rail-cart",
+    "phase": 5,
+    "save_as": "public/references/countryside/rail-cart.png",
+    "aspect_ratio": "2:1",
+    "prompt": "Product turnaround sheet of a single low-poly 3D model: a two-wheeled farm cart with open railed sides of thin posts, two large spoked wheels and a long pair of shafts at the front. Eight views of the same object arranged in a 4x2 grid, each clearly separated and labelled: front view, back view, left side view, right side view, front-left three-quarter view, back-right three-quarter view, top-down view, low front three-quarter view. The object is centred and at the same scale in every cell. Faceted flat-shaded low-poly style, hard edges, no textures, solid colours only: #8a5a44 wood. Plain light-grey studio background, soft even lighting, no shadows on the ground, no other objects, no text except the view labels."
+  },
+  {
+    "order": 34,
+    "model_id": "dock-platform",
+    "phase": 6,
+    "save_as": "public/references/countryside/dock-platform.png",
+    "aspect_ratio": "2:1",
+    "prompt": "Product turnaround sheet of a single low-poly 3D model: a wooden dock platform: a square deck of long planks laid side by side on round posts whose light cut tops stick up at the corners, with a short set of steps down at one side. Eight views of the same object arranged in a 4x2 grid, each clearly separated and labelled: front view, back view, left side view, right side view, front-left three-quarter view, back-right three-quarter view, top-down view, low front three-quarter view. The object is centred and at the same scale in every cell. Faceted flat-shaded low-poly style, hard edges, no textures, solid colours only: #9a6a52 planks, #d9a58a cut tops. Plain light-grey studio background, soft even lighting, no shadows on the ground, no other objects, no text except the view labels."
+  },
+  {
+    "order": 35,
+    "model_id": "pier",
+    "phase": 6,
+    "save_as": "public/references/countryside/pier.png",
+    "aspect_ratio": "2:1",
+    "prompt": "Product turnaround sheet of a single low-poly 3D model: a long wooden pier: a narrow walkway of cross planks on paired round posts, with a sagging rope railing strung between the posts. Eight views of the same object arranged in a 4x2 grid, each clearly separated and labelled: front view, back view, left side view, right side view, front-left three-quarter view, back-right three-quarter view, top-down view, low front three-quarter view. The object is centred and at the same scale in every cell. Faceted flat-shaded low-poly style, hard edges, no textures, solid colours only: #9a6a52 planks, #e8d8b0 rope. Plain light-grey studio background, soft even lighting, no shadows on the ground, no other objects, no text except the view labels."
+  },
+  {
+    "order": 36,
+    "model_id": "lookout-tower",
+    "phase": 6,
+    "save_as": "public/references/countryside/lookout-tower.png",
+    "aspect_ratio": "2:1",
+    "prompt": "Product turnaround sheet of a single low-poly 3D model: a tall wooden lookout platform: a small plank deck on four tall posts, a steep ladder up the front, and a lower plank deck attached at the base. Eight views of the same object arranged in a 4x2 grid, each clearly separated and labelled: front view, back view, left side view, right side view, front-left three-quarter view, back-right three-quarter view, top-down view, low front three-quarter view. The object is centred and at the same scale in every cell. Faceted flat-shaded low-poly style, hard edges, no textures, solid colours only: #9a6a52 wood. Plain light-grey studio background, soft even lighting, no shadows on the ground, no other objects, no text except the view labels."
+  },
+  {
+    "order": 37,
+    "model_id": "rope-bridge",
+    "phase": 6,
+    "save_as": "public/references/countryside/rope-bridge.png",
+    "aspect_ratio": "2:1",
+    "prompt": "Product turnaround sheet of a single low-poly 3D model: a rope bridge: a sagging walkway of short planks hanging between two posts at each end, with thin rope handrails and vertical ropes. Eight views of the same object arranged in a 4x2 grid, each clearly separated and labelled: front view, back view, left side view, right side view, front-left three-quarter view, back-right three-quarter view, top-down view, low front three-quarter view. The object is centred and at the same scale in every cell. Faceted flat-shaded low-poly style, hard edges, no textures, solid colours only: #9a6a52 planks, #e8d8b0 rope. Plain light-grey studio background, soft even lighting, no shadows on the ground, no other objects, no text except the view labels."
+  },
+  {
+    "order": 38,
+    "model_id": "deer",
+    "phase": 7,
+    "save_as": "public/references/countryside/deer.png",
+    "aspect_ratio": "2:1",
+    "prompt": "Product turnaround sheet of a single low-poly 3D model: a standing stag deer: a faceted brown body, long thin legs, an upright neck and head, and large branching pale antlers. Eight views of the same object arranged in a 4x2 grid, each clearly separated and labelled: front view, back view, left side view, right side view, front-left three-quarter view, back-right three-quarter view, top-down view, low front three-quarter view. The object is centred and at the same scale in every cell. Faceted flat-shaded low-poly style, hard edges, no textures, solid colours only: #9a6a52 hide, #e8d8c8 antlers. Plain light-grey studio background, soft even lighting, no shadows on the ground, no other objects, no text except the view labels."
+  },
+  {
+    "order": 39,
+    "model_id": "bear",
+    "phase": 7,
+    "save_as": "public/references/countryside/bear.png",
+    "aspect_ratio": "2:1",
+    "prompt": "Product turnaround sheet of a single low-poly 3D model: a brown bear walking on all fours: a heavy faceted body with a hump over the shoulders, short thick legs and small rounded ears. Eight views of the same object arranged in a 4x2 grid, each clearly separated and labelled: front view, back view, left side view, right side view, front-left three-quarter view, back-right three-quarter view, top-down view, low front three-quarter view. The object is centred and at the same scale in every cell. Faceted flat-shaded low-poly style, hard edges, no textures, solid colours only: #8a5a44 fur. Plain light-grey studio background, soft even lighting, no shadows on the ground, no other objects, no text except the view labels."
+  },
+  {
+    "order": 40,
+    "model_id": "horse",
+    "phase": 8,
+    "save_as": "public/references/countryside/horse.png",
+    "aspect_ratio": "2:1",
+    "prompt": "Product turnaround sheet of a single low-poly 3D model: a standing horse: a long faceted brown body, slender legs, an arched neck, a dark mane and tail, and a white blaze down the face. Eight views of the same object arranged in a 4x2 grid, each clearly separated and labelled: front view, back view, left side view, right side view, front-left three-quarter view, back-right three-quarter view, top-down view, low front three-quarter view. The object is centred and at the same scale in every cell. Faceted flat-shaded low-poly style, hard edges, no textures, solid colours only: #8a4a2e bay, #2a2420 mane, #f2f0ec blaze. Plain light-grey studio background, soft even lighting, no shadows on the ground, no other objects, no text except the view labels."
+  },
+  {
+    "order": 41,
+    "model_id": "cow",
+    "phase": 8,
+    "save_as": "public/references/countryside/cow.png",
+    "aspect_ratio": "2:1",
+    "prompt": "Product turnaround sheet of a single low-poly 3D model: a standing dairy cow: a boxy faceted white body with large black patches, short legs, a broad head with small horns. Eight views of the same object arranged in a 4x2 grid, each clearly separated and labelled: front view, back view, left side view, right side view, front-left three-quarter view, back-right three-quarter view, top-down view, low front three-quarter view. The object is centred and at the same scale in every cell. Faceted flat-shaded low-poly style, hard edges, no textures, solid colours only: #f4f4f2 white, #1e1e1e black. Plain light-grey studio background, soft even lighting, no shadows on the ground, no other objects, no text except the view labels."
+  }
+]

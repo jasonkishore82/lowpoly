@@ -1,6 +1,4 @@
-Drop generated turnaround sheets here with any file name.
+Drop generated turnaround sheets here with any file name, then tell Claude.
 
-Run `npm run watch:refs` to have a watchdog move each image to
-`public/references/medieval-market/<model-id>.png` automatically (it guesses the model from
-words in the file name and marks the row in `REFERENCE_QUEUE.md`). Anything it cannot
-identify is listed in `UNIDENTIFIED.md` here, and Claude sorts it out on request.
+Claude identifies each sheet, moves it to `public/references/<pack>/<model-id>.png`
+and updates the pack's reference queue.
