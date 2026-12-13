@@ -61,7 +61,8 @@ code, kbd { font-family: var(--mono); font-size: 12px; }
 }
 .crumbs { display: flex; align-items: center; gap: 10px; min-width: 0; font-size: 14px; }
 .brand { display: flex; align-items: center; gap: 9px; font-weight: 600; letter-spacing: -.01em; white-space: nowrap; }
-.brand svg { color: var(--accent); }
+.logo-mark, .logo-wordmark { display: block; flex: none; }
+.brand { color: var(--text); }
 .crumb-sep { color: var(--border-strong); }
 .crumb-muted { color: var(--muted); white-space: nowrap; }
 .crumb-current { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -85,6 +86,31 @@ code, kbd { font-family: var(--mono); font-size: 12px; }
 .text-btn:hover { color: var(--text); }
 .link { color: var(--accent); font-size: 13px; }
 .link:hover { text-decoration: underline; }
+
+/* ---------- Landing ---------- */
+/* The landing page is exactly one screen: no page scrollbars in either direction. */
+.app-fixed { height: 100vh; height: 100dvh; min-height: 0; overflow: hidden; }
+.app-fixed .landing { flex: 1; min-height: 0; height: auto; }
+.landing { position: relative; }
+.landing-brand { position: absolute; top: 32px; left: 48px; color: var(--text); z-index: 2; }
+.landing {
+  height: calc(100vh - var(--topbar-h)); height: calc(100dvh - var(--topbar-h)); overflow: hidden;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: center;
+  max-width: 1320px; margin: 0 auto; width: 100%; padding: 0 48px; gap: 48px;
+}
+.landing-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; max-width: 520px; }
+.landing h1 { font-size: clamp(28px, 3.6vw, 44px); font-weight: 650; letter-spacing: -.035em; line-height: 1.08; }
+.landing-lead { color: var(--muted); font-size: 15px; line-height: 1.6; max-width: 460px; }
+.landing-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+.landing-stage {
+  position: relative; height: min(72vh, 620px); border-radius: 12px; overflow: hidden;
+  background: var(--thumb); border: 1px solid var(--border);
+}
+.landing-stage canvas { display: block; }
+.landing-stage { cursor: grab; }
+.landing-stage:active { cursor: grabbing; }
+.btn.lg { height: 40px; padding: 0 20px; font-size: 14px; margin-top: 6px; }
+.crumb-link:hover { color: var(--text); }
 
 /* ---------- Gallery ---------- */
 .gallery { width: 100%; max-width: 1600px; margin: 0 auto; padding: 28px 24px 64px; }
@@ -205,6 +231,10 @@ code, kbd { font-family: var(--mono); font-size: 12px; }
 
 /* ---------- Responsive & motion ---------- */
 @media (max-width: 860px) {
+  .landing { grid-template-columns: 1fr; grid-template-rows: auto 1fr; align-items: stretch; padding: 76px 20px 24px; gap: 20px; }
+  .landing-brand { top: 22px; left: 20px; }
+  .landing-copy { gap: 12px; }
+  .landing-stage { height: auto; min-height: 0; }
   .viewer { grid-template-columns: 1fr; grid-template-rows: 60vh auto; height: auto; }
   .sidebar { border-left: 0; border-top: 1px solid var(--border); overflow: visible; }
   .crumb-muted, .crumb-muted + .crumb-sep { display: none; }
