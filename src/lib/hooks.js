@@ -27,3 +27,20 @@ export function useInView(ref, rootMargin = '300px') {
   }, [ref, rootMargin])
   return inView
 }
+
+const THEME_KEY = 'lpl-theme'
+
+/** 'dark' | 'light'. Persisted in localStorage; first visit follows the OS setting. */
+export function useTheme() {
+  const [theme, setTheme] = useState(() => {
+    const saved = localStorage.getItem(THEME_KEY)
+    if (saved === 'light' || saved === 'dark') return saved
+    return window.matchMedia?.('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+  })
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+    localStorage.setItem(THEME_KEY, theme)
+  }, [theme])
+  const toggle = () => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))
+  return [theme, toggle]
+}
