@@ -1,44 +1,15 @@
-import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import * as THREE from 'three'
+import { memo, useEffect, useMemo, useRef, useState } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
 import { Center, PerspectiveCamera, View } from '@react-three/drei'
 import { categories, categoryCounts, defaultParams, models } from '../models'
 import { useInView } from '../lib/hooks'
-import { countStats } from '../lib/exporters'
+import FitToSize from '../lib/FitToSize'
 import ErrorBoundary from '../lib/ErrorBoundary'
 import { SearchIcon } from './icons'
 
 function Spin({ active, children }) {
   const ref = useRef()
   useFrame((_, dt) => { if (active && ref.current) ref.current.rotation.y += dt * 0.9 })
-  return <group ref={ref}>{children}</group>
-}
-
-const _box = new THREE.Box3()
-const _size = new THREE.Vector3()
-
-/**
- * Scales its children so their largest dimension is `size` units and lifts
- * them so the group sits on y = 0. Deterministic, so a fixed camera frames
- * every model the same way (drei's <Bounds> fits before a lazily mounted
- * <View> knows its size, which zoomed the thumbnails in). Also reports the
- * triangle count once the model is built.
- */
-function FitToSize({ size = 1.6, onStats, children }) {
-  const ref = useRef()
-  useLayoutEffect(() => {
-    const g = ref.current
-    g.scale.setScalar(1)
-    g.position.set(0, 0, 0)
-    g.updateWorldMatrix(true, true)
-    _box.setFromObject(g)
-    if (_box.isEmpty()) return
-    _box.getSize(_size)
-    const s = size / Math.max(_size.x, _size.y, _size.z, 1e-6)
-    g.scale.setScalar(s)
-    g.position.y = -_box.min.y * s
-    onStats?.(countStats(g))
-  })
   return <group ref={ref}>{children}</group>
 }
 

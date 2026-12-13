@@ -16,17 +16,6 @@ export const CheckIcon = icon(<path d="m5 12.5 4.5 4.5L19 7.5" />)
 export const ResetIcon = icon(<><path d="M4 12a8 8 0 1 0 2.5-5.8" /><path d="M4 4v4h4" /></>)
 export const ShuffleIcon = icon(<path d="M16 4h4v4M4 20 20 4M20 16v4h-4M15 15l5 5M4 4l5 5" />)
 
-/** Brand mark: a faceted gem, flat fills only. */
-export function LogoMark() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden>
-      <path d="M12 2 21 8.5 17.5 21h-11L3 8.5z" fill="currentColor" opacity=".35" />
-      <path d="M12 2 17.5 21h-11z" fill="currentColor" opacity=".7" />
-      <path d="M12 2 21 8.5 12 11 3 8.5z" fill="currentColor" />
-    </svg>
-  )
-}
-
 export const WireframeIcon = icon(<path d="M12 3 20 7.5v9L12 21l-8-4.5v-9zM12 3v18M4 7.5l16 9M20 7.5l-16 9" />)
 export const RotateIcon = icon(<><path d="M20 12a8 8 0 1 1-2.34-5.66" /><path d="M20 4v4h-4" /></>)
 export const GridIcon = icon(<path d="M4 4h16v16H4zM4 9.33h16M4 14.66h16M9.33 4v16M14.66 4v16" />)
