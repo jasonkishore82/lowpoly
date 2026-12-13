@@ -3,7 +3,7 @@
 - **Sheet:** `medieval-market`
 - **Reference:** [public/references/medieval-market.png](public/references/medieval-market.png)
 - **Received:** 2026-12-13
-- **Status:** building · 3 / 24 (Crate, Treasure Chest, Open Crate; Barrel and Bucket to be redone)
+- **Status:** building · 22 / 24 (Clay Pot and Broken Pot left; most built models await a visual check)
 - **Workflow:** [CREATION_INSTRUCTIONS.md](CREATION_INSTRUCTIONS.md) · Progress: [MODEL_TRACKER.md](MODEL_TRACKER.md)
 
 Where an object appears several times in different colours, shapes or states, it is listed

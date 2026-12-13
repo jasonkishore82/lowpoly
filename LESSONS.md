@@ -1,0 +1,98 @@
+# Lessons Log
+
+Shortcomings and mistakes from past work, with the rule that prevents a repeat.
+**Read this before building any model. Append an entry after every correction from the
+user.** Newest at the top. Never delete entries; mark one `(fixed in code)` if a helper or
+rule now prevents it.
+
+Format: date · model or area · what went wrong · rule.
+
+---
+
+## 2026-12-13 · Reference watchdog · overwrote a reference on its first run
+- **What went wrong:** the drop-folder watchdog renamed files by keyword and used
+  `rename` onto `<id>.png` without checking for an existing file. A plank-roof stall sheet
+  named "Market stall" landed on top of the awning stall sheet, which was lost.
+- **Rule:** automation that moves user files must **never overwrite**: on a name clash keep
+  the new file under a suffix and flag it for a human. Test a watcher against an empty
+  folder first, because it processes whatever is already there the moment it starts.
+
+## 2026-12-13 · Wooden Stairs · side boards floated at the back and rocked at the front
+- **What went wrong:** the side-board profile was drawn as one curve from the top-back corner
+  down to the front foot. Its back end stopped 0.6 units above the ground, and the front
+  touched the ground at a single curved point, so the stairs did not sit.
+- **Rule:** every piece that carries a model must have a **flat face on y = 0**, and a
+  profile's two ends must be checked separately. Draw feet and legs as explicit flat
+  segments first, then cut decorative curves between them. Compare against the reference's
+  back and side views, which show what reaches the ground.
+
+## 2026-12-13 · Water Bucket · "water physics" was a sine wobble on a 13-vertex fan
+- **What went wrong:** the first pass moved the vertices of a plain 12-segment circle with
+  sine functions. A fan has no interior vertices, so any displacement folds the disc into two
+  flat halves; it read as two semicircles, not water.
+- **Rule:** a surface that must deform needs interior vertices (rings or a grid), and
+  "physics" means a simulation (wave equation / springs driven by real motion of the
+  object), not a canned animation. Spend the triangles on the surface and say so if it
+  moves the model up a budget class.
+
+## 2026-12-13 · Water Bucket · handle did not pass through the ear staves
+- **What went wrong:** the stave ring was rotated by half a step for looks, so the two
+  "ear" staves (indices 3 and 9) ended up at 105° and 285° while the handle was built in the
+  X axis plane. The ears were also plain thin boxes, not the wider pointed planks in the
+  reference, and the handle ends hung outside them.
+- **Rule:** parts that must meet (handle through ears, lid on rim, axle through wheels) derive
+  their positions from the **same** constants; never add a cosmetic offset to one of them.
+  Before reporting, check the **top view** of the reference against the model: anything that
+  should be collinear or coaxial must be so in code.
+- **Also:** flat planks arranged on a cone left see-through gaps. Size repeated planks from
+  the **largest** chord they must cover and overlap them a few percent; never subtract a
+  "gap" from the width unless a liner wall sits behind them.
+
+## 2026-12-13 · Open Crate · fish looked like flat hexagonal slabs
+- **What went wrong:** fish bodies were a 6x3 sphere scaled long; with so few segments the
+  result was a flat prism, not a fish. The tail fin was offset in the wrong direction after
+  `rotateY`, so it floated detached behind the crate, and the fish were longer than the crate.
+- **Rule:** organic shapes with a silhouette (fish, bottles, animals) get a **lathe profile or a
+  custom shape**, never a stretched low-segment sphere. After any `rotate*()` on a geometry,
+  work out where the extrusion ends up and `translate` to centre it. Contents must fit inside
+  their container at default params.
+
+## 2026-12-13 · Treasure Chest · over the triangle budget on the first pass
+- **What went wrong:** 16 six-sided rivets cost 384 triangles and pushed the model to 1,008
+  (M budget is 1,000).
+- **Rule:** estimate the triangle count **before** writing the file; anything repeated 8+ times
+  (rivets, rungs, slats) uses the cheapest primitive (4-sided cylinder, box).
+
+## 2026-12-13 · Phase 1 · models shipped without a visual check
+- **What went wrong:** Barrel, Open Crate and Bucket were reported as done after only a build
+  and a triangle count. The browser extension was disconnected, so nobody looked at them. The
+  user removed all three.
+- **Rule:** a model is not done until someone has looked at it. If the browser is not
+  available, say so plainly, ask the user for a screenshot of the card, and do not move to
+  the next model or phase until the look is confirmed.
+
+## 2026-12-13 · Phase 2 · started building before handing over the image prompts
+- **What went wrong:** began cropping the sheet and modelling pots before giving the user the
+  turnaround prompts; the user had to interrupt.
+- **Rule:** Step 1b in [CREATION_INSTRUCTIONS.md](CREATION_INSTRUCTIONS.md) is mandatory
+  before every phase and every single-model request: prompt first, wait, then build.
+
+## 2026-12-13 · Project rules · missed a CLAUDE.md change made during the session
+- **What went wrong:** new models used relative `../../lib` imports after CLAUDE.md had been
+  updated (outside this session) to require the `@/lib` alias.
+- **Rule:** when `git status` shows files changed that you did not touch, diff CLAUDE.md,
+  the template and the instructions before writing the next file.
+
+## 2026-12-13 · Open Crate (first version) · tails and proportions guessed from one angle
+- **What went wrong:** built from the crowded sheet, so hidden sides and proportions were
+  guesses.
+- **Rule:** build from the per-model turnaround image whenever the user provides one, and
+  check front, side, back and top views one by one against it.
+
+## 2026-12-13 · Spit Roast · pig legs floating
+**What went wrong:** the pig's legs were boxes placed at a hand-typed height under a jittered, faceted, elliptical body. At their z offset the underside was higher than the leg tops, so each leg hung below the body with a visible gap and flat end cap, and the tilt swung the cap further into view.
+**Rule:** a limb or any part joined to a curved body is pivoted at its root (geometry translated so the joint is at the origin) and the root is placed *inside* the body, at a depth derived from the body's own profile at that point, never typed by hand. Rotate about that buried pivot so tilting cannot pull the joint out.
+
+## 2026-12-13 · Chopping Stump · blank viewer (NaN geometry)
+**What went wrong:** the root taper used `Math.pow(1 - t, 1.4)` with `t = x / len`. Floating-point rounding put the tip slightly past `len`, so `1 - t` was a tiny negative and `pow` returned NaN for about half the roots. One NaN vertex made the bounds NaN, the camera framed to NaN and the whole canvas (grid too) went blank, while the tri count still showed.
+**Rule:** clamp every normalised parameter to [0, 1] before `pow`, `sqrt`, `acos` or `log`. After building a model, check every geometry's position array for NaN (not just that it renders without throwing).

@@ -113,7 +113,8 @@ Phase 3 (2): Windmill, Market Stall
 
 ## Step 3: Build a phase
 
-For **each** model in the phase:
+First read [LESSONS.md](LESSONS.md) and apply every rule in it. Then, for **each** model in
+the phase:
 
 1. Copy `src/models/_Template.jsx` to `src/models/<category-folder>/<Component>.jsx`.
    Folder names are lower-case (`nature`, `buildings`, `props`, `vehicles`, …).
@@ -178,6 +179,7 @@ After the whole phase:
   `src/lib/` instead of copying it.
 
 ### Definition of done (per model)
+- [ ] Someone has looked at it (you in the browser, or the user from a screenshot)
 - [ ] It appears in the gallery under the right category, with name, description and tags
 - [ ] The default look matches the reference silhouette and colours
 - [ ] It sits on the ground and faces +Z, at a scale consistent with the rest of its sheet
@@ -197,6 +199,9 @@ After the whole phase:
 Each sheet gets its own section. Never delete finished sections.
 
 ## Step 6: Report to the user
+
+If the user corrected anything in this phase, add an entry to [LESSONS.md](LESSONS.md)
+before reporting: what went wrong and the rule that prevents it.
 
 After each phase, send a short update:
 
