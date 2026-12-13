@@ -71,7 +71,9 @@ export default function Gallery({ onSelect }) {
         </div>
       </div>
 
-      {filtered.length === 0
+      {models.length === 0
+        ? <p className="empty">The library is empty. Upload a reference image to start building models.</p>
+        : filtered.length === 0
         ? <p className="empty">No models match “{query}”.</p>
         : (
           <div className="grid">
