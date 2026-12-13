@@ -61,9 +61,12 @@ const HEAD = [ // poll to muzzle: forehead point, jaw point
   pair([1378, 208], [1395, 280], 0.08), pair([1362, 228], [1372, 288], 0.068),
   pair([1350, 245], [1355, 290], 0.06), pair([1340, 262], [1342, 285], 0.05),
 ]
-const TAIL = [ // root to tip: [x, y, radius]
-  [1836, 282, 0.045], [1850, 310, 0.07], [1860, 370, 0.088], [1863, 430, 0.082], [1865, 478, 0.058], [1868, 502, 0.012],
-].map(([x, y, r]) => sec(x, y, 0, r * 0.6, { b: r }))
+// Tail: root to tip as [x, y, radius]. The root sits just inside the top-back corner of the
+// rump (rear ring is at x = 1847 px); every lower point is clear behind the rump so the tail
+// hangs off the body instead of cutting through it.
+const TAIL = [
+  [1850, 290, 0.045], [1868, 318, 0.07], [1878, 375, 0.088], [1880, 435, 0.082], [1880, 485, 0.058], [1882, 508, 0.012],
+].map(([x, y, r]) => sec(x, y, 0, r * 0.7, { b: r }))
 
 // Legs: [x, y, radius] from the body down to the hoof sole (y = 600 px is the ground).
 // Each leg starts high inside the body so its top is buried, never a seam under the belly.
@@ -109,7 +112,7 @@ function buildHorse(coat, blaze, seed) {
     if (blaze && !t.cap && (t.k === 1 || t.k === 2) && t.i >= 1) return BLAZE // stripe down the face
     return null
   })
-  const tail = jitterRings(loftRings(TAIL, 6), 0.012, seed + 3)
+  const tail = jitterRings(loftRings(TAIL, 6), 0.02, seed + 3, true)
   add(skin(tail, { tipEnd: 0.4 }), 'tail', () => C.mane)
 
   LEGS.forEach(([pts, x, dz], n) => {

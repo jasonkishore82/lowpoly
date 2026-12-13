@@ -3,7 +3,7 @@
 - **Sheet:** `countryside` (5 sheets)
 - **References:** [sheet 1](public/references/countryside-1.png) · [sheet 2](public/references/countryside-2.png) · [sheet 3](public/references/countryside-3.png) · [sheet 4](public/references/countryside-4.png) · [sheet 5](public/references/countryside-5.png)
 - **Received:** 2026-12-13
-- **Status:** building · 9 / 41 built ahead of phase order from their turnarounds: Horse, Waterfall Rock, Wooden Chair, Plank Bench, Market Table, Fishing Table, Fishing Net, Dock Lantern, Mooring Post
+- **Status:** building · 16 / 41 built ahead of phase order from their turnarounds: Horse, Waterfall Rock, Wooden Chair, Plank Bench, Market Table, Fishing Table, Fishing Net, Dock Lantern, Mooring Post, Hand Cart, Rail Cart, Dock Platform, Pier, Lookout Tower, Rope Bridge, Rock Ridge
 - **Workflow:** [CREATION_INSTRUCTIONS.md](CREATION_INSTRUCTIONS.md) · Progress: [MODEL_TRACKER.md](MODEL_TRACKER.md) · Prompts: [prompts-8view.json](public/references/countryside/prompts-8view.json)
 
 Sheets: 1 forest wildlife and rocks · 2 farm animals and rocks · 3 docks, bridge and broadleaf trees · 4 mountains, pines and pebbles · 5 carts, boats, bushes and small props.
