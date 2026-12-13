@@ -1,6 +1,7 @@
-import { memo, useMemo, useRef, useState } from 'react'
+import { memo, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import * as THREE from 'three'
 import { Canvas, useFrame } from '@react-three/fiber'
-import { Bounds, Center, PerspectiveCamera, View } from '@react-three/drei'
+import { Center, PerspectiveCamera, View } from '@react-three/drei'
 import { categories, categoryCounts, defaultParams, models } from '../models'
 import { useInView } from '../lib/hooks'
 import ErrorBoundary from '../lib/ErrorBoundary'
@@ -11,20 +12,47 @@ function Spin({ active, children }) {
   return <group ref={ref}>{children}</group>
 }
 
+const _box = new THREE.Box3()
+const _size = new THREE.Vector3()
+
+/**
+ * Scales its children so their largest dimension is `size` units and lifts
+ * them so the group sits on y = 0. Deterministic, so a fixed camera frames
+ * every model the same way (drei's <Bounds> fits before a lazily mounted
+ * <View> knows its size, which zoomed the thumbnails in).
+ */
+function FitToSize({ size = 1.6, children }) {
+  const ref = useRef()
+  useLayoutEffect(() => {
+    const g = ref.current
+    g.scale.setScalar(1)
+    g.position.set(0, 0, 0)
+    g.updateWorldMatrix(true, true)
+    _box.setFromObject(g)
+    if (_box.isEmpty()) return
+    _box.getSize(_size)
+    const s = size / Math.max(_size.x, _size.y, _size.z, 1e-6)
+    g.scale.setScalar(s)
+    g.position.y = -_box.min.y * s
+  })
+  return <group ref={ref}>{children}</group>
+}
+
 /** Thumbnail scene. Mounted only while the card is near the viewport. */
 function CardScene({ model, hovered }) {
   const params = useMemo(() => defaultParams(model), [model])
   const { Component } = model
   return (
     <>
-      <PerspectiveCamera makeDefault position={[3.2, 2.4, 3.2]} fov={35} />
+      <PerspectiveCamera makeDefault position={[2.6, 2.0, 2.6]} fov={35} near={0.1} far={50}
+        onUpdate={(c) => c.lookAt(0, 0.7, 0)} />
       <hemisphereLight args={['#ffffff', '#5a5a70', 1.1]} />
       <directionalLight position={[5, 8, 4]} intensity={1.8} />
-      <Bounds fit clip margin={1.25}>
-        <Spin active={hovered}>
-          <Center><Component {...params} /></Center>
-        </Spin>
-      </Bounds>
+      <Spin active={hovered}>
+        <FitToSize>
+          <Center top><Component {...params} /></Center>
+        </FitToSize>
+      </Spin>
     </>
   )
 }
