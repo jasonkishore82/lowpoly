@@ -1,0 +1,562 @@
+[
+  {
+    "model_id": "barrel",
+    "phase": 1,
+    "prompt": "Product turnaround sheet of a single low-poly 3D model: a wooden barrel with a bulged 8-sided body, three dark metal hoops and a flat pale lid. Four views of the same object arranged in a 2x2 grid, each clearly separated: front view, left side view, back view, top-down view (labelled). Faceted flat-shaded low-poly style, hard edges, no textures, solid colours only: #8a5a3c wood, #a97455 lid, #4a4a4f hoops. Plain light-grey studio background, soft even lighting, no shadows on the ground, no other objects, no text except the view labels.",
+    "subject": "a wooden barrel with a bulged 8-sided body, three dark metal hoops and a flat pale lid",
+    "colours": [
+      "#8a5a3c wood",
+      "#a97455 lid",
+      "#4a4a4f hoops"
+    ],
+    "style": "low-poly, flat shading, faceted, game asset, isometric-friendly",
+    "views": [
+      "front",
+      "left side",
+      "back",
+      "top"
+    ],
+    "layout": "2x2 grid, equal cell size, object centred and same scale in every cell",
+    "background": "plain light grey #e6e6e6, no gradient",
+    "lighting": "soft studio, slight key light from top-left, no cast shadows",
+    "negative": "textures, text other than labels, extra props, people, blur, realistic materials, dramatic lighting, perspective distortion",
+    "aspect_ratio": "1:1",
+    "reference_image": "public/references/medieval-market.png (the object at: centre, standing barrels)"
+  },
+  {
+    "model_id": "bucket",
+    "phase": 1,
+    "prompt": "Product turnaround sheet of a single low-poly 3D model: a wooden water bucket that widens toward the top, a dark metal hoop near the rim, an arched metal handle, turquoise water inside. Four views of the same object arranged in a 2x2 grid, each clearly separated: front view, left side view, back view, top-down view (labelled). Faceted flat-shaded low-poly style, hard edges, no textures, solid colours only: #9a6a48 wood, #4a4a4f metal, #4fc7c1 water. Plain light-grey studio background, soft even lighting, no shadows on the ground, no other objects, no text except the view labels.",
+    "subject": "a wooden water bucket that widens toward the top, a dark metal hoop near the rim, an arched metal handle, turquoise water inside",
+    "colours": [
+      "#9a6a48 wood",
+      "#4a4a4f metal",
+      "#4fc7c1 water"
+    ],
+    "style": "low-poly, flat shading, faceted, game asset, isometric-friendly",
+    "views": [
+      "front",
+      "left side",
+      "back",
+      "top"
+    ],
+    "layout": "2x2 grid, equal cell size, object centred and same scale in every cell",
+    "background": "plain light grey #e6e6e6, no gradient",
+    "lighting": "soft studio, slight key light from top-left, no cast shadows",
+    "negative": "textures, text other than labels, extra props, people, blur, realistic materials, dramatic lighting, perspective distortion",
+    "aspect_ratio": "1:1",
+    "reference_image": "public/references/medieval-market.png (the object at: bottom right, small bucket)"
+  },
+  {
+    "model_id": "crate",
+    "phase": 1,
+    "prompt": "Product turnaround sheet of a single low-poly 3D model: a closed wooden crate: a lighter panel box with a darker frame of corner posts and rails and an X brace on each side. Four views of the same object arranged in a 2x2 grid, each clearly separated: front view, left side view, back view, top-down view (labelled). Faceted flat-shaded low-poly style, hard edges, no textures, solid colours only: #c98a5e panels, #8a5a3c frame. Plain light-grey studio background, soft even lighting, no shadows on the ground, no other objects, no text except the view labels.",
+    "subject": "a closed wooden crate: a lighter panel box with a darker frame of corner posts and rails and an X brace on each side",
+    "colours": [
+      "#c98a5e panels",
+      "#8a5a3c frame"
+    ],
+    "style": "low-poly, flat shading, faceted, game asset, isometric-friendly",
+    "views": [
+      "front",
+      "left side",
+      "back",
+      "top"
+    ],
+    "layout": "2x2 grid, equal cell size, object centred and same scale in every cell",
+    "background": "plain light grey #e6e6e6, no gradient",
+    "lighting": "soft studio, slight key light from top-left, no cast shadows",
+    "negative": "textures, text other than labels, extra props, people, blur, realistic materials, dramatic lighting, perspective distortion",
+    "aspect_ratio": "1:1",
+    "reference_image": "public/references/medieval-market.png (the object at: centre, crates)"
+  },
+  {
+    "model_id": "open-crate",
+    "phase": 1,
+    "prompt": "Product turnaround sheet of a single low-poly 3D model: a shallow open slatted wooden tray crate with four corner posts and two rows of side slats, empty. Four views of the same object arranged in a 2x2 grid, each clearly separated: front view, left side view, back view, top-down view (labelled). Faceted flat-shaded low-poly style, hard edges, no textures, solid colours only: #9a6a48 wood. Plain light-grey studio background, soft even lighting, no shadows on the ground, no other objects, no text except the view labels.",
+    "subject": "a shallow open slatted wooden tray crate with four corner posts and two rows of side slats, empty",
+    "colours": [
+      "#9a6a48 wood"
+    ],
+    "style": "low-poly, flat shading, faceted, game asset, isometric-friendly",
+    "views": [
+      "front",
+      "left side",
+      "back",
+      "top"
+    ],
+    "layout": "2x2 grid, equal cell size, object centred and same scale in every cell",
+    "background": "plain light grey #e6e6e6, no gradient",
+    "lighting": "soft studio, slight key light from top-left, no cast shadows",
+    "negative": "textures, text other than labels, extra props, people, blur, realistic materials, dramatic lighting, perspective distortion",
+    "aspect_ratio": "1:1",
+    "reference_image": "public/references/medieval-market.png (the object at: bottom centre, open crate)"
+  },
+  {
+    "model_id": "broken-pot",
+    "phase": 2,
+    "prompt": "Product turnaround sheet of a single low-poly 3D model: a broken salmon clay pot: the standing lower bowl with a jagged broken rim, next to it a large curved wall fragment lying on its side with the neck still attached, and two small flat shards nearby. Four views of the same object arranged in a 2x2 grid, each clearly separated: front view, left side view, back view, top-down view (labelled). Faceted flat-shaded low-poly style, hard edges, no textures, solid colours only: #d08a72 salmon clay, #e8b09a lighter inner surface. Plain light-grey studio background, soft even lighting, no shadows on the ground, no other objects, no text except the view labels.",
+    "subject": "a broken salmon clay pot: the standing lower bowl with a jagged broken rim, next to it a large curved wall fragment lying on its side with the neck still attached, and two small flat shards nearby",
+    "colours": [
+      "#d08a72 salmon clay",
+      "#e8b09a lighter inner surface"
+    ],
+    "style": "low-poly, flat shading, faceted, game asset, isometric-friendly",
+    "views": [
+      "front",
+      "left side",
+      "back",
+      "top"
+    ],
+    "layout": "2x2 grid, equal cell size, object centred and same scale in every cell",
+    "background": "plain light grey #e6e6e6, no gradient",
+    "lighting": "soft studio, slight key light from top-left, no cast shadows",
+    "negative": "textures, text other than labels, extra props, people, blur, realistic materials, dramatic lighting, perspective distortion",
+    "aspect_ratio": "1:1",
+    "reference_image": "public/references/medieval-market.png (the object at: right side, middle, pot with scattered pieces)"
+  },
+  {
+    "model_id": "clay-pot",
+    "phase": 2,
+    "prompt": "Product turnaround sheet of a single low-poly 3D model: a set of three small clay vessels standing side by side on the same ground line: a round-bellied pot with a short neck and small flared lip, a slim jug with a long narrow neck, and a wide low pot; all lathe-turned with 8 flat facets around, dark open mouths. Four views of the same object arranged in a 2x2 grid, each clearly separated: front view, left side view, back view, top-down view (labelled). Faceted flat-shaded low-poly style, hard edges, no textures, solid colours only: #d08a72 dusty salmon clay, #b57a66 muted rose clay, #3a2a26 dark mouth. Plain light-grey studio background, soft even lighting, no shadows on the ground, no other objects, no text except the view labels.",
+    "subject": "a set of three small clay vessels standing side by side on the same ground line: a round-bellied pot with a short neck and small flared lip, a slim jug with a long narrow neck, and a wide low pot; all lathe-turned with 8 flat facets around, dark open mouths",
+    "colours": [
+      "#d08a72 dusty salmon clay",
+      "#b57a66 muted rose clay",
+      "#3a2a26 dark mouth"
+    ],
+    "style": "low-poly, flat shading, faceted, game asset, isometric-friendly",
+    "views": [
+      "front",
+      "left side",
+      "back",
+      "top"
+    ],
+    "layout": "2x2 grid, equal cell size, object centred and same scale in every cell",
+    "background": "plain light grey #e6e6e6, no gradient",
+    "lighting": "soft studio, slight key light from top-left, no cast shadows",
+    "negative": "textures, text other than labels, extra props, people, blur, realistic materials, dramatic lighting, perspective distortion",
+    "aspect_ratio": "1:1",
+    "reference_image": "public/references/medieval-market.png (the object at: bottom-left corner, small round pots)"
+  },
+  {
+    "model_id": "storage-pot",
+    "phase": 2,
+    "prompt": "Product turnaround sheet of a single low-poly 3D model: a wide squat storage pot with a broad open mouth, 8 flat facets around, a slightly narrower foot and a rolled rim, filled to the top with a rounded heap of grain showing a few flat facets. Four views of the same object arranged in a 2x2 grid, each clearly separated: front view, left side view, back view, top-down view (labelled). Faceted flat-shaded low-poly style, hard edges, no textures, solid colours only: #7a4e3c dark brown clay, #f0e4c8 pale grain. Plain light-grey studio background, soft even lighting, no shadows on the ground, no other objects, no text except the view labels.",
+    "subject": "a wide squat storage pot with a broad open mouth, 8 flat facets around, a slightly narrower foot and a rolled rim, filled to the top with a rounded heap of grain showing a few flat facets",
+    "colours": [
+      "#7a4e3c dark brown clay",
+      "#f0e4c8 pale grain"
+    ],
+    "style": "low-poly, flat shading, faceted, game asset, isometric-friendly",
+    "views": [
+      "front",
+      "left side",
+      "back",
+      "top"
+    ],
+    "layout": "2x2 grid, equal cell size, object centred and same scale in every cell",
+    "background": "plain light grey #e6e6e6, no gradient",
+    "lighting": "soft studio, slight key light from top-left, no cast shadows",
+    "negative": "textures, text other than labels, extra props, people, blur, realistic materials, dramatic lighting, perspective distortion",
+    "aspect_ratio": "1:1",
+    "reference_image": "public/references/medieval-market.png (the object at: right edge, middle, three filled pots)"
+  },
+  {
+    "model_id": "treasure-chest",
+    "phase": 2,
+    "prompt": "Product turnaround sheet of a single low-poly 3D model: a wooden treasure chest, wider than it is deep, with a half-cylinder domed lid of 5 flat facets, two dark metal bands running over the lid and down the front, dark metal edge trim along the bottom and corners, and a square metal lock plate with a keyhole on the front centre. Four views of the same object arranged in a 2x2 grid, each clearly separated: front view, left side view, back view, top-down view (labelled). Faceted flat-shaded low-poly style, hard edges, no textures, solid colours only: #8a5a3c brown wood, #a97455 lighter lid planks, #4a4a4f dark metal. Plain light-grey studio background, soft even lighting, no shadows on the ground, no other objects, no text except the view labels.",
+    "subject": "a wooden treasure chest, wider than it is deep, with a half-cylinder domed lid of 5 flat facets, two dark metal bands running over the lid and down the front, dark metal edge trim along the bottom and corners, and a square metal lock plate with a keyhole on the front centre",
+    "colours": [
+      "#8a5a3c brown wood",
+      "#a97455 lighter lid planks",
+      "#4a4a4f dark metal"
+    ],
+    "style": "low-poly, flat shading, faceted, game asset, isometric-friendly",
+    "views": [
+      "front",
+      "left side",
+      "back",
+      "top"
+    ],
+    "layout": "2x2 grid, equal cell size, object centred and same scale in every cell",
+    "background": "plain light grey #e6e6e6, no gradient",
+    "lighting": "soft studio, slight key light from top-left, no cast shadows",
+    "negative": "textures, text other than labels, extra props, people, blur, realistic materials, dramatic lighting, perspective distortion",
+    "aspect_ratio": "1:1",
+    "reference_image": "public/references/medieval-market.png (the object at: bottom centre, right of the open crate)"
+  },
+  {
+    "model_id": "fence",
+    "phase": 3,
+    "prompt": "Product turnaround sheet of a single low-poly 3D model: a rustic fence section: two square wooden posts with pointed tops and two horizontal rails, the posts slightly taller than the top rail. Four views of the same object arranged in a 2x2 grid, each clearly separated: front view, left side view, back view, top-down view (labelled). Faceted flat-shaded low-poly style, hard edges, no textures, solid colours only: #8a5a3c wood. Plain light-grey studio background, soft even lighting, no shadows on the ground, no other objects, no text except the view labels.",
+    "subject": "a rustic fence section: two square wooden posts with pointed tops and two horizontal rails, the posts slightly taller than the top rail",
+    "colours": [
+      "#8a5a3c wood"
+    ],
+    "style": "low-poly, flat shading, faceted, game asset, isometric-friendly",
+    "views": [
+      "front",
+      "left side",
+      "back",
+      "top"
+    ],
+    "layout": "2x2 grid, equal cell size, object centred and same scale in every cell",
+    "background": "plain light grey #e6e6e6, no gradient",
+    "lighting": "soft studio, slight key light from top-left, no cast shadows",
+    "negative": "textures, text other than labels, extra props, people, blur, realistic materials, dramatic lighting, perspective distortion",
+    "aspect_ratio": "1:1",
+    "reference_image": "public/references/medieval-market.png (the object at: bottom-left, several fence sections)"
+  },
+  {
+    "model_id": "ladder",
+    "phase": 3,
+    "prompt": "Product turnaround sheet of a single low-poly 3D model: a tall straight wooden ladder with two rails and seven round rungs, leaning slightly back. Four views of the same object arranged in a 2x2 grid, each clearly separated: front view, left side view, back view, top-down view (labelled). Faceted flat-shaded low-poly style, hard edges, no textures, solid colours only: #8a5a3c wood. Plain light-grey studio background, soft even lighting, no shadows on the ground, no other objects, no text except the view labels.",
+    "subject": "a tall straight wooden ladder with two rails and seven round rungs, leaning slightly back",
+    "colours": [
+      "#8a5a3c wood"
+    ],
+    "style": "low-poly, flat shading, faceted, game asset, isometric-friendly",
+    "views": [
+      "front",
+      "left side",
+      "back",
+      "top"
+    ],
+    "layout": "2x2 grid, equal cell size, object centred and same scale in every cell",
+    "background": "plain light grey #e6e6e6, no gradient",
+    "lighting": "soft studio, slight key light from top-left, no cast shadows",
+    "negative": "textures, text other than labels, extra props, people, blur, realistic materials, dramatic lighting, perspective distortion",
+    "aspect_ratio": "1:1",
+    "reference_image": "public/references/medieval-market.png (the object at: left side, tall ladder)"
+  },
+  {
+    "model_id": "signpost",
+    "phase": 3,
+    "prompt": "Product turnaround sheet of a single low-poly 3D model: a round wooden post with three arrow-shaped sign boards pointing in different directions, stacked at different heights. Four views of the same object arranged in a 2x2 grid, each clearly separated: front view, left side view, back view, top-down view (labelled). Faceted flat-shaded low-poly style, hard edges, no textures, solid colours only: #8a5a3c wood, #4a9ee0 blue arrow, #d9534f red arrow, #e8e8e8 white arrow. Plain light-grey studio background, soft even lighting, no shadows on the ground, no other objects, no text except the view labels.",
+    "subject": "a round wooden post with three arrow-shaped sign boards pointing in different directions, stacked at different heights",
+    "colours": [
+      "#8a5a3c wood",
+      "#4a9ee0 blue arrow",
+      "#d9534f red arrow",
+      "#e8e8e8 white arrow"
+    ],
+    "style": "low-poly, flat shading, faceted, game asset, isometric-friendly",
+    "views": [
+      "front",
+      "left side",
+      "back",
+      "top"
+    ],
+    "layout": "2x2 grid, equal cell size, object centred and same scale in every cell",
+    "background": "plain light grey #e6e6e6, no gradient",
+    "lighting": "soft studio, slight key light from top-left, no cast shadows",
+    "negative": "textures, text other than labels, extra props, people, blur, realistic materials, dramatic lighting, perspective distortion",
+    "aspect_ratio": "1:1",
+    "reference_image": "public/references/medieval-market.png (the object at: bottom centre, signpost with coloured arrows)"
+  },
+  {
+    "model_id": "wooden-stairs",
+    "phase": 3,
+    "prompt": "Product turnaround sheet of a single low-poly 3D model: a short wooden staircase with five flat plank treads, two curved side rails and a handrail post at the top. Four views of the same object arranged in a 2x2 grid, each clearly separated: front view, left side view, back view, top-down view (labelled). Faceted flat-shaded low-poly style, hard edges, no textures, solid colours only: #8a5a3c wood. Plain light-grey studio background, soft even lighting, no shadows on the ground, no other objects, no text except the view labels.",
+    "subject": "a short wooden staircase with five flat plank treads, two curved side rails and a handrail post at the top",
+    "colours": [
+      "#8a5a3c wood"
+    ],
+    "style": "low-poly, flat shading, faceted, game asset, isometric-friendly",
+    "views": [
+      "front",
+      "left side",
+      "back",
+      "top"
+    ],
+    "layout": "2x2 grid, equal cell size, object centred and same scale in every cell",
+    "background": "plain light grey #e6e6e6, no gradient",
+    "lighting": "soft studio, slight key light from top-left, no cast shadows",
+    "negative": "textures, text other than labels, extra props, people, blur, realistic materials, dramatic lighting, perspective distortion",
+    "aspect_ratio": "1:1",
+    "reference_image": "public/references/medieval-market.png (the object at: right edge, middle, small stairs)"
+  },
+  {
+    "model_id": "chopping-stump",
+    "phase": 4,
+    "prompt": "Product turnaround sheet of a single low-poly 3D model: a short wide tree stump with a flat cut top, a single split log leaning against its side. Four views of the same object arranged in a 2x2 grid, each clearly separated: front view, left side view, back view, top-down view (labelled). Faceted flat-shaded low-poly style, hard edges, no textures, solid colours only: #8a5a3c bark, #d9916e cut face. Plain light-grey studio background, soft even lighting, no shadows on the ground, no other objects, no text except the view labels.",
+    "subject": "a short wide tree stump with a flat cut top, a single split log leaning against its side",
+    "colours": [
+      "#8a5a3c bark",
+      "#d9916e cut face"
+    ],
+    "style": "low-poly, flat shading, faceted, game asset, isometric-friendly",
+    "views": [
+      "front",
+      "left side",
+      "back",
+      "top"
+    ],
+    "layout": "2x2 grid, equal cell size, object centred and same scale in every cell",
+    "background": "plain light grey #e6e6e6, no gradient",
+    "lighting": "soft studio, slight key light from top-left, no cast shadows",
+    "negative": "textures, text other than labels, extra props, people, blur, realistic materials, dramatic lighting, perspective distortion",
+    "aspect_ratio": "1:1",
+    "reference_image": "public/references/medieval-market.png (the object at: bottom right, stump near the open crates)"
+  },
+  {
+    "model_id": "firewood",
+    "phase": 4,
+    "prompt": "Product turnaround sheet of a single low-poly 3D model: a small stack of four split firewood logs lying crosswise, flat cut faces visible. Four views of the same object arranged in a 2x2 grid, each clearly separated: front view, left side view, back view, top-down view (labelled). Faceted flat-shaded low-poly style, hard edges, no textures, solid colours only: #8a5a3c bark, #d9916e cut face. Plain light-grey studio background, soft even lighting, no shadows on the ground, no other objects, no text except the view labels.",
+    "subject": "a small stack of four split firewood logs lying crosswise, flat cut faces visible",
+    "colours": [
+      "#8a5a3c bark",
+      "#d9916e cut face"
+    ],
+    "style": "low-poly, flat shading, faceted, game asset, isometric-friendly",
+    "views": [
+      "front",
+      "left side",
+      "back",
+      "top"
+    ],
+    "layout": "2x2 grid, equal cell size, object centred and same scale in every cell",
+    "background": "plain light grey #e6e6e6, no gradient",
+    "lighting": "soft studio, slight key light from top-left, no cast shadows",
+    "negative": "textures, text other than labels, extra props, people, blur, realistic materials, dramatic lighting, perspective distortion",
+    "aspect_ratio": "1:1",
+    "reference_image": "public/references/medieval-market.png (the object at: bottom centre, small log bundles)"
+  },
+  {
+    "model_id": "hay-bale",
+    "phase": 4,
+    "prompt": "Product turnaround sheet of a single low-poly 3D model: a large round hay bale: a short fat cylinder with jittered faceted sides, lying upright like a drum. Four views of the same object arranged in a 2x2 grid, each clearly separated: front view, left side view, back view, top-down view (labelled). Faceted flat-shaded low-poly style, hard edges, no textures, solid colours only: #e8df8e pale straw. Plain light-grey studio background, soft even lighting, no shadows on the ground, no other objects, no text except the view labels.",
+    "subject": "a large round hay bale: a short fat cylinder with jittered faceted sides, lying upright like a drum",
+    "colours": [
+      "#e8df8e pale straw"
+    ],
+    "style": "low-poly, flat shading, faceted, game asset, isometric-friendly",
+    "views": [
+      "front",
+      "left side",
+      "back",
+      "top"
+    ],
+    "layout": "2x2 grid, equal cell size, object centred and same scale in every cell",
+    "background": "plain light grey #e6e6e6, no gradient",
+    "lighting": "soft studio, slight key light from top-left, no cast shadows",
+    "negative": "textures, text other than labels, extra props, people, blur, realistic materials, dramatic lighting, perspective distortion",
+    "aspect_ratio": "1:1",
+    "reference_image": "public/references/medieval-market.png (the object at: centre, large pale yellow cylinder)"
+  },
+  {
+    "model_id": "hollow-log",
+    "phase": 4,
+    "prompt": "Product turnaround sheet of a single low-poly 3D model: a fallen hollow log: a 7-sided tube with an open end showing a lighter inside, one short branch stub sticking up. Four views of the same object arranged in a 2x2 grid, each clearly separated: front view, left side view, back view, top-down view (labelled). Faceted flat-shaded low-poly style, hard edges, no textures, solid colours only: #8a5a3c bark, #d9916e inner wood. Plain light-grey studio background, soft even lighting, no shadows on the ground, no other objects, no text except the view labels.",
+    "subject": "a fallen hollow log: a 7-sided tube with an open end showing a lighter inside, one short branch stub sticking up",
+    "colours": [
+      "#8a5a3c bark",
+      "#d9916e inner wood"
+    ],
+    "style": "low-poly, flat shading, faceted, game asset, isometric-friendly",
+    "views": [
+      "front",
+      "left side",
+      "back",
+      "top"
+    ],
+    "layout": "2x2 grid, equal cell size, object centred and same scale in every cell",
+    "background": "plain light grey #e6e6e6, no gradient",
+    "lighting": "soft studio, slight key light from top-left, no cast shadows",
+    "negative": "textures, text other than labels, extra props, people, blur, realistic materials, dramatic lighting, perspective distortion",
+    "aspect_ratio": "1:1",
+    "reference_image": "public/references/medieval-market.png (the object at: bottom centre-left, two lying logs)"
+  },
+  {
+    "model_id": "kindling",
+    "phase": 4,
+    "prompt": "Product turnaround sheet of a single low-poly 3D model: a loose pile of six thin straight sticks lying across each other. Four views of the same object arranged in a 2x2 grid, each clearly separated: front view, left side view, back view, top-down view (labelled). Faceted flat-shaded low-poly style, hard edges, no textures, solid colours only: #8a5a3c wood. Plain light-grey studio background, soft even lighting, no shadows on the ground, no other objects, no text except the view labels.",
+    "subject": "a loose pile of six thin straight sticks lying across each other",
+    "colours": [
+      "#8a5a3c wood"
+    ],
+    "style": "low-poly, flat shading, faceted, game asset, isometric-friendly",
+    "views": [
+      "front",
+      "left side",
+      "back",
+      "top"
+    ],
+    "layout": "2x2 grid, equal cell size, object centred and same scale in every cell",
+    "background": "plain light grey #e6e6e6, no gradient",
+    "lighting": "soft studio, slight key light from top-left, no cast shadows",
+    "negative": "textures, text other than labels, extra props, people, blur, realistic materials, dramatic lighting, perspective distortion",
+    "aspect_ratio": "1:1",
+    "reference_image": "public/references/medieval-market.png (the object at: bottom centre, thin sticks and a small tripod)"
+  },
+  {
+    "model_id": "barrel-stack",
+    "phase": 5,
+    "prompt": "Product turnaround sheet of a single low-poly 3D model: six wooden barrels lying on their sides stacked in a pyramid (three, two, one), dark hoops, pale lids facing front. Four views of the same object arranged in a 2x2 grid, each clearly separated: front view, left side view, back view, top-down view (labelled). Faceted flat-shaded low-poly style, hard edges, no textures, solid colours only: #8a5a3c wood, #a97455 lids, #4a4a4f hoops. Plain light-grey studio background, soft even lighting, no shadows on the ground, no other objects, no text except the view labels.",
+    "subject": "six wooden barrels lying on their sides stacked in a pyramid (three, two, one), dark hoops, pale lids facing front",
+    "colours": [
+      "#8a5a3c wood",
+      "#a97455 lids",
+      "#4a4a4f hoops"
+    ],
+    "style": "low-poly, flat shading, faceted, game asset, isometric-friendly",
+    "views": [
+      "front",
+      "left side",
+      "back",
+      "top"
+    ],
+    "layout": "2x2 grid, equal cell size, object centred and same scale in every cell",
+    "background": "plain light grey #e6e6e6, no gradient",
+    "lighting": "soft studio, slight key light from top-left, no cast shadows",
+    "negative": "textures, text other than labels, extra props, people, blur, realistic materials, dramatic lighting, perspective distortion",
+    "aspect_ratio": "1:1",
+    "reference_image": "public/references/medieval-market.png (the object at: right of centre, barrel pyramid)"
+  },
+  {
+    "model_id": "campfire",
+    "phase": 5,
+    "prompt": "Product turnaround sheet of a single low-poly 3D model: a campfire: a ring of eight pale rounded stones around three logs, with two orange flame cones and a yellow inner flame. Four views of the same object arranged in a 2x2 grid, each clearly separated: front view, left side view, back view, top-down view (labelled). Faceted flat-shaded low-poly style, hard edges, no textures, solid colours only: #e8e8e8 stones, #8a5a3c logs, #f08a3c flame, #ffd05a inner flame. Plain light-grey studio background, soft even lighting, no shadows on the ground, no other objects, no text except the view labels.",
+    "subject": "a campfire: a ring of eight pale rounded stones around three logs, with two orange flame cones and a yellow inner flame",
+    "colours": [
+      "#e8e8e8 stones",
+      "#8a5a3c logs",
+      "#f08a3c flame",
+      "#ffd05a inner flame"
+    ],
+    "style": "low-poly, flat shading, faceted, game asset, isometric-friendly",
+    "views": [
+      "front",
+      "left side",
+      "back",
+      "top"
+    ],
+    "layout": "2x2 grid, equal cell size, object centred and same scale in every cell",
+    "background": "plain light grey #e6e6e6, no gradient",
+    "lighting": "soft studio, slight key light from top-left, no cast shadows",
+    "negative": "textures, text other than labels, extra props, people, blur, realistic materials, dramatic lighting, perspective distortion",
+    "aspect_ratio": "1:1",
+    "reference_image": "public/references/medieval-market.png (the object at: bottom centre-left, fire with white stones)"
+  },
+  {
+    "model_id": "hide-rack",
+    "phase": 5,
+    "prompt": "Product turnaround sheet of a single low-poly 3D model: an A-frame drying rack: two crossed pole pairs with a horizontal pole across the top, a flat red animal hide hanging over the pole. Four views of the same object arranged in a 2x2 grid, each clearly separated: front view, left side view, back view, top-down view (labelled). Faceted flat-shaded low-poly style, hard edges, no textures, solid colours only: #8a5a3c poles, #b5443c hide, #e8c7a0 hide edge. Plain light-grey studio background, soft even lighting, no shadows on the ground, no other objects, no text except the view labels.",
+    "subject": "an A-frame drying rack: two crossed pole pairs with a horizontal pole across the top, a flat red animal hide hanging over the pole",
+    "colours": [
+      "#8a5a3c poles",
+      "#b5443c hide",
+      "#e8c7a0 hide edge"
+    ],
+    "style": "low-poly, flat shading, faceted, game asset, isometric-friendly",
+    "views": [
+      "front",
+      "left side",
+      "back",
+      "top"
+    ],
+    "layout": "2x2 grid, equal cell size, object centred and same scale in every cell",
+    "background": "plain light grey #e6e6e6, no gradient",
+    "lighting": "soft studio, slight key light from top-left, no cast shadows",
+    "negative": "textures, text other than labels, extra props, people, blur, realistic materials, dramatic lighting, perspective distortion",
+    "aspect_ratio": "1:1",
+    "reference_image": "public/references/medieval-market.png (the object at: centre-left, hanging hide)"
+  },
+  {
+    "model_id": "log-pile",
+    "phase": 5,
+    "prompt": "Product turnaround sheet of a single low-poly 3D model: a long pile of round logs stacked in a pyramid of three rows, held at both ends by two upright square posts. Four views of the same object arranged in a 2x2 grid, each clearly separated: front view, left side view, back view, top-down view (labelled). Faceted flat-shaded low-poly style, hard edges, no textures, solid colours only: #8a5a3c bark, #d9916e cut ends. Plain light-grey studio background, soft even lighting, no shadows on the ground, no other objects, no text except the view labels.",
+    "subject": "a long pile of round logs stacked in a pyramid of three rows, held at both ends by two upright square posts",
+    "colours": [
+      "#8a5a3c bark",
+      "#d9916e cut ends"
+    ],
+    "style": "low-poly, flat shading, faceted, game asset, isometric-friendly",
+    "views": [
+      "front",
+      "left side",
+      "back",
+      "top"
+    ],
+    "layout": "2x2 grid, equal cell size, object centred and same scale in every cell",
+    "background": "plain light grey #e6e6e6, no gradient",
+    "lighting": "soft studio, slight key light from top-left, no cast shadows",
+    "negative": "textures, text other than labels, extra props, people, blur, realistic materials, dramatic lighting, perspective distortion",
+    "aspect_ratio": "1:1",
+    "reference_image": "public/references/medieval-market.png (the object at: centre right, large stack of logs)"
+  },
+  {
+    "model_id": "spit-roast",
+    "phase": 6,
+    "prompt": "Product turnaround sheet of a single low-poly 3D model: a spit roast: a low square stone base with firewood and flames, two crossed wooden pole pairs at each end, a horizontal spit with a pink pig on it, a crank handle at one end. Four views of the same object arranged in a 2x2 grid, each clearly separated: front view, left side view, back view, top-down view (labelled). Faceted flat-shaded low-poly style, hard edges, no textures, solid colours only: #9a9a9a stone, #8a5a3c poles, #f0a0b0 pig, #f08a3c flame. Plain light-grey studio background, soft even lighting, no shadows on the ground, no other objects, no text except the view labels.",
+    "subject": "a spit roast: a low square stone base with firewood and flames, two crossed wooden pole pairs at each end, a horizontal spit with a pink pig on it, a crank handle at one end",
+    "colours": [
+      "#9a9a9a stone",
+      "#8a5a3c poles",
+      "#f0a0b0 pig",
+      "#f08a3c flame"
+    ],
+    "style": "low-poly, flat shading, faceted, game asset, isometric-friendly",
+    "views": [
+      "front",
+      "left side",
+      "back",
+      "top"
+    ],
+    "layout": "2x2 grid, equal cell size, object centred and same scale in every cell",
+    "background": "plain light grey #e6e6e6, no gradient",
+    "lighting": "soft studio, slight key light from top-left, no cast shadows",
+    "negative": "textures, text other than labels, extra props, people, blur, realistic materials, dramatic lighting, perspective distortion",
+    "aspect_ratio": "1:1",
+    "reference_image": "public/references/medieval-market.png (the object at: centre-left, pig on spit)"
+  },
+  {
+    "model_id": "plank-stall",
+    "phase": 7,
+    "prompt": "Product turnaround sheet of a single low-poly 3D model: an open market stall: four square wooden posts, a flat roof of five horizontal planks with slight gaps, a low plank table underneath with crates on it. Four views of the same object arranged in a 2x2 grid, each clearly separated: front view, left side view, back view, top-down view (labelled). Faceted flat-shaded low-poly style, hard edges, no textures, solid colours only: #8a5a3c wood, #c98a5e table. Plain light-grey studio background, soft even lighting, no shadows on the ground, no other objects, no text except the view labels.",
+    "subject": "an open market stall: four square wooden posts, a flat roof of five horizontal planks with slight gaps, a low plank table underneath with crates on it",
+    "colours": [
+      "#8a5a3c wood",
+      "#c98a5e table"
+    ],
+    "style": "low-poly, flat shading, faceted, game asset, isometric-friendly",
+    "views": [
+      "front",
+      "left side",
+      "back",
+      "top"
+    ],
+    "layout": "2x2 grid, equal cell size, object centred and same scale in every cell",
+    "background": "plain light grey #e6e6e6, no gradient",
+    "lighting": "soft studio, slight key light from top-left, no cast shadows",
+    "negative": "textures, text other than labels, extra props, people, blur, realistic materials, dramatic lighting, perspective distortion",
+    "aspect_ratio": "1:1",
+    "reference_image": "public/references/medieval-market.png (the object at: top row centre and second row, stalls with plank roofs)"
+  },
+  {
+    "model_id": "market-stall",
+    "phase": 8,
+    "prompt": "Product turnaround sheet of a single low-poly 3D model: a market stall with a pitched striped cloth awning on a wooden pole frame, four poles, a crossbar, and a front counter with four produce bins. Four views of the same object arranged in a 2x2 grid, each clearly separated: front view, left side view, back view, top-down view (labelled). Faceted flat-shaded low-poly style, hard edges, no textures, solid colours only: #8a5a3c wood, #2f5fb0 blue stripe, #f0c23c yellow stripe, #6fb24a produce. Plain light-grey studio background, soft even lighting, no shadows on the ground, no other objects, no text except the view labels.",
+    "subject": "a market stall with a pitched striped cloth awning on a wooden pole frame, four poles, a crossbar, and a front counter with four produce bins",
+    "colours": [
+      "#8a5a3c wood",
+      "#2f5fb0 blue stripe",
+      "#f0c23c yellow stripe",
+      "#6fb24a produce"
+    ],
+    "style": "low-poly, flat shading, faceted, game asset, isometric-friendly",
+    "views": [
+      "front",
+      "left side",
+      "back",
+      "top"
+    ],
+    "layout": "2x2 grid, equal cell size, object centred and same scale in every cell",
+    "background": "plain light grey #e6e6e6, no gradient",
+    "lighting": "soft studio, slight key light from top-left, no cast shadows",
+    "negative": "textures, text other than labels, extra props, people, blur, realistic materials, dramatic lighting, perspective distortion",
+    "aspect_ratio": "1:1",
+    "reference_image": "public/references/medieval-market.png (the object at: top-left corner, blue and yellow awning stall)"
+  }
+]
