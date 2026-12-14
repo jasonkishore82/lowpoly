@@ -62,10 +62,10 @@ Reference: `public/references/floating-observatory.png` · Received: 2026-12-13
 
 | # | Name | Component | Category | Phase | Status | File | Tris |
 |---|------|-----------|----------|-------|--------|------|------|
-| 1 | Observatory | `Observatory` | Structures | 1 | ⚠️ needs review | `src/models/structures/Observatory.jsx` | 1,376 (L) |
-| 2 | Meadow Sky Island | `MeadowIsland` | Nature | 1 | ⚠️ needs review | `src/models/nature/MeadowIsland.jsx` | 540 · radius covers the islets |
-| 3 | Fir Tree | `FirTree` | Nature | 1 | ⚠️ needs review | `src/models/nature/FirTree.jsx` | 120 (6 tiers) · also Countryside #2 |
-| 4 | Sparkle | `Sparkle` | Props | 1 | ⚠️ needs review | `src/models/props/Sparkle.jsx` | 16 |
+| 1 | Observatory | `Observatory` | Structures | 1 | ✅ done | `src/models/structures/Observatory.jsx` | 1,376 (L) |
+| 2 | Meadow Sky Island | `MeadowIsland` | Nature | 1 | ✅ done | `src/models/nature/MeadowIsland.jsx` | 540 · radius covers the islets |
+| 3 | Fir Tree | `FirTree` | Nature | 1 | ✅ done | `src/models/nature/FirTree.jsx` | 120 (6 tiers) · also Countryside #2 |
+| 4 | Sparkle | `Sparkle` | Props | 1 | ✅ done | `src/models/props/Sparkle.jsx` | 16 |
 
 Notes:
 - Hidden sides (back of the observatory, full stair) are inferred from the one view. Checked in eight offline views and swept every param to min/max (no NaN, nothing below y = 0).
@@ -110,7 +110,7 @@ Built: 19 / 41
 | 21 | Rock Ridge | `RockRidge` | Nature | 3 | ⚠️ needs review | `src/models/nature/RockRidge.jsx` | 224 · rebuilt 2026-12-13 as one continuous faceted ridge |
 | 30 | Dead Brush | `DeadBrush` | Nature | 4 | ⚠️ needs review | `src/models/nature/DeadBrush.jsx` | 1,260 (L, was listed S: ~13 forked branches) |
 | 31 | Rowboat | `Rowboat` | Vehicles | 5 | ⚠️ needs review | `src/models/vehicles/Rowboat.jsx` | 1,006 (L, just over M) |
-| 2 | Fir Tree | `FirTree` | Nature | 1 | ⚠️ needs review | `src/models/nature/FirTree.jsx` | 120 · shared with floating-observatory |
+| 2 | Fir Tree | `FirTree` | Nature | 1 | ✅ done | `src/models/nature/FirTree.jsx` | 120 · shared with floating-observatory |
 | 40 | Horse | `Horse` | Animals | 8 | ⚠️ needs review | `src/models/animals/Horse.jsx` | 1,046 (L) · standing pose; grazing and lying to come |
 
 Notes:
