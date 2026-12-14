@@ -7,6 +7,9 @@ When the user uploads a reference image of low-poly objects, follow
 confirmation, then build them as separate models in phases, recording progress and counts in
 [MODEL_TRACKER.md](MODEL_TRACKER.md).
 
+When the only input is a single scene image (no turnaround), also follow [ref_img.md](ref_img.md)
+(measuring from one image, technique catalogue, offline 8-view check in `tools/preview/`).
+
 Before building any model read [LESSONS.md](LESSONS.md). After every correction from the user,
 append what went wrong and the rule that prevents it, so the same mistake is never repeated.
 
