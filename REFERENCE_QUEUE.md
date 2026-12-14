@@ -24,6 +24,15 @@ Prompts: [prompts-8view.json](public/references/medieval-market/prompts-8view.js
 | 14 | Broken Pot | 2 | `broken-pot.png` | waiting for image |
 | 15 | Storage Pot | 2 | `storage-pot.png` | built, awaiting a look |
 
+### Sky island · prompts: [prompts-8view.json](public/references/sky-island/prompts-8view.json)
+Save to `public/references/sky-island/<file>`.
+
+| # | Model | Phase | Reference file | Status |
+|---|-------|-------|----------------|--------|
+| 1 | Cloud Cluster | 1 | `cloud-cluster.png` | skipped, built from the sheet, awaiting a look |
+| 2 | Hot Air Balloon | 1 | `hot-air-balloon.png` | skipped, built from the sheet, awaiting a look |
+| 3 | Floating Island | 2 | `floating-island.png` | skipped, built from the sheet, awaiting a look |
+
 Already built from 4-view sheets (awaiting a visual check): Barrel, Crate, Open Crate,
 Water Bucket, Treasure Chest, Ladder, Fence, Signpost, Wooden Stairs.
 

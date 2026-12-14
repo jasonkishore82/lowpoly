@@ -3,9 +3,62 @@
 Progress log for models built from reference sheets.
 Workflow: [CREATION_INSTRUCTIONS.md](CREATION_INSTRUCTIONS.md).
 
-**Library total: 46 models** (excluding `_Template`)
+**Library total: 55 models** (excluding `_Template`)
 
 Status key: ⬜ todo · 🔨 building · ✅ done · ⚠️ needs review · ❌ dropped
+
+---
+
+
+## Sheet: watermill-island
+Reference: `public/references/watermill-island.png` · Received: 2026-12-13 · Turnarounds: skipped at the user's request, built from the sheet
+
+**Built: 6 / 6**
+
+### Phase plan
+- Phase 1 (2): Bird, Sky Islet
+- Phase 2 (2): Water Wheel, Watermill House
+- Phase 3 (1): River Island
+- Phase 4 (1): Deer
+
+| # | Name | Component | Category | Phase | Status | File | Tris |
+|---|------|-----------|----------|-------|--------|------|------|
+| 50 | Bird | `Bird` | Animals | 1 | ⚠️ needs review | `src/models/animals/Bird.jsx` | 106 |
+| 51 | Sky Islet | `SkyIslet` | Nature | 1 | ⚠️ needs review | `src/models/nature/SkyIslet.jsx` | ~440 · ~770 with pond |
+| 52 | Water Wheel | `WaterWheel` | Structures | 2 | ✅ done | `src/models/structures/WaterWheel.jsx` | 888 (16 paddles) · spins |
+| 53 | Watermill House | `WatermillHouse` | Structures | 2 | ✅ done | `src/models/structures/WatermillHouse.jsx` | 2,712 (3,600 with the Water Wheel, which can be switched off) · ~3,100 alone at max width and length · built by another session |
+| 54 | River Island | `RiverIsland` | Nature | 3 | ⚠️ needs review | `src/models/nature/RiverIsland.jsx` | ~1,820 (L) |
+| 55 | Deer | `Deer` | Animals | 4 | ⚠️ needs review | `src/models/animals/Deer.jsx` | 722 · 794 with antlers |
+
+Notes:
+- Pine Tree dropped as a new model: the existing `FirTree` (floating-observatory sheet) is the same stacked-cone pine.
+- 2026-12-13: #50-52, #54-55 checked in eight views with an offline z-buffer render (browser extension not connected) and params swept to min/max (no NaN, nothing below y = 0). Still need a look in the live viewer.
+- Watermill House was built by another session (checked offline here: wheel axle enters the +X wall, pier on the outer side) and imports `WaterWheel` on its +X wall; the wheel's axle runs along Z, hub at y = radius + 0.18.
+- New shared helper `src/lib/terrain.js` (Delaunay top surface, side strips), used by Floating Island, Sky Islet and River Island.
+
+---
+
+
+## Sheet: sky-island
+Reference: `public/references/sky-island.png` · Received: 2026-12-13 · Turnarounds: skipped at the user's request, built from the sheet · Prompts (unused): [prompts-8view.json](public/references/sky-island/prompts-8view.json)
+
+**Built: 3 / 3**
+
+### Phase plan
+- Phase 1 (2): Cloud Cluster, Hot Air Balloon
+- Phase 2 (1): Floating Island
+
+| # | Name | Component | Category | Phase | Status | File | Tris |
+|---|------|-----------|----------|-------|--------|------|------|
+| 41 | Cloud Cluster | `CloudCluster` | Nature | 1 | ⚠️ needs review | `src/models/nature/CloudCluster.jsx` | 560 (7 puffs) · 320–800 |
+| 42 | Hot Air Balloon | `HotAirBalloon` | Vehicles | 1 | ⚠️ needs review | `src/models/vehicles/HotAirBalloon.jsx` | 900 (16 gores) · 1,016 at 20 gores |
+| 43 | Floating Island | `FloatingIsland` | Nature | 2 | ⚠️ needs review | `src/models/nature/FloatingIsland.jsx` | ~870 |
+
+Notes:
+- 2026-12-13: all three checked in eight views with an offline z-buffer render of the real geometry (the browser extension was not connected), params swept to min/max (no NaN, nothing below y = 0). Still need a look in the live viewer.
+- Floating Island top is a Delaunay triangulation of jittered points (no polar-grid star at the centre); snow follows a smooth patch noise so it lies in fields.
+- "Ultrarealistic" read as a crisp, high-detail low-poly look (more facets, clean flat shading), not realistic textures.
+- Passengers are part of the balloon, with an on/off param. Cloud Cluster uses a `seed` param for the different clusters.
 
 ---
 
@@ -13,7 +66,7 @@ Status key: ⬜ todo · 🔨 building · ✅ done · ⚠️ needs review · ❌ 
 ## Sheet: medieval-market
 Reference: `public/references/medieval-market.png` · Received: 2026-12-13 · Pack: [MODEL_PACK_1.md](MODEL_PACK_1.md)
 
-**Built: 22 / 24**
+**Built: 24 / 24**
 
 ### Phase plan
 - Phase 1 (4): Barrel, Crate, Open Crate, Water Bucket (Crate ✅, Open Crate ✅ and Barrel ⚠️ rebuilt from turnaround images, awaiting a look; Bucket ⚠️ rebuilt from its turnaround image, awaiting a look)
@@ -31,8 +84,8 @@ Reference: `public/references/medieval-market.png` · Received: 2026-12-13 · Pa
 | 10 | Crate | `Crate` | Containers | 1 | ✅ done | `src/models/containers/Crate.jsx` | 252 |
 | 11 | Open Crate | `OpenCrate` | Containers | 1 | ✅ done | `src/models/containers/OpenCrate.jsx` | 156 (empty) · 476 (fish, M budget) · 276 (cabbages) |
 | 16 | Water Bucket | `Bucket` | Containers | 1 | ✅ done | `src/models/containers/Bucket.jsx` | 342 (M, water mesh) · 282 without water |
-| 13 | Clay Pot | `ClayPot` | Containers | 2 | ⬜ todo |  |  |
-| 14 | Broken Pot | `BrokenPot` | Containers | 2 | ⬜ todo |  |  |
+| 13 | Clay Pot | `ClayPot` | Containers | 2 | ⚠️ needs review | `src/models/containers/ClayPot.jsx` | 144 (one) · 432 (three) |
+| 14 | Broken Pot | `BrokenPot` | Containers | 2 | ⚠️ needs review | `src/models/containers/BrokenPot.jsx` | ~150 |
 | 15 | Filled Storage Pot | `StoragePot` | Containers | 2 | ⚠️ needs review | `src/models/containers/StoragePot.jsx` | ~260 |
 | 12 | Treasure Chest | `TreasureChest` | Containers | 2 | ✅ done | `src/models/containers/TreasureChest.jsx` | 880 |
 | 6 | Fence Section | `Fence` | Structures | 3 | ⚠️ needs review | `src/models/structures/Fence.jsx` | 72 |

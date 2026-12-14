@@ -3,7 +3,7 @@
 - **Sheet:** `medieval-market`
 - **Reference:** [public/references/medieval-market.png](public/references/medieval-market.png)
 - **Received:** 2026-12-13
-- **Status:** building · 22 / 24 (Clay Pot and Broken Pot left; most built models await a visual check)
+- **Status:** all 24 built · Clay Pot and Broken Pot (from the sheet) and the Phase 1 rebuilds still need a look in the viewer
 - **Workflow:** [CREATION_INSTRUCTIONS.md](CREATION_INSTRUCTIONS.md) · Progress: [MODEL_TRACKER.md](MODEL_TRACKER.md)
 
 Where an object appears several times in different colours, shapes or states, it is listed

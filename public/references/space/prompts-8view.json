@@ -1,0 +1,69 @@
+[
+  {
+    "order": 1,
+    "model_id": "mars",
+    "phase": 1,
+    "save_as": "public/references/space/mars.png",
+    "subject": "the planet Mars as a faceted low-poly sphere (about 320 flat triangles, slightly irregular so the outline is not perfectly round): rust-red surface with large darker basalt patches across the middle latitudes, one long darker canyon groove running along the equator, one broad raised cone volcano with a small crater at its peak just north of the equator, four or five shallow round crater dents of different sizes, a flat white ice cap on the north pole and a smaller one on the south pole",
+    "colours": ["#c1440e rust red", "#8a2f12 dark basalt", "#e07a4a light dust", "#f2ede4 polar ice"],
+    "views": [
+      "front view",
+      "back view",
+      "left side view",
+      "right side view",
+      "front-left three-quarter view",
+      "back-right three-quarter view",
+      "top-down view",
+      "low front three-quarter view"
+    ],
+    "layout": "4x2 grid",
+    "aspect_ratio": "2:1",
+    "prompt": "Product turnaround sheet of a single low-poly 3D model: the planet Mars as a faceted low-poly sphere (about 320 flat triangles, slightly irregular so the outline is not perfectly round): rust-red surface with large darker basalt patches across the middle latitudes, one long darker canyon groove running along the equator, one broad raised cone volcano with a small crater at its peak just north of the equator, four or five shallow round crater dents of different sizes, a flat white ice cap on the north pole and a smaller one on the south pole. Eight views of the same object arranged in a 4x2 grid, each clearly separated and labelled: front view, back view, left side view, right side view, front-left three-quarter view, back-right three-quarter view, top-down view, low front three-quarter view. The object is centred and at the same scale in every cell. Faceted flat-shaded low-poly style, hard edges, no textures, solid colours only: #c1440e rust red, #8a2f12 dark basalt, #e07a4a light dust, #f2ede4 polar ice. Plain light-grey studio background, soft even lighting, no shadows on the ground, no other objects, no text except the view labels.",
+    "negative": "textures, text other than labels, extra props, people, blur, realistic materials, dramatic lighting, perspective distortion, cast shadows, cropped object, stars, moons, atmosphere glow, lens flare, rings, smooth photoreal planet"
+  },
+  {
+    "order": 2,
+    "model_id": "saturn",
+    "phase": 1,
+    "save_as": "public/references/space/saturn.png",
+    "subject": "the planet Saturn as a faceted low-poly sphere (about 320 flat triangles), slightly squashed so it is wider than it is tall, with five horizontal colour bands running parallel to the equator (pale gold at the equator, tan and light brown bands towards the poles, a darker cap at each pole); a flat ring system lying exactly in the equatorial plane, made of two concentric flat rings built from 24 straight segments each, a wide bright inner ring and a narrower darker outer ring with a clear empty gap between them, the inner edge of the rings floating well clear of the planet surface and the outer edge about 2.2 times the planet's radius",
+    "colours": ["#e3c98f pale gold", "#c9a46a tan band", "#a8794a brown band", "#8c6a45 dark pole", "#efe2c0 bright ring", "#b89a6a dark ring"],
+    "views": [
+      "front view",
+      "back view",
+      "left side view",
+      "right side view",
+      "front-left three-quarter view",
+      "back-right three-quarter view",
+      "top-down view",
+      "low front three-quarter view"
+    ],
+    "layout": "4x2 grid",
+    "aspect_ratio": "2:1",
+    "prompt": "Product turnaround sheet of a single low-poly 3D model: the planet Saturn as a faceted low-poly sphere (about 320 flat triangles), slightly squashed so it is wider than it is tall, with five horizontal colour bands running parallel to the equator (pale gold at the equator, tan and light brown bands towards the poles, a darker cap at each pole); a flat ring system lying exactly in the equatorial plane, made of two concentric flat rings built from 24 straight segments each, a wide bright inner ring and a narrower darker outer ring with a clear empty gap between them, the inner edge of the rings floating well clear of the planet surface and the outer edge about 2.2 times the planet's radius. Eight views of the same object arranged in a 4x2 grid, each clearly separated and labelled: front view, back view, left side view, right side view, front-left three-quarter view, back-right three-quarter view, top-down view, low front three-quarter view. The object is centred and at the same scale in every cell. Faceted flat-shaded low-poly style, hard edges, no textures, solid colours only: #e3c98f pale gold, #c9a46a tan band, #a8794a brown band, #8c6a45 dark pole, #efe2c0 bright ring, #b89a6a dark ring. Plain light-grey studio background, soft even lighting, no shadows on the ground, no other objects, no text except the view labels.",
+    "negative": "textures, text other than labels, extra props, people, blur, realistic materials, dramatic lighting, perspective distortion, cast shadows, cropped object, stars, moons, atmosphere glow, lens flare, tilted rings, rings touching the planet, swirls, storms, smooth photoreal planet"
+  },
+  {
+    "order": 3,
+    "model_id": "delta-shuttle",
+    "phase": 1,
+    "save_as": "public/references/space/delta-shuttle.png",
+    "subject": "a heavy delta-wing transport shuttle: a long flat wedge-shaped hull about three times as long as it is wide, with a blunt angular nose that has a dark recessed slot window running across its front face; broad flat swept delta wings blending into the hull, ending in sharp backward-pointing wingtips that bend slightly downward; a flat underside; two long box-shaped engine nacelles lying side by side on top of the rear hull, parallel to the centreline, each with a raised ribbed collar halfway along and a square dark exhaust at the back; one tall swept-back vertical tail fin standing on the centreline at the rear between the nacelles; two small rectangular pods under each wing near the hull",
+    "colours": ["#8e99a3 steel grey hull", "#6b7680 dark panel", "#c9d0d6 light grey fin", "#3b4249 engine dark", "#22272c window and exhaust"],
+    "views": [
+      "front view",
+      "back view",
+      "left side view",
+      "right side view",
+      "front-left three-quarter view",
+      "back-right three-quarter view",
+      "top-down view",
+      "low front three-quarter view"
+    ],
+    "layout": "4x2 grid",
+    "aspect_ratio": "2:1",
+    "prompt": "Product turnaround sheet of a single low-poly 3D model: a heavy delta-wing transport shuttle: a long flat wedge-shaped hull about three times as long as it is wide, with a blunt angular nose that has a dark recessed slot window running across its front face; broad flat swept delta wings blending into the hull, ending in sharp backward-pointing wingtips that bend slightly downward; a flat underside; two long box-shaped engine nacelles lying side by side on top of the rear hull, parallel to the centreline, each with a raised ribbed collar halfway along and a square dark exhaust at the back; one tall swept-back vertical tail fin standing on the centreline at the rear between the nacelles; two small rectangular pods under each wing near the hull. Eight views of the same object arranged in a 4x2 grid, each clearly separated and labelled: front view, back view, left side view, right side view, front-left three-quarter view, back-right three-quarter view, top-down view, low front three-quarter view. The object is centred and at the same scale in every cell. Faceted flat-shaded low-poly style, hard edges, no textures, solid colours only: #8e99a3 steel grey hull, #6b7680 dark panel, #c9d0d6 light grey fin, #3b4249 engine dark, #22272c window and exhaust. Plain light-grey studio background, soft even lighting, no shadows on the ground, no other objects, no text except the view labels.",
+    "negative": "textures, text other than labels, extra props, people, blur, realistic materials, dramatic lighting, perspective distortion, cast shadows, cropped object, logos, decals, insignia, lettering on the hull, panel line detail, greebles, rotors, propellers, landing gear, weapons, engine flames, stars, space background",
+    "reference_image": "attach the uploaded shuttle photo as a shape reference if the generator accepts an image"
+  }
+]
