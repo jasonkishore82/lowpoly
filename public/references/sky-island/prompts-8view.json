@@ -1,0 +1,71 @@
+[
+  {
+    "order": 1,
+    "model_id": "cloud-cluster",
+    "phase": 1,
+    "save_as": "public/references/sky-island/cloud-cluster.png",
+    "subject": "a fluffy cloud cluster made of seven overlapping low-poly spheres of different sizes (one large central sphere, two medium spheres on either side, four small spheres around the edges), about twice as wide as it is tall, with a flattish underside where the lower spheres line up, the upper faces bright white and the lower faces a soft blue-grey shade",
+    "colours": ["#e9eef6 cloud white", "#c9d3e2 cloud shade"],
+    "views": [
+      "front view",
+      "back view",
+      "left side view",
+      "right side view",
+      "front-left three-quarter view",
+      "back-right three-quarter view",
+      "top-down view",
+      "low front three-quarter view"
+    ],
+    "layout": "4x2 grid",
+    "aspect_ratio": "2:1",
+    "prompt": "Product turnaround sheet of a single low-poly 3D model: a fluffy cloud cluster made of seven overlapping low-poly spheres of different sizes (one large central sphere, two medium spheres on either side, four small spheres around the edges), about twice as wide as it is tall, with a flattish underside where the lower spheres line up, the upper faces bright white and the lower faces a soft blue-grey shade. Eight views of the same object arranged in a 4x2 grid, each clearly separated and labelled: front view, back view, left side view, right side view, front-left three-quarter view, back-right three-quarter view, top-down view, low front three-quarter view. The object is centred and at the same scale in every cell. Faceted flat-shaded low-poly style, hard edges, no textures, solid colours only: #e9eef6 cloud white, #c9d3e2 cloud shade. Plain light-grey studio background, soft even lighting, no shadows on the ground, no other objects, no text except the view labels.",
+    "negative": "textures, text other than labels, extra props, people, blur, realistic materials, dramatic lighting, perspective distortion, cast shadows, cropped object, wispy or volumetric cloud, smooth spheres, rain, sky background, rainbow",
+    "reference_image": "the uploaded sky-island picture: any one of the four cloud clusters"
+  },
+  {
+    "order": 2,
+    "model_id": "hot-air-balloon",
+    "phase": 1,
+    "save_as": "public/references/sky-island/hot-air-balloon.png",
+    "subject": "a hot air balloon: a tall teardrop-shaped envelope made of 16 vertical panels, alternating red and white stripes, with a wide solid red band around the widest part and a thin white band above it, a small dark round opening at the very top, the envelope narrowing at the bottom to an open mouth; eight straight rope lines running from the mouth down to the four top corners of a small square wicker basket with a dark red rim; a small burner frame in the mouth above the basket; two tiny simple people standing in the basket, visible from the chest up; the basket is about one fifth of the envelope's height and hangs a short gap below the mouth",
+    "colours": ["#e8321e balloon red", "#f2f2f6 balloon white", "#d9c3a0 wicker basket", "#8a2a1c basket rim", "#4a4f57 ropes and burner"],
+    "views": [
+      "front view",
+      "back view",
+      "left side view",
+      "right side view",
+      "front-left three-quarter view",
+      "back-right three-quarter view",
+      "top-down view",
+      "low front three-quarter view"
+    ],
+    "layout": "4x2 grid",
+    "aspect_ratio": "2:1",
+    "prompt": "Product turnaround sheet of a single low-poly 3D model: a hot air balloon: a tall teardrop-shaped envelope made of 16 vertical panels, alternating red and white stripes, with a wide solid red band around the widest part and a thin white band above it, a small dark round opening at the very top, the envelope narrowing at the bottom to an open mouth; eight straight rope lines running from the mouth down to the four top corners of a small square wicker basket with a dark red rim; a small burner frame in the mouth above the basket; two tiny simple people standing in the basket, visible from the chest up; the basket is about one fifth of the envelope's height and hangs a short gap below the mouth. Eight views of the same object arranged in a 4x2 grid, each clearly separated and labelled: front view, back view, left side view, right side view, front-left three-quarter view, back-right three-quarter view, top-down view, low front three-quarter view. The object is centred and at the same scale in every cell. Faceted flat-shaded low-poly style, hard edges, no textures, solid colours only: #e8321e balloon red, #f2f2f6 balloon white, #d9c3a0 wicker basket, #8a2a1c basket rim, #4a4f57 ropes and burner. Plain light-grey studio background, soft even lighting, no shadows on the ground, no other objects, no text except the view labels.",
+    "negative": "textures, text other than labels, extra props, people outside the basket, blur, realistic materials, dramatic lighting, perspective distortion, cast shadows, cropped object, flames, logos, sandbags, clouds, sky background, wicker weave texture",
+    "reference_image": "the uploaded sky-island picture: the balloon at the top right"
+  },
+  {
+    "order": 3,
+    "model_id": "floating-island",
+    "phase": 2,
+    "save_as": "public/references/sky-island/floating-island.png",
+    "subject": "a floating sky island: a roughly round, slightly oval landmass about three times as wide as it is tall above its rim; the top is rugged terrain made of many large flat triangular facets rising to a main mountain peak just behind the centre, with a smaller second peak beside it and lower ridges running out towards the edge; terracotta-brown rock on the steep and lower faces, white snow on the upward-facing faces of the upper slopes, pale lavender on the snow faces in shade; a sharp clean rim around the edge where the brown terrain meets the underside; the underside is a rough faceted slate-grey rock mass that tapers down to an irregular blunt point, about as deep as the terrain above is tall; no clouds, no trees",
+    "colours": ["#b5715a terracotta rock", "#ecebf3 snow", "#b8b2d6 shaded snow", "#6f7d8a slate underside", "#4d5763 dark underside"],
+    "views": [
+      "front view",
+      "back view",
+      "left side view",
+      "right side view",
+      "front-left three-quarter view",
+      "back-right three-quarter view",
+      "top-down view",
+      "low front three-quarter view"
+    ],
+    "layout": "4x2 grid",
+    "aspect_ratio": "2:1",
+    "prompt": "Product turnaround sheet of a single low-poly 3D model: a floating sky island: a roughly round, slightly oval landmass about three times as wide as it is tall above its rim; the top is rugged terrain made of many large flat triangular facets rising to a main mountain peak just behind the centre, with a smaller second peak beside it and lower ridges running out towards the edge; terracotta-brown rock on the steep and lower faces, white snow on the upward-facing faces of the upper slopes, pale lavender on the snow faces in shade; a sharp clean rim around the edge where the brown terrain meets the underside; the underside is a rough faceted slate-grey rock mass that tapers down to an irregular blunt point, about as deep as the terrain above is tall; no clouds, no trees. Eight views of the same object arranged in a 4x2 grid, each clearly separated and labelled: front view, back view, left side view, right side view, front-left three-quarter view, back-right three-quarter view, top-down view, low front three-quarter view. The object is centred and at the same scale in every cell. Faceted flat-shaded low-poly style, hard edges, no textures, solid colours only: #b5715a terracotta rock, #ecebf3 snow, #b8b2d6 shaded snow, #6f7d8a slate underside, #4d5763 dark underside. Plain light-grey studio background, soft even lighting, no shadows on the ground, no other objects, no text except the view labels.",
+    "negative": "textures, text other than labels, extra props, people, blur, realistic materials, dramatic lighting, perspective distortion, cast shadows, cropped object, clouds, balloon, trees, buildings, water, waterfalls, grass, hanging roots, sky background",
+    "reference_image": "the uploaded sky-island picture: the island in the centre, without the clouds and balloon"
+  }
+]

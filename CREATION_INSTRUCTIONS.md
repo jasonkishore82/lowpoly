@@ -53,6 +53,10 @@ So the user generates a clean multi-angle product shot per model, and you build 
 **This step is mandatory and repeats before every phase.** Never start building a phase
 before the prompts for it have been handed over and the user has replied.
 
+> **Current format:** write prompts by [IMAGE_PROMPT_GUIDE.md](IMAGE_PROMPT_GUIDE.md)
+> (8 views, 4x2 grid, 2:1, saved as `prompts-8view.json`). The 4-view template below is the
+> older format, kept for reference.
+
 1. Right after the user confirms the list, write all prompts to
    `public/references/<sheet-name>/prompts.json` (an array, one entry per model, in phase
    order).
