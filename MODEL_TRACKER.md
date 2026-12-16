@@ -3,7 +3,7 @@
 Progress log for models built from reference sheets.
 Workflow: [CREATION_INSTRUCTIONS.md](CREATION_INSTRUCTIONS.md).
 
-**Library total: 55 models** (excluding `_Template`)
+**Library total: 76 models** (excluding `_Template`)
 
 Status key: ⬜ todo · 🔨 building · ✅ done · ⚠️ needs review · ❌ dropped
 
@@ -142,7 +142,7 @@ Reference: `public/references/<sheet-name>.png` · Received: YYYY-MM-DD
 ## Countryside (pack 2) · [MODEL_PACK_2.md](MODEL_PACK_2.md)
 Reference sheets: `public/references/countryside-1.png` … `countryside-5.png` · Turnarounds: `public/references/countryside/<model-id>.png`
 
-Built: 19 / 41
+Built: 41 / 41
 
 | # | Model | Component | Category | Phase | Status | File | Triangles |
 |---|-------|-----------|----------|-------|--------|------|-----------|
@@ -165,6 +165,28 @@ Built: 19 / 41
 | 31 | Rowboat | `Rowboat` | Vehicles | 5 | ⚠️ needs review | `src/models/vehicles/Rowboat.jsx` | 1,006 (L, just over M) |
 | 2 | Fir Tree | `FirTree` | Nature | 1 | ✅ done | `src/models/nature/FirTree.jsx` | 120 · shared with floating-observatory |
 | 40 | Horse | `Horse` | Animals | 8 | ⚠️ needs review | `src/models/animals/Horse.jsx` | 1,046 (L) · standing pose; grazing and lying to come |
+| 1 | Pine Tree | `PineTree` | Nature | 1 | ⚠️ needs review | `src/models/nature/PineTree.jsx` | 300 (7 tiers) · 196–408 by tiers · drooping blade tiers |
+| 3 | Poplar Tree | `PoplarTree` | Nature | 1 | ⚠️ needs review | `src/models/nature/PoplarTree.jsx` | 96 |
+| 4 | Broadleaf Tree | `BroadleafTree` | Nature | 1 | ⚠️ needs review | `src/models/nature/BroadleafTree.jsx` | 311 (5 clumps) · 239–383 · round / wide / tall canopy |
+| 5 | Dead Tree | `DeadTree` | Nature | 1 | ⚠️ needs review | `src/models/nature/DeadTree.jsx` | 449 (M, was listed S: forked twigs) · 293–605 by branches |
+| 6 | Broken Trunk | `BrokenTrunk` | Nature | 1 | ⚠️ needs review | `src/models/nature/BrokenTrunk.jsx` | 166 · height covers stub to tall |
+| 7 | Bush | `Bush` | Nature | 1 | ⚠️ needs review | `src/models/nature/Bush.jsx` | 128 (4 clumps) · green / autumn / orange, round / spiky |
+| 8 | Grass Tuft | `GrassTuft` | Nature | 1 | ⚠️ needs review | `src/models/nature/GrassTuft.jsx` | 30 (10 blades) |
+| 9 | Leafy Plant | `LeafyPlant` | Nature | 1 | ⚠️ needs review | `src/models/nature/LeafyPlant.jsx` | 30 (5 leaves) |
+| 10 | Rock Scatter | `RockScatter` | Nature | 2 | ⚠️ needs review | `src/models/nature/RockScatter.jsx` | 118 · 166 with grass tufts · grey / snow |
+| 11 | Boulder Cluster | `BoulderCluster` | Nature | 2 | ⚠️ needs review | `src/models/nature/BoulderCluster.jsx` | 234 (4 boulders) |
+| 12 | Stone Slabs | `StoneSlabs` | Nature | 2 | ⚠️ needs review | `src/models/nature/StoneSlabs.jsx` | 132 (2 layers, cracked base) |
+| 13 | Rock Ledge | `RockLedge` | Nature | 2 | ⚠️ needs review | `src/models/nature/RockLedge.jsx` | 148 raised · 74 low |
+| 14 | Boulder Outcrop | `BoulderOutcrop` | Nature | 2 | ⚠️ needs review | `src/models/nature/BoulderOutcrop.jsx` | 148 |
+| 15 | Rock Pillar | `RockPillar` | Nature | 2 | ⚠️ needs review | `src/models/nature/RockPillar.jsx` | 220 · cracked block, side block, step, rubble |
+| 16 | Stepped Pedestal | `RockPedestal` | Nature | 2 | ⚠️ needs review | `src/models/nature/RockPedestal.jsx` | 192 |
+| 17 | Rune Stone | `RuneStone` | Nature | 2 | ⚠️ needs review | `src/models/nature/RuneStone.jsx` | 74 · 26 without carving |
+| 18 | Stone Wall Ruin | `StoneWall` | Structures | 2 | ⚠️ needs review | `src/models/structures/StoneWall.jsx` | 144 · up to 348 at max length (S at default) |
+| 19 | Rock Plateau | `RockPlateau` | Nature | 3 | ⚠️ needs review | `src/models/nature/RockPlateau.jsx` | 650 |
+| 20 | Mountain Spire | `MountainSpire` | Nature | 3 | ⚠️ needs review | `src/models/nature/MountainSpire.jsx` | 698 |
+| 38 | Deer | `Deer` | Animals | 7 | ⚠️ needs review | `src/models/animals/Deer.jsx` | 722 · 794 with antlers · built on the watermill-island sheet |
+| 39 | Brown Bear | `Bear` | Animals | 7 | ⚠️ needs review | `src/models/animals/Bear.jsx` | 664 walking · 620 standing · cub param |
+| 41 | Cow | `Cow` | Animals | 8 | ⚠️ needs review | `src/models/animals/Cow.jsx` | 766 · holstein / brown, standing / grazing (lying not built) |
 
 Notes:
 - 2026-12-13: #22-29 built from their 8-view turnarounds, ahead of phase order. Each was checked in all eight views with an offline z-buffer render of the real geometry, and every param was swept to min/max (no NaN, nothing below y = 0). Checked by the user on the live site and marked done the same day.
