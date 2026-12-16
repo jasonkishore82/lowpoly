@@ -3,7 +3,7 @@
 - **Sheet:** `countryside` (5 sheets)
 - **References:** [sheet 1](public/references/countryside-1.png) · [sheet 2](public/references/countryside-2.png) · [sheet 3](public/references/countryside-3.png) · [sheet 4](public/references/countryside-4.png) · [sheet 5](public/references/countryside-5.png)
 - **Received:** 2026-12-13
-- **Status:** building · 19 / 41 built ahead of phase order from their turnarounds: Horse, Waterfall Rock, Wooden Chair, Plank Bench, Market Table, Fishing Table, Fishing Net, Dock Lantern, Mooring Post, Hand Cart, Rail Cart, Dock Platform, Pier, Lookout Tower, Rope Bridge, Rock Ridge, Dead Brush, Rowboat, Fir Tree
+- **Status:** all 41 built. The last 21 (trees and plants, rocks, mountains, Bear, Cow) were built straight from the sheets at the user's request (no turnaround images); Deer came from the watermill-island sheet. Most still need a look in the viewer.
 - **Workflow:** [CREATION_INSTRUCTIONS.md](CREATION_INSTRUCTIONS.md) · Progress: [MODEL_TRACKER.md](MODEL_TRACKER.md) · Prompts: [prompts-8view.json](public/references/countryside/prompts-8view.json)
 
 Sheets: 1 forest wildlife and rocks · 2 farm animals and rocks · 3 docks, bridge and broadleaf trees · 4 mountains, pines and pebbles · 5 carts, boats, bushes and small props.
@@ -20,7 +20,7 @@ Where an object appears several times in different colours, shapes or poses, it 
 | 2 | Fir Tree | `FirTree` | 3-4 solid faceted cones stacked, short trunk | Height, tiers, shade | 1-4 | S |
 | 3 | Poplar Tree | `PoplarTree` | Tall narrow jittered foliage column on a short trunk | Height, colour (yellow-green poplar / green cypress) | 2, 4 | S |
 | 4 | Broadleaf Tree | `BroadleafTree` | Forked trunk; canopy of 3-6 jittered faceted clumps | Canopy shape (round / wide / tall / layered / dense), size, seed | 3 | M |
-| 5 | Dead Tree | `DeadTree` | Bare trunk with thin branching twigs | Size, branch count, seed | 3 | S |
+| 5 | Dead Tree | `DeadTree` | Bare trunk with thin branching twigs | Size, branch count, seed | 3 | M |
 | 6 | Broken Trunk | `BrokenTrunk` | Snapped trunk with jagged top and flared roots | Height (stub / tall), seed | 3 | S |
 | 7 | Bush | `Bush` | Jittered faceted ball or spiky mound | Colour (green / autumn yellow / orange), shape (round / spiky), berries on/off | 5 | S |
 | 8 | Grass Tuft | `GrassTuft` | Fan of thin pointed blades | Blade count, height, colour | 5 | S |
