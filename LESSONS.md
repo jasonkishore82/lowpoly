@@ -9,6 +9,17 @@ Format: date · model or area · what went wrong · rule.
 
 ---
 
+## 2026-12-16 · Broken Pot · shards stood upright through the ground, fragment floated
+- **What went wrong:** the loose shards and the big neck fragment were placed with typed
+  positions and Euler rotations. The rotations stood the shards on edge, half below y = 0, and
+  the fragment both pierced the ground and floated. The model shipped like that because the
+  sweep's minY warning (-0.10 to -0.19) was not acted on before committing.
+- **Rule:** anything lying loose (shards, fragments, dropped tools) is laid by a helper:
+  turn the piece's outer face (the middle of its arc) to face down, add yaw and a small tilt,
+  bake to world space, then translate so its lowest point touches y = 0 and clamp y >= 0.
+  Never type a resting height or a lying rotation. A sweep minY below -0.005 blocks the
+  commit; fix it first.
+
 ## 2026-12-13 · Lookout Tower, Dock Platform, Hand Cart · leaning members tilted the wrong way
 - **What went wrong:** ladder rails, step stringers and rest legs were rotated about X by a
   positive angle. That tips a box's top toward +Z, so the rails stood with their foot under
