@@ -66,27 +66,45 @@ export default function BrokenPot({
     // Shards: small curved pieces of the belly wall.
     const shard = new THREE.LatheGeometry([V(P[1][0], P[1][1]), V(P[2][0], P[2][1])], 2, 0, Math.PI * 0.4)
     shard.translate(0, -(P[1][1] + P[2][1]) / 2, 0)
-    return { base, inner, fragment, shard }
+    // Loose pieces lie on their outer curve: turn the middle of the arc to face down, add a
+    // yaw, bake, then drop so the lowest point touches y = 0 (no typed heights, see LESSONS).
+    const lay = (g, phiLen, yaw, tilt, x, z) => {
+      const mid = phiLen / 2
+      const out = new THREE.Vector3(Math.sin(mid), 0, Math.cos(mid)) // lathe: x = sin, z = cos
+      const q = new THREE.Quaternion().setFromUnitVectors(out, new THREE.Vector3(0, -1, 0))
+      q.premultiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), tilt))
+      q.premultiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), yaw))
+      const b = g.clone().applyQuaternion(q)
+      b.computeBoundingBox()
+      const c = b.boundingBox.getCenter(new THREE.Vector3())
+      b.translate(x - c.x, -b.boundingBox.min.y - 0.002, z - c.z) // sink 2 mm so it sits, not hovers
+      const bp = b.attributes.position
+      for (let i = 0; i < bp.count; i++) if (bp.getY(i) < 0) bp.setY(i, 0)
+      bp.needsUpdate = true
+      b.computeVertexNormals()
+      return b
+    }
+    const lr = seeded(seed + 11)
+    const fragLaid = lay(fragment, Math.PI * 0.85, 0.6 + range(lr, -0.2, 0.2), 0.12, R * 2.05, R * 0.35)
+    const shards = Array.from({ length: 4 }, () => {
+      const a = range(lr, -1.2, 2.6) // keep them off the fragment's side
+      const d = R * range(lr, 1.55, 2.2)
+      return lay(shard, Math.PI * 0.4, range(lr, 0, Math.PI * 2), range(lr, -0.25, 0.25), Math.cos(a + Math.PI / 2) * d, Math.sin(a + Math.PI / 2) * d)
+    })
+    return { base, inner, fragment: fragLaid, shards }
   }, [H, R, seed])
 
-  const rand = seeded(seed + 11)
   const ds = { side: THREE.DoubleSide }
-  const shardList = Array.from({ length: Math.max(0, Math.min(4, shards)) }, (_, i) => {
-    const a = range(rand, 0, Math.PI * 2)
-    const d = R * range(rand, 1.6, 2.4)
-    return { pos: [Math.cos(a) * d, 0.012, Math.sin(a) * d], rot: [Math.PI / 2 + range(rand, -0.25, 0.25), range(rand, 0, Math.PI * 2), 0] }
-  })
+  const n = Math.max(0, Math.min(4, shards))
 
   return (
     <group {...props}>
       <Part color={clayColor} geometry={geo.base} material={ds} />
       <Part color={innerColor} geometry={geo.inner} material={{ side: THREE.BackSide }} />
-      {/* Fragment lying on its side, open face up and toward the viewer */}
-      <group position={[R * 1.9, R * 0.62, R * 0.4]} rotation={[0.35, 0.6, Math.PI / 2 + 0.2]}>
-        <Part color={clayColor} geometry={geo.fragment} material={ds} />
-      </group>
-      {shardList.map((s, i) => (
-        <Part key={i} color={clayColor} geometry={geo.shard} position={s.pos} rotation={s.rot} material={ds} />
+      {/* Fragment lying on its side, resting on its outer curve */}
+      <Part color={clayColor} geometry={geo.fragment} material={ds} />
+      {geo.shards.slice(0, n).map((g, i) => (
+        <Part key={i} color={clayColor} geometry={g} material={ds} />
       ))}
     </group>
   )
