@@ -20,3 +20,5 @@ export const WireframeIcon = icon(<path d="M12 3 20 7.5v9L12 21l-8-4.5v-9zM12 3v
 export const RotateIcon = icon(<><path d="M20 12a8 8 0 1 1-2.34-5.66" /><path d="M20 4v4h-4" /></>)
 export const GridIcon = icon(<path d="M4 4h16v16H4zM4 9.33h16M4 14.66h16M9.33 4v16M14.66 4v16" />)
 export const ExpandIcon = icon(<path d="M15 4h5v5M9 20H4v-5M20 4l-6 6M4 20l6-6" />)
+export const TagIcon = icon(<><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z" /><circle cx="7.5" cy="7.5" r="1.5" /></>)
+export const CloseIcon = icon(<path d="M6 6l12 12M18 6 6 18" />)
