@@ -5,22 +5,12 @@ import Gallery from './components/Gallery'
 import Landing from './components/Landing'
 import { MoonIcon, SunIcon } from './components/icons'
 import Logo from './components/Logo'
-import { libraryHref } from './lib/routes'
+import { libraryHref, parseRoute } from './lib/routes'
 
 // The viewer (orbit controls, shadows, GLB exporter) is only loaded when a model is opened.
 const ModelViewer = lazy(() => import('./components/ModelViewer'))
 
 const go = (path) => { window.location.hash = path }
-
-/** Parses the hash route: '#/', '#/library', '#/library/<category>', '#/model/<id>'. */
-function parseRoute(hash) {
-  if (hash.startsWith('#/model/')) return { page: 'model', id: decodeURIComponent(hash.slice(8)) }
-  if (hash === '#/library' || hash.startsWith('#/library/')) {
-    const c = hash.slice(10)
-    return { page: 'library', category: c ? decodeURIComponent(c) : 'All' }
-  }
-  return { page: 'landing' }
-}
 
 export default function App() {
   const hash = useHash()
@@ -84,7 +74,8 @@ export default function App() {
       ) : route.page === 'library' ? (
         <Gallery
           category={route.category}
-          onCategory={(c) => window.location.replace(libraryHref(c))}
+          tags={route.tags}
+          onFilter={(c, tags) => window.location.replace(libraryHref(c, tags))}
           onSelect={(modelId) => go(`/model/${encodeURIComponent(modelId)}`)}
         />
       ) : route.page === 'landing' && <Landing />}

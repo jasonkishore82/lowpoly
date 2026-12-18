@@ -2,7 +2,8 @@ import { memo, useEffect, useMemo, useRef, useState } from 'react'
 import { categories, categoryCounts, models } from '../models'
 import { useInView } from '../lib/hooks'
 import { cachedThumbnail, cancelThumbnail, downloadModel, requestThumbnail } from '../lib/snapshots'
-import { DownloadIcon, SearchIcon } from './icons'
+import { CloseIcon, DownloadIcon, SearchIcon } from './icons'
+import TagFilter from './TagFilter'
 
 function Thumbnail({ model, inView }) {
   const [url, setUrl] = useState(() => cachedThumbnail(model.id))
@@ -55,12 +56,15 @@ const ModelCard = memo(function ModelCard({ model, onSelect }) {
 
 const SORTS = { name: 'Name', category: 'Category' }
 
-export default function Gallery({ category = 'All', onCategory, onSelect }) {
+export default function Gallery({ category = 'All', tags = [], onFilter, onSelect }) {
   const [query, setQuery] = useState('')
   const [sort, setSort] = useState('name')
   const searchRef = useRef()
   const known = category === 'All' || categories.includes(category)
   const active = known ? category : 'All'
+  const onCategory = (c) => onFilter(c, tags)
+  const setTags = (next) => onFilter(active, next)
+  const toggleTag = (t) => setTags(tags.includes(t) ? tags.filter((x) => x !== t) : [...tags, t])
 
   // "/" focuses search, as on most asset libraries.
   useEffect(() => {
@@ -74,13 +78,20 @@ export default function Gallery({ category = 'All', onCategory, onSelect }) {
     return () => window.removeEventListener('keydown', onKey)
   }, [])
 
-  const filtered = useMemo(() => {
+  const tagKey = tags.join(',')
+  const { filtered, tagCounts } = useMemo(() => {
     const q = query.trim().toLowerCase()
     const list = models.filter((m) =>
-      (active === 'All' || m.category === active) && (!q || m.searchText.includes(q)))
+      (active === 'All' || m.category === active) && (!q || m.searchText.includes(q)) &&
+      tags.every((t) => m.tags.includes(t)))
+    // How many current results carry each tag: picking one always narrows, never empties.
+    const counts = {}
+    for (const m of list) for (const t of m.tags) counts[t] = (counts[t] ?? 0) + 1
+    for (const t of tags) counts[t] ??= 0
     const byName = (a, b) => a.name.localeCompare(b.name)
-    return list.sort(sort === 'category' ? (a, b) => a.category.localeCompare(b.category) || byName(a, b) : byName)
-  }, [query, active, sort])
+    list.sort(sort === 'category' ? (a, b) => a.category.localeCompare(b.category) || byName(a, b) : byName)
+    return { filtered: list, tagCounts: counts }
+  }, [query, active, sort, tagKey]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const count = filtered.length
 
@@ -107,6 +118,7 @@ export default function Gallery({ category = 'All', onCategory, onSelect }) {
             <h1>{active === 'All' ? 'All models' : active}</h1>
             <p className="subtle" aria-live="polite">
               {count} {count === 1 ? 'model' : 'models'}{query.trim() && <> matching “{query.trim()}”</>}
+              {tags.length > 0 && <> tagged {tags.join(' + ')}</>}
             </p>
           </div>
           <div className="lib-tools">
@@ -123,6 +135,7 @@ export default function Gallery({ category = 'All', onCategory, onSelect }) {
               />
               <kbd aria-hidden>/</kbd>
             </label>
+            <TagFilter counts={tagCounts} selected={tags} onToggle={toggleTag} onClear={() => setTags([])} />
             <div className="segmented" role="radiogroup" aria-label="Sort by">
               {Object.entries(SORTS).map(([k, v]) => (
                 <button key={k} role="radio" aria-checked={sort === k}
@@ -131,6 +144,17 @@ export default function Gallery({ category = 'All', onCategory, onSelect }) {
             </div>
           </div>
         </header>
+
+        {tags.length > 0 && (
+          <div className="active-tags" role="group" aria-label="Active tag filters">
+            {tags.map((t) => (
+              <button key={t} type="button" className="tag-pill" onClick={() => toggleTag(t)} aria-label={`Remove tag ${t}`}>
+                {t}<CloseIcon width={12} height={12} />
+              </button>
+            ))}
+            <button type="button" className="text-btn" onClick={() => setTags([])}>Clear all</button>
+          </div>
+        )}
 
         {/* Category chips replace the rail on narrow screens. */}
         <div className="chips" role="group" aria-label="Categories">
@@ -146,8 +170,12 @@ export default function Gallery({ category = 'All', onCategory, onSelect }) {
           ? (
             <div className="empty">
               <p className="empty-title">No models found</p>
-              <p>Nothing matches “{query.trim()}”{active !== 'All' && <> in {active}</>}.</p>
-              <button className="btn" onClick={() => { setQuery(''); onCategory('All') }}>Clear filters</button>
+              <p>
+                Nothing matches{query.trim() && <> “{query.trim()}”</>}
+                {tags.length > 0 && <> tagged {tags.join(' + ')}</>}
+                {active !== 'All' && <> in {active}</>}.
+              </p>
+              <button className="btn" onClick={() => { setQuery(''); onFilter('All', []) }}>Clear filters</button>
             </div>
           ) : (
             <div className="grid">

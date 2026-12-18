@@ -179,7 +179,11 @@ export default function ModelViewer({ model, theme = 'dark' }) {
         {model.tags.length > 0 && (
           <section className="section">
             <div className="section-head"><h2>Tags</h2></div>
-            <div className="tags">{model.tags.map((t) => <span key={t} className="tag">{t}</span>)}</div>
+            <div className="tags">
+              {model.tags.map((t) => (
+                <a key={t} className="tag" href={libraryHref('All', [t])} title={`All models tagged ${t}`}>{t}</a>
+              ))}
+            </div>
           </section>
         )}
       </aside>
