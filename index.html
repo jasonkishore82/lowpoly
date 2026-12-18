@@ -4,10 +4,18 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Low Poly Library</title>
+    <meta name="description" content="Procedural low-poly 3D models for React Three Fiber. Tune colours, sizes and seeds in the browser, then download a .glb or copy the component." />
+    <meta name="theme-color" content="#e6e9ef" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#23262c" media="(prefers-color-scheme: dark)" />
+    <meta property="og:title" content="Low Poly Library" />
+    <meta property="og:description" content="Procedural low-poly 3D models you can tune in the browser and export as .glb." />
+    <meta property="og:type" content="website" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <style>html{background:#e6e9ef}html[data-theme=dark]{background:#23262c}</style>
     <script>try{var t=localStorage.getItem('lpl-theme');if(!t)t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t}catch(e){}</script>
   </head>
   <body>
+    <noscript>Low Poly Library needs JavaScript and WebGL to show its 3D models.</noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

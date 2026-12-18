@@ -3,9 +3,165 @@
 Progress log for models built from reference sheets.
 Workflow: [CREATION_INSTRUCTIONS.md](CREATION_INSTRUCTIONS.md).
 
-**Library total: 76 models** (excluding `_Template`)
+**Library total: 149 models** (excluding `_Template`)
 
 Status key: ⬜ todo · 🔨 building · ✅ done · ⚠️ needs review · ❌ dropped
+
+---
+
+## Sheet: asset-ideas · Tier 1 Phase 5 (signs, small structures and characters)
+Source: [ASSET_IDEAS.md](ASSET_IDEAS.md) (no reference image; built from the idea list) · Built: 2026-12-18
+
+**Built: 18 / 18** · Tier 1 complete (73 / 73)
+
+| # | Name | Component | Category | Phase | Status | File | Tris |
+|---|------|-----------|----------|-------|--------|------|------|
+| 132 | Mailbox | `Mailbox` | Props | 5 | ✅ done | `src/models/props/Mailbox.jsx` | 208 |
+| 133 | Notice Board | `NoticeBoard` | Structures | 5 | ✅ done | `src/models/structures/NoticeBoard.jsx` | 412 |
+| 134 | Flag on a Pole | `FlagPole` | Structures | 5 | ✅ done | `src/models/structures/FlagPole.jsx` | 268 |
+| 135 | Banner | `Banner` | Structures | 5 | ✅ done | `src/models/structures/Banner.jsx` | 274 |
+| 136 | Tombstone Cross | `TombstoneCross` | Structures | 5 | ✅ done | `src/models/structures/TombstoneCross.jsx` | 272 |
+| 137 | Tombstone / Grave | `Tombstone` | Structures | 5 | ✅ done | `src/models/structures/Tombstone.jsx` | 248 |
+| 138 | Obelisk | `Obelisk` | Structures | 5 | ✅ done | `src/models/structures/Obelisk.jsx` | 158 |
+| 139 | Stone Circle | `StoneCircle` | Structures | 5 | ✅ done | `src/models/structures/StoneCircle.jsx` | 598 |
+| 140 | Archway (stone) | `StoneArchway` | Structures | 5 | ✅ done | `src/models/structures/StoneArchway.jsx` | 396 |
+| 141 | Wooden Gate | `WoodenGate` | Structures | 5 | ✅ done | `src/models/structures/WoodenGate.jsx` | 492 |
+| 142 | Picket Fence | `PicketFence` | Structures | 5 | ✅ done | `src/models/structures/PicketFence.jsx` | 280 |
+| 143 | Tent (canvas) | `Tent` | Structures | 5 | ✅ done | `src/models/structures/Tent.jsx` | 240 |
+| 144 | Teepee | `Teepee` | Structures | 5 | ✅ done | `src/models/structures/Teepee.jsx` | 190 |
+| 145 | Outhouse | `Outhouse` | Structures | 5 | ✅ done | `src/models/structures/Outhouse.jsx` | 806 |
+| 146 | Floating Lantern | `FloatingLantern` | Props | 5 | ✅ done | `src/models/props/FloatingLantern.jsx` | 474 |
+| 147 | Slime Blob | `SlimeBlob` | Characters | 5 | ✅ done | `src/models/characters/SlimeBlob.jsx` | 414 |
+| 148 | Ghost | `Ghost` | Characters | 5 | ✅ done | `src/models/characters/Ghost.jsx` | 308 |
+| 149 | Snowman | `Snowman` | Characters | 5 | ✅ done | `src/models/characters/Snowman.jsx` | 552 |
+
+Notes:
+- Reuse: Picket Fence renders `Fence` (painted); Wooden Gate renders `Fence` wings and uses its post; Stone Circle renders `RuneStone`, `StoneSlabs` and `GrassTuft`; Tombstone Cross and Tombstone render `GrassTuft`; Floating Lantern renders `DockLantern` (dock style) and the shared `Fire`; Obelisk carves Rune Pillar's glyphs; Tombstone carves with `strokeTris()`; Flag, Banner and Tent cloth is `ribbon()`; Mailbox, Notice Board, Flag, Banner and Tent poles are `roundPost()`; Slime Blob and Ghost are `loftRings` + `skin`; Snowman places its coal with `hullRay()`.
+- Refactors: Rune Pillar's glyphs moved to `src/lib/rock.js` (`GLYPHS`, `glyphTris()`), checked byte-identical; `Fence` exports `fencePost()` and `POST` (same shape, float rounding only, max 3e-8 m).
+- New category **Characters** (`src/models/characters/`).
+- Flag on a Pole ripples, Banner sways, Floating Lanterns bob, Slime Blob squashes and Ghost hovers (animated with `useFrame`).
+- Checked in eight views with the offline render, every param swept and every select option rendered (no NaN, nothing below y = -0.005).
+
+---
+
+## Sheet: asset-ideas · Tier 1 Phase 4 (tools, weapons, lights and magic)
+Source: [ASSET_IDEAS.md](ASSET_IDEAS.md) (no reference image; built from the idea list) · Built: 2026-12-18
+
+**Built: 16 / 16**
+
+| # | Name | Component | Category | Phase | Status | File | Tris |
+|---|------|-----------|----------|-------|--------|------|------|
+| 116 | Anvil | `Anvil` | Props | 4 | ✅ done | `src/models/props/Anvil.jsx` | 308 |
+| 117 | Grindstone | `Grindstone` | Props | 4 | ✅ done | `src/models/props/Grindstone.jsx` | 414 |
+| 118 | Stool | `Stool` | Props | 4 | ✅ done | `src/models/props/Stool.jsx` | 127 |
+| 119 | Shovel | `Shovel` | Props | 4 | ✅ done | `src/models/props/Shovel.jsx` | 166 |
+| 120 | Axe in a Stump | `AxeInStump` | Props | 4 | ✅ done | `src/models/props/AxeInStump.jsx` | 520 |
+| 121 | Candle / Candelabra | `Candle` | Props | 4 | ✅ done | `src/models/props/Candle.jsx` | 312 (candelabra of 5: 928) |
+| 122 | Wall Torch | `WallTorch` | Props | 4 | ✅ done | `src/models/props/WallTorch.jsx` | 680 |
+| 123 | Sword | `Sword` | Props | 4 | ✅ done | `src/models/props/Sword.jsx` | 132 |
+| 124 | Shield | `Shield` | Props | 4 | ✅ done | `src/models/props/Shield.jsx` | 528 |
+| 125 | Helmet | `Helmet` | Props | 4 | ✅ done | `src/models/props/Helmet.jsx` | 524 |
+| 126 | Target (archery) | `ArcheryTarget` | Props | 4 | ✅ done | `src/models/props/ArcheryTarget.jsx` | 282 |
+| 127 | Anchor | `Anchor` | Props | 4 | ✅ done | `src/models/props/Anchor.jsx` | 706 |
+| 128 | Rope Coil | `RopeCoil` | Props | 4 | ✅ done | `src/models/props/RopeCoil.jsx` | 555 |
+| 129 | Potion Bottles | `PotionBottles` | Props | 4 | ✅ done | `src/models/props/PotionBottles.jsx` | 624 |
+| 130 | Crystal Ball | `CrystalBall` | Props | 4 | ✅ done | `src/models/props/CrystalBall.jsx` | 446 |
+| 131 | Cauldron | `Cauldron` | Props | 4 | ✅ done | `src/models/props/Cauldron.jsx` | 958 |
+
+Notes:
+- Reuse: Anvil and Axe in a Stump render `ChoppingStump` (Axe also `Firewood`); Cauldron renders `Kindling`; Crystal Ball renders `Sparkle`; Candle, Wall Torch and Cauldron use the shared `Fire`/`flameGeometry`; Wall Torch's pole is `roundPost()` and its wall is laid like Stone Wall Ruin; Shovel, Sword and Anchor use `hull(blobPoints())` for the dirt, rock and sand; Rope Coil is a tube along a curve like Rope Bridge's ropes; Potion Bottles use the Wine Bottle Set lathe method.
+- Exported for later phases: `swordGeometry()`, `shieldGeometry()` (Weapon Rack), `axeGeometry()`, `shovelGeometry()` (Toolbox).
+- New helpers: `restOnGround()` in `src/lib/geometry.js` (drop a baked pose onto y = 0) and `footOn()` in `src/lib/parts.jsx` (ground end for a leaning `Beam`).
+- Fixed `ChoppingStump`: its leaning split log dipped up to 16 mm below the ground; it is now lifted by exactly the lowest corner of the tilted log.
+- `tools/preview/export.mjs` now colours meshes with several materials (Firewood, Chopping Stump's log) per material group; it used to crash on them.
+- Checked in eight views with the offline render, every param swept and every select option rendered (no NaN, nothing below y = -0.005). The offline render draws glass opaque, so the potion liquid and the crystal ball core only show in the live viewer.
+
+---
+
+## Sheet: asset-ideas · Tier 1 Phase 3 (food and containers)
+Source: [ASSET_IDEAS.md](ASSET_IDEAS.md) (no reference image; built from the idea list) · Built: 2026-12-18
+
+**Built: 14 / 14**
+
+| # | Name | Component | Category | Phase | Status | File | Tris |
+|---|------|-----------|----------|-------|--------|------|------|
+| 102 | Sack of Grain | `SackOfGrain` | Containers | 3 | ✅ done | `src/models/containers/SackOfGrain.jsx` | 160 |
+| 103 | Flour Sacks Stack | `FlourSacksStack` | Containers | 3 | ✅ done | `src/models/containers/FlourSacksStack.jsx` | 1,152 (L: a stack of up to 10 sacks) |
+| 104 | Pumpkin | `Pumpkin` | Props | 3 | ✅ done | `src/models/props/Pumpkin.jsx` | 262 |
+| 105 | Cheese Wheel | `CheeseWheel` | Props | 3 | ✅ done | `src/models/props/CheeseWheel.jsx` | 180 |
+| 106 | Bread Loaves on a Board | `BreadLoaves` | Props | 3 | ✅ done | `src/models/props/BreadLoaves.jsx` | 292 |
+| 107 | Kettle | `Kettle` | Props | 3 | ✅ done | `src/models/props/Kettle.jsx` | 364 |
+| 108 | Mug and Tankard | `MugAndTankard` | Props | 3 | ✅ done | `src/models/props/MugAndTankard.jsx` | 532 |
+| 109 | Wine Bottle Set | `WineBottleSet` | Props | 3 | ✅ done | `src/models/props/WineBottleSet.jsx` | 800 |
+| 110 | Wicker Basket | `WickerBasket` | Containers | 3 | ✅ done | `src/models/containers/WickerBasket.jsx` | 346 |
+| 111 | Amphora | `Amphora` | Containers | 3 | ✅ done | `src/models/containers/Amphora.jsx` | 444 |
+| 112 | Water Trough | `WaterTrough` | Containers | 3 | ✅ done | `src/models/containers/WaterTrough.jsx` | 214 |
+| 113 | Coin Pile and Sack | `CoinPile` | Containers | 3 | ✅ done | `src/models/containers/CoinPile.jsx` | 952 |
+| 114 | Wooden Bin / Compost Box | `CompostBin` | Containers | 3 | ✅ done | `src/models/containers/CompostBin.jsx` | 807 |
+| 115 | Keg on a Stand | `KegOnStand` | Containers | 3 | ✅ done | `src/models/containers/KegOnStand.jsx` | 404 |
+
+Notes:
+- Reuse: Keg on a Stand renders `Barrel` (lying) on a `Beam` cradle; Mug and Tankard uses `Barrel` as the tankard; Pumpkin uses `LeafyPlant` for its leaf; Bread Loaves, Water Trough and Compost Bin use `board()`/`roundPost()` from `src/lib/wood.js`; Coin Pile uses `polarMound()` for the heap.
+- New helper `src/lib/sack.js` (`sack()`, `layLift()`, `lay()`): shared by Sack of Grain, Flour Sacks Stack and Coin Pile and Sack. Wicker Basket exports `basketGeometry()` for the Tier 2 Apple Basket.
+- Checked in eight views with the offline render and every param swept (no NaN, nothing below y = -0.005). Still need a look in the live viewer.
+
+---
+
+## Sheet: asset-ideas · Tier 1 Phase 2 (rocks, terrain and sky pieces)
+Source: [ASSET_IDEAS.md](ASSET_IDEAS.md) (no reference image; built from the idea list) · Built: 2026-12-17
+
+**Built: 12 / 12**
+
+| # | Name | Component | Category | Phase | Status | File | Tris |
+|---|------|-----------|----------|-------|--------|------|------|
+| 90 | Mossy Rock | `MossyRock` | Nature | 2 | ✅ done | `src/models/nature/MossyRock.jsx` | 140 |
+| 91 | Crystal Cluster | `CrystalCluster` | Nature | 2 | ✅ done | `src/models/nature/CrystalCluster.jsx` | 180 |
+| 92 | Small Hill | `SmallHill` | Nature | 2 | ✅ done | `src/models/nature/SmallHill.jsx` | 366 |
+| 93 | Stalagmite Group | `StalagmiteGroup` | Nature | 2 | ✅ done | `src/models/nature/StalagmiteGroup.jsx` | 244 |
+| 94 | Iceberg | `Iceberg` | Nature | 2 | ✅ done | `src/models/nature/Iceberg.jsx` | 150 |
+| 95 | Seashells and Starfish | `SeashellsStarfish` | Nature | 2 | ✅ done | `src/models/nature/SeashellsStarfish.jsx` | 466 |
+| 96 | Desert Dune Rocks | `DesertDuneRocks` | Nature | 2 | ✅ done | `src/models/nature/DesertDuneRocks.jsx` | 1,112 (L: a scene of four models) |
+| 97 | Pond | `Pond` | Nature | 2 | ✅ done | `src/models/nature/Pond.jsx` | 852 |
+| 98 | Floating Rock Chunk | `FloatingRockChunk` | Nature | 2 | ✅ done | `src/models/nature/FloatingRockChunk.jsx` | 165 |
+| 99 | Cloud Platform | `CloudPlatform` | Nature | 2 | ✅ done | `src/models/nature/CloudPlatform.jsx` | 720 |
+| 100 | Rune Pillar | `RunePillar` | Structures | 2 | ✅ done | `src/models/structures/RunePillar.jsx` | 112 |
+| 101 | Portal Ring | `PortalRing` | Structures | 2 | ✅ done | `src/models/structures/PortalRing.jsx` | 462 |
+
+Notes:
+- Reuse: Desert Dune Rocks renders `RockPlateau`, `RockPillar` and `RockScatter` in sandstone; Pond renders `Reeds`, `LilyPads` (water off) and `GrassTuft`; Small Hill renders `GrassTuft` and `RockScatter`; Floating Rock Chunk renders `GrassTuft` and optional `CrystalCluster`; Seashells renders `RockScatter`; Portal Ring renders `Sparkle`; Mossy Rock uses Boulder Cluster's boulder method and `GrassTuft`.
+- Refactors checked byte-identical: `CloudCluster` now exports `puffTris()` (used by Cloud Platform, which also clips the top flat); `RuneStone`'s carving strokes moved to `strokeTris()` in `src/lib/rock.js` (used by Rune Pillar and Portal Ring).
+- New helper `trisOf()` in `src/lib/creature.js` turns any geometry into triangles for `paintedGeometry()` (moss, snow and grass tops by facet normal).
+- Checked in eight views with the offline render and every param swept (no NaN, nothing below y = -0.005). Still need a look in the live viewer.
+
+---
+
+## Sheet: asset-ideas · Tier 1 Phase 1 (trees and plants)
+Source: [ASSET_IDEAS.md](ASSET_IDEAS.md) (no reference image; built from the idea list) · Built: 2026-12-17
+
+**Built: 13 / 13**
+
+| # | Name | Component | Category | Phase | Status | File | Tris |
+|---|------|-----------|----------|-------|--------|------|------|
+| 77 | Oak Tree | `OakTree` | Nature | 1 | ✅ done | `src/models/nature/OakTree.jsx` | 383 |
+| 78 | Birch Tree | `BirchTree` | Nature | 1 | ✅ done | `src/models/nature/BirchTree.jsx` | 621 |
+| 79 | Autumn Maple | `AutumnMaple` | Nature | 1 | ✅ done | `src/models/nature/AutumnMaple.jsx` | 347 |
+| 80 | Snowy Pine | `SnowyPine` | Nature | 1 | ✅ done | `src/models/nature/SnowyPine.jsx` | 170 |
+| 81 | Cactus | `Cactus` | Nature | 1 | ✅ done | `src/models/nature/Cactus.jsx` | 410 |
+| 82 | Cactus Cluster | `CactusCluster` | Nature | 1 | ✅ done | `src/models/nature/CactusCluster.jsx` | 444 |
+| 83 | Mushroom Cluster | `MushroomCluster` | Nature | 1 | ✅ done | `src/models/nature/MushroomCluster.jsx` | 630 |
+| 84 | Giant Toadstool | `GiantToadstool` | Nature | 1 | ✅ done | `src/models/nature/GiantToadstool.jsx` | 633 |
+| 85 | Stump with Mushrooms | `StumpWithMushrooms` | Props | 1 | ✅ done | `src/models/props/StumpWithMushrooms.jsx` | 924 |
+| 86 | Reeds | `Reeds` | Nature | 1 | ✅ done | `src/models/nature/Reeds.jsx` | 392 |
+| 87 | Lily Pads | `LilyPads` | Nature | 1 | ✅ done | `src/models/nature/LilyPads.jsx` | 490 |
+| 88 | Flower Patch | `FlowerPatch` | Nature | 1 | ✅ done | `src/models/nature/FlowerPatch.jsx` | 699 |
+| 89 | Berry Bush | `BerryBush` | Nature | 1 | ✅ done | `src/models/nature/BerryBush.jsx` | 648 |
+
+Notes:
+- Built by reusing existing models: Oak Tree and Autumn Maple render `BroadleafTree`; Birch Tree uses its new `broadleafGeometry()`; Snowy Pine renders `FirTree` and uses its new `firTiers()`; Berry Bush renders `Bush` and uses its new `bushClumps()`; Stump with Mushrooms renders `ChoppingStump`; Reeds, Giant Toadstool and Flower Patch use `GrassTuft`; Lily Pads and Flower Patch use `LeafyPlant`.
+- Refactors checked byte-identical: `BroadleafTree`, `FirTree` and `Bush` export the same triangles as before.
+- New shared helpers: `merge()` in `src/lib/geometry.js`, `hullRay()` / `insideHull()` in `src/lib/rock.js`, and `src/lib/mushroom.jsx` (Mushroom Cluster, Giant Toadstool, Stump with Mushrooms).
+- `ChoppingStump` roots are now clamped to y >= 0 (they dipped up to 5 mm at max height). Its leaning split log still dips 9-27 mm below y = 0 (pre-existing, not changed here).
+- Checked in eight views with the offline render and every param swept (no NaN, nothing below y = -0.005). Still need a look in the live viewer.
 
 ---
 

@@ -33,47 +33,67 @@ export const meta = {
   },
 }
 
+/**
+ * Builds the tree's geometry: { light, dark } foliage clumps, the `wood` (trunk and limbs),
+ * the root `flare`, and the main `trunk` segment. `trunk` scales the trunk and limb thickness,
+ * `forkAt` is the fork height as a fraction of the tree height, and `shape` may also be a
+ * custom [canopy width, canopy height, canopy centre height] array.
+ * Shared with Oak Tree, Autumn Maple and Birch Tree.
+ */
+export function broadleafGeometry({ height = 2.6, shape = 'round', clumps = 5, seed = 7, trunk = 1, forkAt = 0.36 } = {}) {
+  const n = Math.max(3, Math.round(clumps))
+  const rand = seeded(seed)
+  const H = height
+  const [cw, ch, cy] = Array.isArray(shape) ? shape : SHAPES[shape] ?? SHAPES.round
+  const W = H * cw, Hc = H * ch, Y = H * cy
+  const tr = H * 0.045 * trunk
+  const V = (x, y, z) => new THREE.Vector3(x, y, z)
+  // Clump centres: one high in the middle, the rest round it, a little lower.
+  const centres = [V(0, Y + Hc * 0.35, 0)]
+  const off = rand() * 6.3
+  for (let i = 1; i < n; i++) {
+    const a = off + (i / (n - 1)) * Math.PI * 2
+    centres.push(V(Math.cos(a) * W * 0.55, Y + (rand() - 0.3) * Hc * 0.35, Math.sin(a) * W * 0.55))
+  }
+  const lumps = [[], []]
+  centres.forEach((c, i) => {
+    const r = W * (i === 0 ? 0.62 : 0.5) * (0.85 + rand() * 0.3)
+    lumps[i % 2].push(hull(blobPoints(rand, [c.x, c.y, c.z], [r, r * 0.8, r], 20, 0.16)))
+  })
+  // Trunk with a slight lean, forking into limbs that end inside outer clumps.
+  const wood = []
+  const fork = V((rand() - 0.5) * tr * 2, H * forkAt, (rand() - 0.5) * tr * 2)
+  limb(wood, V(0, 0, 0), fork, tr * 1.15, tr * 0.9, { sides: 6 })
+  const limbs = 2 + Math.floor(rand() * 2)
+  for (let i = 0; i < limbs; i++) {
+    const c = centres[1 + Math.floor((i * (n - 1)) / limbs)]
+    const end = fork.clone().lerp(c, 0.8)
+    const mid = fork.clone().lerp(end, 0.5).add(V(0, H * 0.04, 0))
+    limb(wood, fork, mid, tr * 0.85, tr * 0.6, { sides: 5 })
+    limb(wood, mid, end, tr * 0.6, tr * 0.35, { sides: 5 })
+  }
+  limb(wood, fork, centres[0].clone().lerp(fork, 0.3), tr * 0.8, tr * 0.4, { sides: 5 })
+  // Root flare so the trunk sits on the ground.
+  const flare = new THREE.CylinderGeometry(tr * 1.1, tr * 1.6, H * 0.06, 6).translate(0, H * 0.03, 0)
+  return {
+    light: lumps[0], dark: lumps[1], wood: clampGround(trisGeometry(wood)), flare,
+    // The main trunk segment, so other models can decorate it (bark marks on the Birch).
+    trunk: { from: V(0, 0, 0), to: fork, r0: tr * 1.15, r1: tr * 0.9, sides: 6 },
+  }
+}
+
 export default function BroadleafTree({
   color = '#6fd36a', color2 = '#4fb357', trunkColor = '#7a4b33', shape = 'round', height = 2.6, clumps = 5,
-  seed = 7, ...props
+  seed = 7, trunk = 1, forkAt = 0.36, ...props
 }) {
+  // `trunk` and `forkAt` are not gallery params: Oak Tree passes them to thicken the trunk.
   const n = Math.max(3, Math.round(clumps))
-  const geo = useGeometry(() => {
-    const rand = seeded(seed)
-    const H = height
-    const [cw, ch, cy] = SHAPES[shape] ?? SHAPES.round
-    const W = H * cw, Hc = H * ch, Y = H * cy
-    const tr = H * 0.045
-    const V = (x, y, z) => new THREE.Vector3(x, y, z)
-    // Clump centres: one high in the middle, the rest round it, a little lower.
-    const centres = [V(0, Y + Hc * 0.35, 0)]
-    const off = rand() * 6.3
-    for (let i = 1; i < n; i++) {
-      const a = off + (i / (n - 1)) * Math.PI * 2
-      centres.push(V(Math.cos(a) * W * 0.55, Y + (rand() - 0.3) * Hc * 0.35, Math.sin(a) * W * 0.55))
-    }
-    const lumps = [[], []]
-    centres.forEach((c, i) => {
-      const r = W * (i === 0 ? 0.62 : 0.5) * (0.85 + rand() * 0.3)
-      lumps[i % 2].push(hull(blobPoints(rand, [c.x, c.y, c.z], [r, r * 0.8, r], 20, 0.16)))
-    })
-    // Trunk with a slight lean, forking into limbs that end inside outer clumps.
-    const wood = []
-    const fork = V((rand() - 0.5) * tr * 2, H * 0.36, (rand() - 0.5) * tr * 2)
-    limb(wood, V(0, 0, 0), fork, tr * 1.15, tr * 0.9, { sides: 6 })
-    const limbs = 2 + Math.floor(rand() * 2)
-    for (let i = 0; i < limbs; i++) {
-      const c = centres[1 + Math.floor((i * (n - 1)) / limbs)]
-      const end = fork.clone().lerp(c, 0.8)
-      const mid = fork.clone().lerp(end, 0.5).add(V(0, H * 0.04, 0))
-      limb(wood, fork, mid, tr * 0.85, tr * 0.6, { sides: 5 })
-      limb(wood, mid, end, tr * 0.6, tr * 0.35, { sides: 5 })
-    }
-    limb(wood, fork, centres[0].clone().lerp(fork, 0.3), tr * 0.8, tr * 0.4, { sides: 5 })
-    // Root flare so the trunk sits on the ground.
-    const flare = new THREE.CylinderGeometry(tr * 1.1, tr * 1.6, H * 0.06, 6).translate(0, H * 0.03, 0)
-    return { light: lumps[0], dark: lumps[1], wood: clampGround(trisGeometry(wood)), flare }
-  }, [height, shape, n, seed])
+  const shapeKey = Array.isArray(shape) ? shape.join(',') : shape
+  const geo = useGeometry(
+    () => broadleafGeometry({ height, shape, clumps: n, seed, trunk, forkAt }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [height, shapeKey, n, seed, trunk, forkAt],
+  )
 
   return (
     <group {...props}>

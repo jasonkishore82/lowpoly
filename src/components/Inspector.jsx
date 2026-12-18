@@ -46,6 +46,7 @@ function Control({ name, spec, value, onChange }) {
     case 'number':
     default: {
       const step = spec.type === 'int' ? 1 : spec.step ?? 0.01
+      const pct = spec.max > spec.min ? ((value - spec.min) / (spec.max - spec.min)) * 100 : 0
       return (
         <label className="field stacked">
           <span className="field-row">
@@ -54,6 +55,7 @@ function Control({ name, spec, value, onChange }) {
           </span>
           <input
             className="range" type="range" min={spec.min} max={spec.max} step={step} value={value}
+            style={{ '--pct': `${Math.min(100, Math.max(0, pct))}%` }}
             onChange={(e) => onChange(spec.type === 'int' ? parseInt(e.target.value, 10) : parseFloat(e.target.value))}
           />
         </label>
@@ -75,7 +77,7 @@ export default function Inspector({ model, params, setParam, resetParams }) {
       <div className="section-head">
         <h2>Parameters</h2>
         {entries.length > 0 && (
-          <button className="text-btn" onClick={resetParams}><ResetIcon width={14} height={14} />Reset</button>
+          <button type="button" className="text-btn" onClick={resetParams}><ResetIcon width={14} height={14} />Reset</button>
         )}
       </div>
       {entries.length === 0 && <p className="subtle">This model has no parameters.</p>}

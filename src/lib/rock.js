@@ -138,3 +138,80 @@ export function polarMound({ rand, seg = 24, fracs, outline, height, centre = [0
   for (let i = 0; i < seg; i++) tris.push(c, L[i], L[(i + 1) % seg])
   return trisGeometry(tris)
 }
+
+/**
+ * Where a ray from a point inside a convex hull (from `hull()`) leaves it: { point, normal }.
+ * Used to sit things exactly on a faceted surface (berries on a bush, snow on a rock).
+ */
+export function hullRay(geo, origin, dir) {
+  const p = geo.attributes.position
+  const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3()
+  const n = new THREE.Vector3()
+  let best = Infinity, bestN = null
+  for (let i = 0; i < p.count; i += 3) {
+    a.fromBufferAttribute(p, i); b.fromBufferAttribute(p, i + 1); c.fromBufferAttribute(p, i + 2)
+    n.subVectors(b, a).cross(c.clone().sub(a))
+    if (n.lengthSq() < 1e-12) continue
+    n.normalize()
+    const den = n.dot(dir)
+    if (den <= 1e-9) continue
+    const t = n.dot(a.clone().sub(origin)) / den
+    if (t >= 0 && t < best) { best = t; bestN = n.clone() }
+  }
+  if (!bestN) return null
+  return { point: origin.clone().addScaledVector(dir, best), normal: bestN }
+}
+
+/** True when point q is inside a convex hull (from `hull()`), with `margin` of slack. */
+export function insideHull(geo, q, margin = 0) {
+  const p = geo.attributes.position
+  const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3()
+  for (let i = 0; i < p.count; i += 3) {
+    a.fromBufferAttribute(p, i); b.fromBufferAttribute(p, i + 1); c.fromBufferAttribute(p, i + 2)
+    const n = new THREE.Vector3().subVectors(b, a).cross(c.clone().sub(a))
+    if (n.lengthSq() < 1e-12) continue
+    if (n.normalize().dot(q.clone().sub(a)) > margin) return false
+  }
+  return true
+}
+
+/**
+ * Flat strokes along a 2D path [[x, y], ...] in the plane z, `w` wide, pushed as triangles into
+ * `out`. Each stroke overlaps the next a little so bends never show a gap. Carvings and runes
+ * (Rune Stone, Rune Pillar). Corner vectors are shared between triangles: clone them before
+ * moving them one by one, or the shared ones move twice.
+ */
+export function strokeTris(out, path, w, z = 0) {
+  for (let i = 0; i < path.length - 1; i++) {
+    const [x0, y0] = path[i], [x1, y1] = path[i + 1]
+    const dx = x1 - x0, dy = y1 - y0, L = Math.hypot(dx, dy) || 1
+    const nx = (-dy / L) * w / 2, ny = (dx / L) * w / 2
+    const ext = w * 0.4, ux = (dx / L) * ext, uy = (dy / L) * ext // overlap the next stroke
+    const a = new THREE.Vector3(x0 - ux + nx, y0 - uy + ny, z), b = new THREE.Vector3(x0 - ux - nx, y0 - uy - ny, z)
+    const c = new THREE.Vector3(x1 + ux - nx, y1 + uy - ny, z), d = new THREE.Vector3(x1 + ux + nx, y1 + uy + ny, z)
+    out.push(a, b, c, a, c, d)
+  }
+  return out
+}
+
+/** Rune glyphs as stroke paths in a 0.5 x 1 box. */
+export const GLYPHS = [
+  [[[0, 0], [0, 1]], [[0, 1], [0.5, 0.7]], [[0, 0.7], [0.5, 0.4]]],
+  [[[0, 0], [0, 1]], [[0, 0.5], [0.5, 1]], [[0, 0.5], [0.5, 0]]],
+  [[[0.25, 0], [0.25, 1]], [[0, 0.8], [0.5, 0.55]]],
+  [[[0, 0], [0.5, 1]], [[0.5, 0], [0, 1]]],
+  [[[0, 0], [0, 1]], [[0.5, 0], [0.5, 1]], [[0, 0.62], [0.5, 0.38]]],
+  [[[0.25, 0], [0.25, 0.7]], [[0, 1], [0.25, 0.7], [0.5, 1]]],
+  [[[0, 0], [0.25, 1], [0.5, 0]]],
+  [[[0.25, 0], [0, 0.5], [0.25, 1], [0.5, 0.5], [0.25, 0]]],
+]
+
+/**
+ * One rune glyph as stroke triangles in the XY plane, centred on the origin, gw wide and gh
+ * tall, strokes gw * 0.16 thick. Corner vectors are shared: clone before transforming.
+ */
+export function glyphTris(glyph, gw, gh) {
+  const out = []
+  glyph.forEach((path) => strokeTris(out, path.map(([x, y]) => [(x - 0.25) * gw * 2, (y - 0.5) * gh]), gw * 0.16, 0))
+  return out
+}

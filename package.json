@@ -5,6 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "thumbs": "node tools/thumbs/render.mjs",
+    "prebuild": "node tools/thumbs/render.mjs",
     "build": "vite build",
     "preview": "vite preview"
   },

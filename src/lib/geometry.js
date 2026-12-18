@@ -1,3 +1,5 @@
+import * as THREE from 'three'
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import { useEffect, useMemo } from 'react'
 
 /** Deterministic PRNG (LCG). Same seed -> same model, every time. */
@@ -53,4 +55,38 @@ export function useGeometry(factory, deps) {
   const value = useMemo(factory, deps)
   useEffect(() => () => disposeAll(value), [value])
   return value
+}
+
+/**
+ * Merge many geometries into one (one mesh, one colour). Indexed inputs are expanded and
+ * only position + normal are kept, so primitives of any kind can be mixed. The inputs are
+ * disposed.
+ */
+export function merge(list) {
+  const parts = list.filter((g) => g?.attributes.position?.count).map((g) => {
+    const n = g.index ? g.toNonIndexed() : g.clone()
+    if (n !== g) g.dispose()
+    for (const k of Object.keys(n.attributes)) if (k !== 'position') n.deleteAttribute(k)
+    return n
+  })
+  if (!parts.length) return new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute([], 3))
+  const out = mergeGeometries(parts)
+  parts.forEach((p) => p.dispose())
+  out.computeVertexNormals()
+  return out
+}
+
+/**
+ * Shift geometries together so the lowest point of all of them sits on y = 0. For a model
+ * baked into a resting pose (a tool lying on its side, a tilted helmet): rotate first, then
+ * drop the whole set as one.
+ */
+export function restOnGround(list) {
+  let min = Infinity
+  for (const g of list) {
+    g.computeBoundingBox()
+    min = Math.min(min, g.boundingBox.min.y)
+  }
+  for (const g of list) g.translate(0, -min, 0)
+  return list
 }

@@ -30,12 +30,19 @@ g.traverse((o) => {
   if (!o.isMesh) return
   const geo = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry
   const p = geo.attributes.position, c = geo.attributes.color
-  const mc = o.material.color
+  // Multi-material meshes (cut ends vs bark): colour each triangle from its group's material.
+  const mats = Array.isArray(o.material) ? o.material : [o.material]
+  const matAt = (i) => {
+    if (mats.length === 1) return mats[0]
+    const gr = geo.groups.find((q) => i >= q.start && i < q.start + q.count)
+    return mats[gr ? gr.materialIndex : 0] ?? mats[0]
+  }
   const v = new THREE.Vector3()
   for (let i = 0; i < p.count; i += 3) {
     const t = []
     for (let j = 0; j < 3; j++) { v.fromBufferAttribute(p, i + j).applyMatrix4(o.matrixWorld); if (!Number.isFinite(v.x + v.y + v.z)) nan++; t.push([v.x, v.y, v.z]) }
-    const col = c && o.material.vertexColors ? [c.getX(i), c.getY(i), c.getZ(i)] : [mc.r, mc.g, mc.b]
+    const m = matAt(i), mc = m.color
+    const col = c && m.vertexColors ? [c.getX(i), c.getY(i), c.getZ(i)] : [mc.r, mc.g, mc.b]
     tris.push([t, col])
   }
 })
