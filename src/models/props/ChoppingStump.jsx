@@ -6,6 +6,7 @@
 import { Flat, Part } from '@/lib/materials'
 import { jitter, range, seeded, useGeometry } from '@/lib/geometry'
 import * as THREE from 'three'
+import { clampGround } from '@/lib/rock'
 
 export const meta = {
   name: 'Chopping Stump',
@@ -39,7 +40,7 @@ function rootGeometry(len, w0, h0, seedN) {
     p.setZ(i, p.getZ(i) * w0 * (1 - 0.8 * t))
   }
   g.computeVertexNormals()
-  return jitter(g, w0 * 0.06, seedN, [1, 0.3, 1])
+  return clampGround(jitter(g, w0 * 0.06, seedN, [1, 0.3, 1])) // jitter must not push the base under y = 0
 }
 
 /** Split half-log: a half-round section extruded along its length (caps = group 0). */
@@ -63,6 +64,9 @@ export default function ChoppingStump({
 }) {
   const H = height
   const rTop = H * 0.53, rBot = H * 0.6
+  // Leaning log: foot on the ground in front-right, top resting against the trunk edge.
+  const lean = Math.atan2(rBot + H * 0.32 - (rTop + H * 0.12), H * 1.25)
+  const footR = rBot + H * 0.3
 
   const geo = useGeometry(() => {
     const rand = seeded(seed)
@@ -79,19 +83,21 @@ export default function ChoppingStump({
       a: (i / roots) * Math.PI * 2 + range(rand, -0.25, 0.25),
       g: rootGeometry(H * range(rand, 0.55, 0.75), H * range(rand, 0.28, 0.36), H * range(rand, 0.35, 0.5), seed * 5 + i),
     }))
+    // Tilting the log swings one corner of its foot below the ground: lift it by that much.
+    const log = halfLog(H * 0.14, H * 1.3)
+    const tilt = new THREE.Matrix4().makeRotationZ(lean)
+      .multiply(new THREE.Matrix4().makeTranslation(0, H * 0.65, 0))
+      .multiply(new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(Math.PI / 2, 0, Math.PI)))
+    const probe = log.clone().applyMatrix4(tilt)
+    probe.computeBoundingBox()
     return {
-      trunk, roots: rootList,
+      trunk, roots: rootList, log, logLift: Math.max(0, -probe.boundingBox.min.y),
       rim: new THREE.CircleGeometry(rTop, SEG).rotateX(-Math.PI / 2),
       sap: new THREE.CircleGeometry(rTop * 0.88, SEG).rotateX(-Math.PI / 2),
       heart: new THREE.CircleGeometry(rTop * 0.62, SEG).rotateX(-Math.PI / 2),
-      log: halfLog(H * 0.14, H * 1.3),
       split: new THREE.BoxGeometry(H * 0.25, 0.004, H * 1.26),
     }
-  }, [H, rTop, rBot, roots, seed])
-
-  // Leaning log: foot on the ground in front-right, top resting against the trunk edge.
-  const lean = Math.atan2(rBot + H * 0.32 - (rTop + H * 0.12), H * 1.25)
-  const footR = rBot + H * 0.3
+  }, [H, rTop, rBot, roots, seed, lean])
 
   return (
     <group {...props}>
@@ -108,7 +114,7 @@ export default function ChoppingStump({
       {splitLog && (
         <group rotation={[0, -Math.PI / 4, 0]}>
           {/* In this frame +X points front-right; the log stands along Y, split face outward. */}
-          <group position={[footR, 0, 0]} rotation={[0, 0, lean]}>
+          <group position={[footR, geo.logLift, 0]} rotation={[0, 0, lean]}>
             {/* Stand the extrusion up; bark faces back-right, the split face front-left (visible). */}
             <group position={[0, H * 0.65, 0]} rotation={[Math.PI / 2, 0, Math.PI]}>
               <mesh geometry={geo.log} castShadow receiveShadow>

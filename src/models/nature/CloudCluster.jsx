@@ -44,6 +44,15 @@ function cloudTris(puffs, size, seed) {
     const climb = i >= 3 && rand() < 0.45 ? host.c.y + host.r * 0.35 : r * 0.62
     placed.push({ c: new THREE.Vector3(x, Math.max(r * 0.62, climb), z), r })
   }
+  return puffTris(placed, seed)
+}
+
+/**
+ * Triangles of overlapping faceted puffs ({ c: centre, r: radius }), centred on X/Z, each
+ * jittered and clipped flat at y = 0 (a hair apart per puff). With `top`, puffs are also
+ * clipped flat at that height, giving a walkable top (Cloud Platform). Shared with Cloud Platform.
+ */
+export function puffTris(placed, seed, { top = Infinity } = {}) {
   // Centre the cluster on X/Z.
   const lo = new THREE.Vector3(Infinity, 0, Infinity), hi = new THREE.Vector3(-Infinity, 0, -Infinity)
   placed.forEach((p) => {
@@ -65,7 +74,7 @@ function cloudTris(puffs, size, seed) {
       if (!moved.has(key)) moved.set(key, 1 + (jr() - 0.5) * 0.12)
       v.multiplyScalar(moved.get(key))
       v.x += p.c.x - mid.x
-      v.y = Math.max(k * 0.002, v.y + p.c.y) // flat underside; a hair apart per puff so floors never z-fight
+      v.y = Math.min(top - k * 0.002, Math.max(k * 0.002, v.y + p.c.y)) // flat underside (and top); a hair apart per puff so they never z-fight
       v.z += p.c.z - mid.z
       pos.setXYZ(n, v.x, v.y, v.z)
     }

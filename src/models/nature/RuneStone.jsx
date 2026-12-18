@@ -2,13 +2,13 @@
  * Rune Stone: a tall, faceted standing stone with a flat front face carrying a carved spiral
  * that runs into a straight stroke down the stone. The stone is a hull over two layers of
  * points: a flat front outline at z = +depth and a jittered back, narrowing to a slanted top.
- * The carving is a chain of thin dark boxes set into the front face. Built from the
+ * The carving is a chain of thin dark strips on the front face (`strokeTris`). Built from the
  * Countryside sheets (sheet 5, bottom right).
  */
 import * as THREE from 'three'
 import { Part } from '@/lib/materials'
 import { seeded, useGeometry } from '@/lib/geometry'
-import { hull, trisGeometry } from '@/lib/rock'
+import { hull, strokeTris, trisGeometry } from '@/lib/rock'
 
 export const meta = {
   name: 'Rune Stone',
@@ -50,17 +50,8 @@ export default function RuneStone({ color = '#b9b9bf', carveColor = '#4a4a52', h
     }
     const [ex, ey] = path[path.length - 1]
     path.push([ex, ey - H * 0.08], [ex - W * 0.02, H * 0.22])
-    const w = W * 0.035, depth = 0.006
-    for (let i = 0; i < path.length - 1; i++) {
-      const [x0, y0] = path[i], [x1, y1] = path[i + 1]
-      const dx = x1 - x0, dy = y1 - y0, L = Math.hypot(dx, dy) || 1
-      const nx = (-dy / L) * w / 2, ny = (dx / L) * w / 2
-      const ext = w * 0.4, ux = (dx / L) * ext, uy = (dy / L) * ext // overlap the next stroke
-      const a = V(x0 - ux + nx, y0 - uy + ny, z), b = V(x0 - ux - nx, y0 - uy - ny, z)
-      const c = V(x1 + ux - nx, y1 + uy - ny, z), d = V(x1 + ux + nx, y1 + uy + ny, z)
-      out.push(a, b, c, a, c, d)
-      void depth
-    }
+    const w = W * 0.035
+    strokeTris(out, path, w, z)
     return { stone, carve: trisGeometry(out) }
   }, [height, carving, seed])
 

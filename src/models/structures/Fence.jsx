@@ -20,9 +20,18 @@ export const meta = {
   },
 }
 
-const POST = 0.14 // post side
+export const POST = 0.14 // post side
 const RAIL_H = 0.11, RAIL_T = 0.05
 const RAILS = [0.74, 0.44] // rail centres as a fraction of post height
+
+/** A fence post standing on y = 0 (height H): square body and a pyramid cap on top. */
+export function fencePost(H, side = POST) {
+  const cap = side * 0.6
+  return {
+    post: new THREE.BoxGeometry(side, H - cap, side).translate(0, (H - cap) / 2, 0),
+    cap: new THREE.ConeGeometry(side / Math.SQRT2, cap, 4, 1, true).rotateY(Math.PI / 4).translate(0, H - cap / 2, 0),
+  }
+}
 
 /** Rail with one extra segment along its length, kinked a little so it reads hand-hewn. */
 function kinkedRail(len) {
@@ -44,8 +53,7 @@ export default function Fence({
   const railZ = POST / 2 + RAIL_T / 2 // rails sit on the front (+Z) face of the posts
 
   const geo = useGeometry(() => ({
-    post: new THREE.BoxGeometry(POST, H - cap, POST),
-    cap: new THREE.ConeGeometry(POST / Math.SQRT2, cap, 4, 1, true).rotateY(Math.PI / 4),
+    ...fencePost(H),
     rail: kinkedRail(length),
   }), [H, cap, length])
 
@@ -53,8 +61,8 @@ export default function Fence({
     <group {...props}>
       {[-postX, postX].map((x) => (
         <group key={x} position={[x, 0, 0]}>
-          <Part color={woodColor} geometry={geo.post} position={[0, (H - cap) / 2, 0]} />
-          <Part color={woodColor} geometry={geo.cap} position={[0, H - cap / 2, 0]} />
+          <Part color={woodColor} geometry={geo.post} />
+          <Part color={woodColor} geometry={geo.cap} />
         </group>
       ))}
       <Part color={woodColor} geometry={geo.rail} position={[0, RAILS[0] * H, railZ]} />

@@ -112,3 +112,12 @@ export function paintedGeometry(tris, paint, { tone = 0.05, seed = 1 } = {}) {
 
 /** Centroid of a triangle record. */
 export const centroid = (t) => new THREE.Vector3().add(t.v[0]).add(t.v[1]).add(t.v[2]).divideScalar(3)
+
+/** Triangle records ({ v: [a, b, c] }) of any geometry, for `paintedGeometry()`. */
+export function trisOf(geometry) {
+  const g = geometry.index ? geometry.toNonIndexed() : geometry
+  const p = g.attributes.position
+  const out = []
+  for (let i = 0; i < p.count; i += 3) out.push({ v: [0, 1, 2].map((j) => new THREE.Vector3().fromBufferAttribute(p, i + j)) })
+  return out
+}

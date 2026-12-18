@@ -27,26 +27,33 @@ export const meta = {
   },
 }
 
+/**
+ * The bush's clumps: [{ geometry, centre, radius }], shared with Berry Bush (which hangs
+ * berries on the clump surfaces). Same seed -> same clumps.
+ */
+export function bushClumps({ size = 0.8, clumps = 4, shape = 'round', seed = 3 } = {}) {
+  const n = Math.max(2, Math.round(clumps))
+  const rand = seeded(seed)
+  const S = size / 2
+  const spiky = shape === 'spiky'
+  const parts = []
+  const off = rand() * 6.3
+  for (let i = 0; i < n; i++) {
+    const centre = i === 0
+    const a = off + (i / Math.max(1, n - 1)) * Math.PI * 2
+    const d = centre ? 0 : S * 0.5
+    const r = S * (centre ? 0.8 : 0.58) * (0.9 + rand() * 0.2)
+    const c = [Math.cos(a) * d, r * 0.72 + (centre ? S * 0.12 : 0), Math.sin(a) * d]
+    parts.push({ geometry: hull(blobPoints(rand, c, [r, r * 0.85, r], spiky ? 30 : 18, spiky ? 0.32 : 0.15)), centre: c, radius: r })
+  }
+  return parts
+}
+
 export default function Bush({
   colour = 'green', color = '#5cc75a', shape = 'round', size = 0.8, clumps = 4, seed = 3, ...props
 }) {
   const n = Math.max(2, Math.round(clumps))
-  const geo = useGeometry(() => {
-    const rand = seeded(seed)
-    const S = size / 2
-    const spiky = shape === 'spiky'
-    const parts = []
-    const off = rand() * 6.3
-    for (let i = 0; i < n; i++) {
-      const centre = i === 0
-      const a = off + (i / Math.max(1, n - 1)) * Math.PI * 2
-      const d = centre ? 0 : S * 0.5
-      const r = S * (centre ? 0.8 : 0.58) * (0.9 + rand() * 0.2)
-      const c = [Math.cos(a) * d, r * 0.72 + (centre ? S * 0.12 : 0), Math.sin(a) * d]
-      parts.push(hull(blobPoints(rand, c, [r, r * 0.85, r], spiky ? 30 : 18, spiky ? 0.32 : 0.15)))
-    }
-    return parts
-  }, [size, n, shape, seed])
+  const geo = useGeometry(() => bushClumps({ size, clumps: n, shape, seed }).map((p) => p.geometry), [size, n, shape, seed])
 
   const leaf = colour === 'custom' ? color : COLOURS[colour] ?? COLOURS.green
   return (
