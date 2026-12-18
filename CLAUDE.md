@@ -16,6 +16,8 @@ append what went wrong and the rule that prevents it, so the same mistake is nev
 - Turnaround images the user drops into `references/` are renamed to
   `public/references/medieval-market/<model-id>.png`; track them in [REFERENCE_QUEUE.md](REFERENCE_QUEUE.md).
 - Dev server: `npm run dev` (http://localhost:5173). Check with `npx vite build`.
+- After adding or changing a model, run `npm run thumbs` to refresh its gallery picture
+  (`src/assets/thumbs/`, incremental; `-- --all` to redo every one).
 - Models import helpers via the `@` alias (`@/lib/materials`), never relative `../lib` paths.
 - Deploy: GitHub Pages via `.github/workflows/deploy.yml` on push; `VITE_BASE` sets the sub-path.
 - Push to the `dev_jason` branch of github.com/jasonkishore82/lowpoly only when the user asks.

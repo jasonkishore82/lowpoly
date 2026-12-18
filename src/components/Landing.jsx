@@ -2,11 +2,10 @@ import { useMemo } from 'react'
 import * as THREE from 'three'
 import { Canvas } from '@react-three/fiber'
 import { OrbitControls } from '@react-three/drei'
-import { defaultParams, modelById } from '../models'
+import { categories, defaultParams, modelById, models } from '../models'
 import { Flat } from '../lib/materials'
 import { jitter } from '../lib/geometry'
 import ErrorBoundary from '../lib/ErrorBoundary'
-import { Wordmark } from './Logo'
 
 /**
  * A market corner composed from library models, at their real scale (1 unit = 1 m).
@@ -73,34 +72,44 @@ function Scene() {
 }
 
 export default function Landing() {
+  const facts = [
+    [models.length, 'Models'],
+    [categories.length, 'Categories'],
+    ['.glb', 'Export'],
+  ]
   return (
     <main className="landing">
-      <a className="landing-brand" href="#/" aria-label="Low Poly Library, home"><Wordmark height={44} /></a>
       <section className="landing-copy">
         <h1>Low-poly models you can tune, then drop into your scene.</h1>
-        <p className="landing-lead">
-          Procedural assets built with React Three Fiber. Change colours, sizes and seeds in the browser,
-          then download a .glb or copy the component.
-        </p>
+        <p className="landing-lead">Adjust colours, sizes and seeds, then download a .glb or copy the JSX.</p>
         <div className="landing-actions">
-          <a className="btn primary lg" href="#/library">Explore library</a>
+          <a className="btn primary lg" href="#/library">Browse the library</a>
+          <a className="btn lg" href="#/model/market-stall">Open an example</a>
         </div>
+        <dl className="facts">
+          {facts.map(([v, k]) => (
+            <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
+          ))}
+        </dl>
       </section>
 
-      <section className="landing-stage" aria-label="Market scene built from library models">
-        <Canvas shadows dpr={[1, 2]} camera={{ position: [8, 6.2, 9], fov: 30 }}
-          gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}>
-          <hemisphereLight args={['#ffffff', '#5a5a70', 1.05]} />
-          <directionalLight
-            castShadow position={[6, 10, 5]} intensity={2}
-            shadow-mapSize={[2048, 2048]} shadow-bias={-0.0004} shadow-normalBias={0.03}
-            shadow-camera-left={-5} shadow-camera-right={5} shadow-camera-top={5} shadow-camera-bottom={-5}
-          />
-          <directionalLight position={[-5, 4, -6]} intensity={0.45} color="#b8c8ff" />
-          <Scene />
-          <OrbitControls target={[0, 0.2, 0]} enableZoom={false} enablePan={false}
-            minPolarAngle={0.6} maxPolarAngle={1.25} />
-        </Canvas>
+      <section className="landing-stage">
+        <div className="landing-well">
+          <Canvas shadows dpr={[1, 2]} camera={{ position: [8, 6.2, 9], fov: 30 }}
+            gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
+            aria-label="Market scene built from library models">
+            <hemisphereLight args={['#ffffff', '#5a5a70', 1.05]} />
+            <directionalLight
+              castShadow position={[6, 10, 5]} intensity={2}
+              shadow-mapSize={[2048, 2048]} shadow-bias={-0.0004} shadow-normalBias={0.03}
+              shadow-camera-left={-5} shadow-camera-right={5} shadow-camera-top={5} shadow-camera-bottom={-5}
+            />
+            <directionalLight position={[-5, 4, -6]} intensity={0.45} color="#b8c8ff" />
+            <Scene />
+            <OrbitControls target={[0, 0.2, 0]} enableZoom={false} enablePan={false}
+              minPolarAngle={0.6} maxPolarAngle={1.25} />
+          </Canvas>
+        </div>
       </section>
     </main>
   )
